@@ -219,6 +219,13 @@
           seenPapers.add(paperId);
           if (href) seenLinks.add(href);
           const row = document.createElement('li');
+          const stepLabel = publication.previousElementSibling;
+          if (stepLabel?.matches('[data-rm-preview-label]')) {
+            const step = document.createElement('em');
+            step.className = 'rm-reveal-venue';
+            step.textContent = '+ ' + stepLabel.textContent + ':';
+            row.append(step);
+          }
           const paper = document.createElement(href ? 'a' : 'span');
           paper.className = href ? 'rm-reveal-paper' : 'rm-reveal-paper rm-manuscript';
           paper.textContent = source.textContent.replace(/🌟|⭐|★/gu, '').replace(/\s+/g, ' ').trim();

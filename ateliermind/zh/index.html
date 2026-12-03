@@ -27,7 +27,61 @@
 .am-kpi-v{font-size:22px;font-weight:600;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
 .am-kpi-s{font-size:12px;color:var(--muted);margin-top:4px}
 .am-formula{margin:24px 0;padding:16px 18px;border:1px solid var(--faint);border-radius:8px;background:var(--soft);font-family:var(--mono);font-size:13.5px;color:var(--ink);text-align:center;letter-spacing:-.01em;white-space:nowrap;overflow-x:auto}
-@media(max-width:700px){.am-grid-2,.am-grid-3{grid-template-columns:1fr}.am-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.am-guide{margin:0 0 28px;border:1px solid var(--faint);border-radius:8px;background:var(--paper);overflow:hidden}
+.am-guide summary{cursor:pointer;list-style:none;padding:12px 16px;background:var(--soft);font-size:14px;font-weight:600;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.am-guide summary::-webkit-details-marker{display:none}
+.am-guide-toggle{font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:500;flex-shrink:0}
+.am-guide[open] summary{border-bottom:1px solid var(--faint)}
+.am-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px}
+.am-guide-item{border:1px solid var(--faint);border-radius:6px;padding:12px 14px;background:var(--soft)}
+.am-guide-item h4{margin:0 0 8px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.am-guide-item ul{margin:0;padding-left:16px;font-size:13px;line-height:1.58;color:var(--muted)}
+.am-guide-item li{margin-bottom:5px}
+.am-guide-item strong{color:var(--ink);font-weight:600}
+.am-mc-body{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;padding:14px}
+.am-mc-panel{border:1px solid var(--faint);border-radius:6px;background:var(--soft);padding:13px 14px;display:flex;flex-direction:column;gap:11px}
+.am-mc-kicker{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.am-mc-tone{background:var(--paper);border:1px solid var(--faint);border-radius:6px;padding:10px 12px;font-size:13.5px;line-height:1.58;color:var(--ink)}
+.am-mc-tone-lbl{font-size:11.5px;font-weight:600;color:var(--blue);margin-bottom:4px;font-family:var(--mono)}
+.am-mc-rules{display:flex;flex-direction:column;gap:8px}
+.am-mc-rule{background:var(--paper);border:1px solid var(--faint);border-radius:6px;padding:9px 11px;font-size:12.8px;line-height:1.52;color:var(--muted)}
+.am-mc-rule-top{display:flex;align-items:center;gap:7px;margin-bottom:4px;flex-wrap:wrap}
+.am-mc-region{font-weight:600;color:var(--ink);font-size:12.8px}
+.am-tag{font-family:var(--mono);font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px}
+.am-tag-omit{background:#fce8e6;color:#b3261e}
+.am-tag-trans{background:#fef3c7;color:#92400e}
+.am-tag-keep{background:#e6f4ea;color:#137333}
+.am-swatch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.am-swatch-chip{border:1px solid var(--faint);border-radius:6px;overflow:hidden;background:var(--paper)}
+.am-swatch-color{height:30px;width:100%}
+.am-swatch-meta{padding:5px 7px;display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:11px;color:var(--ink)}
+.am-swatch-meta span:last-child{color:var(--muted)}
+.am-lum-box{background:var(--paper);border:1px solid var(--faint);border-radius:6px;padding:10px 12px}
+.am-lum-bar{position:relative;height:14px;border-radius:99px;background:linear-gradient(90deg,#111315 0%,#777b80 50%,#f5f6f7 100%);border:1px solid var(--faint);margin:10px 0 10px}
+.am-lum-mark{position:absolute;top:-3px;width:4px;height:20px;border-radius:2px;transform:translateX(-50%);transition:left .25s ease}
+.am-lum-p10{background:#c5221f}
+.am-lum-p50{background:#d97706}
+.am-lum-p90{background:#1a73e8}
+.am-lum-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-family:var(--mono);font-size:11.5px;text-align:center}
+.am-lum-stat{background:var(--soft);border:1px solid var(--faint);border-radius:5px;padding:5px 4px}
+.am-lum-stat strong{display:block;color:var(--ink);font-size:12.5px}
+.am-lum-stat span{color:var(--muted);font-size:10.5px}
+.am-ver-box{background:var(--paper);border:1px solid var(--faint);border-radius:6px;padding:10px 12px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.am-ver-box strong{color:#137333;font-family:var(--mono);font-size:11.5px;display:block;margin-bottom:3px}
+.am-mc-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--faint);background:var(--soft)}
+.am-mc-btns{display:flex;flex-wrap:wrap;gap:7px}
+.am-mc-json{display:none;margin:0;padding:14px 16px;background:#181a1f;color:#e6edf3;font-family:var(--mono);font-size:12px;line-height:1.55;overflow-x:auto;max-height:320px;border-top:1px solid var(--faint)}
+.am-mc-json.open{display:block}
+.am-evo-stage{padding:14px;background:var(--paper)}
+.am-evo-video{display:none;width:100%;border-radius:6px;border:1px solid var(--faint);background:#16171a}
+.am-evo-video.shown{display:block}
+.am-evo-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.am-evo-strip.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.am-evo-thumb{border:1px solid var(--faint);border-radius:6px;overflow:hidden;background:var(--soft);cursor:zoom-in;display:flex;flex-direction:column}
+.am-evo-thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.am-evo-thumb.portrait img{aspect-ratio:4/5;object-fit:cover}
+.am-evo-thumb span{padding:5px 6px;font-size:11px;font-weight:600;color:var(--ink);text-align:center;line-height:1.3;background:var(--paper);border-top:1px solid var(--faint)}
+@media(max-width:720px){.am-grid-2,.am-grid-3,.am-guide-grid,.am-mc-body{grid-template-columns:1fr}.am-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.am-evo-strip,.am-evo-strip.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body class=""><a class="skip" href="#main">跳到正文</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6l9 6 9-6v12l-9-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>AtelierMind</a><button class="menu-button" aria-expanded="false" aria-controls="navigation">菜单</button><nav id="navigation" class="nav" aria-label="主导航"><a href="index.html">主页</a></nav></div></header><main id="main" class="article"><div class="crumb"><a class="" href="index.html">主页</a> / 文章</div><header class="article-head"><div class="meta">2026-12-03</div><h1>艺术家到底舍弃了什么？基于反事实逆向解耦的创作心境解读与重组</h1><p class="lede">绝大多数人走进美术馆时，只能看到墙上的成品画，却看不到画家动笔前眼前真实的海港、河面与光线。这项研究的出发点，是让更多人能够真正品鉴到艺术，直观看见一幅作品如何从平凡现实中诞生，又如何与作者当时的心境、时代交织在一起。通过先逆向重建结构守恒的反事实原景 Ŝ，再读取双边差分 (Ŝ → I)，AtelierMind 让艺术家的每一次保留、扭曲与舍弃变得肉眼可见、可验证且可组合。</p><div class="byline"><span class="byline-avatar">JH</span><span>Jinfa Huang · University of Rochester</span><div class="language" aria-label="Language"><a href="../index.html" aria-current="false">EN</a><a href="../zh/index.html" aria-current="true">中文</a></div></div></header><nav class="toc" aria-label="目录"><div class="toc-inner"><a class="" href="#research-problem">0. 研究动机与核心问题：让更多人看见艺术是如何诞生的</a><a class="" href="#problem">1. 结构守恒与脑补不确定性隔离（H1）</a><a class="" href="#counterfactual-artistx">2. 零记忆杀手锏：在虚拟新画家 Artist X 上证明「反事实抹除」</a><a class="" href="#blind-cycle">3. 双通道心智压缩：用 21 个无布局标量修复盲重绘过冲</a><a class="" href="#cross-artist-temporal">4. 跨画家迁移与意外发现：心智随创作时期演化 E(artist, t)</a><a class="" href="#composable-genre">5. 可组合新艺术流派：按物理语义动态路由，拒绝全局盲混</a><a class="" href="#roadmap">6. 下一步：开源底座跨模型验证与完整论文基准</a></div></nav><div class="article-body"><div class="film" data-film="ateliermind-story"></div>
 
@@ -38,6 +92,44 @@
   <div class="am-kpi"><div class="am-kpi-k">可组合新流派路由</div><div class="am-kpi-v">3 / 3 Clean</div><div class="am-kpi-s">无水场景 S2 零水波误触发</div></div>
 </div>
 <div class="am-formula">I = S × E(artist, t) &nbsp;⟶&nbsp; [ Ŝ*, U(Ŝ*), E_sem, E_photo ] &nbsp;⟶&nbsp; I' = S × E'(artist', t')</div>
+
+
+<details class="am-guide">
+  <summary>
+    <span>指标一分钟读懂：本页全部数字由确定性视觉脚本算出，点此展开 4 组通俗图解</span>
+    <span class="am-guide-toggle">展开 / 收起</span>
+  </summary>
+  <div class="am-guide-grid">
+    <div class="am-guide-item">
+      <h4>1. 反推的现实照片 Ŝ 有没有画歪或瞎编？</h4>
+      <ul>
+        <li><strong>三锚点漂移（px，越低越好）</strong>：自动追踪《日出》中太阳与两艘小船的中心位移（图宽 800 px）。单步直出偏 18.7 px，结构锁定往返闭环仅偏 2.53 px。</li>
+        <li><strong>多假设不确定度 U(Ŝ)（0 至 1）</strong>：独立反推两份现实假设的逐像素分歧。高 U 区域标出雾气或强光吞噬的脑补区，系统只信低 U 共识区。</li>
+      </ul>
+    </div>
+    <div class="am-guide-item">
+      <h4>2. 提取出的心境卡 E 靠不靠谱？</h4>
+      <ul>
+        <li><strong>RGB MAE 与颜色直方图 L1（越低越好）</strong>：无原画盲重绘下的逐像素色差（0 至 255）与整画调色盘分布距离（0 至 2），衡量是否真的把照片拉回目标画。</li>
+        <li><strong>SSIM 与天空抹云合规率（越高越好）</strong>：局部结构相似度（0 至 1）以及 Artist X 测试照天空按规则压平为灰青带的像素占比（真值 99.97%，盲智能体 99.96%）。</li>
+      </ul>
+    </div>
+    <div class="am-guide-item">
+      <h4>3. 跨画家与跨时期迁移是否解耦干净？</h4>
+      <ul>
+        <li><strong>实景边对齐 Edge NCC（越高）与莫奈泄露（越低）</strong>：归一化轮廓与布局相关性（不受整体明暗影响）。相对实景 Ŝ* 越高说明结构接地越牢，相对莫奈原画越低说明脱离原画越干净。</li>
+        <li><strong>暗部亮度分位 p10（0 至 255）</strong>：全图最暗 10% 像素的亮度基准，直观反映雷诺阿从 1869 深沉暗部（38.5）演化至盛期明亮暗部（85.9）。</li>
+      </ul>
+    </div>
+    <div class="am-guide-item">
+      <h4>4. 新流派有没有分区域切换画法？（含正式论文扩充指标）</h4>
+      <ul>
+        <li><strong>高频笔触能量 HF</strong>：原图减去轻微模糊后的平均差异。莫奈柔光水面 HF 低（7.9），梵高厚涂石堡与旋涡天空 HF 高（18.9 至 22.8）。</li>
+        <li><strong>正式论文补齐指标</strong>：后续 Phase 1 与 2 将在确定性指标之上对齐 ECCV 2026《Through Van Gogh's Eyes》引入 ArtFID、CFSD、CLIP Div 与盲测人工评审。</li>
+      </ul>
+    </div>
+  </div>
+</details>
 <section id="research-problem"><h2>0. 研究动机与核心问题：让更多人看见艺术是如何诞生的<a class="heading-link" href="#research-problem" aria-label="章节链接">#</a></h2><p>研究动机：真正品鉴一幅艺术作品，不只是记住画家的名字或墙上的标签，而是理解「艺术是怎么产生的」，也就是普通人眼前平凡的风景，如何结合创作者当下的心境、目光与时代，一步步跃迁成画布上的艺术。但对于历史上绝大多数作品，我们看不到画家面前的原始现实 S，这道最迷人的创作鸿沟也就被隐藏了起来。如果我们能把反事实原景 Ŝ 与成品画 I 并排呈现出来，任何人都能直观「看见」莫奈如何把喧嚣港口的轮廓消融进晨雾，也能看懂 1869 年并肩站在塞纳河畔的莫奈与雷诺阿，为什么把同一片河水画成了两种截然不同的心境。</p><p>形式化研究问题（无原图反事实创作决策解耦）：为了把这份「品鉴心境」的直觉做成严谨可证伪的科学，我们将核心问题定义为：仅给定少量成品艺术作品 {I_i}（完全没有真实原景底图 {S_i}），如何解耦并反推出一个显式、可验证、按物理场景条件触发且可组合的艺术家创作决策算子 E(artist, t)，从而把任意真实世界或另一幅画的底层现实 S 重新映射为 I&#x27; = S × E&#x27;？</p><p>这既不是简单的「画转照片」，也不是传统的「风格迁移」，而是需要同时攻克三个环环相扣的科学难点。第一是反事实抹除的不可辨识性（Counterfactual Omission Gap）：画作 I = S × E 是有损投影，只看成品画分不清「天空没云」是画家主动抹掉了云还是写生当天恰好无云，必须先反推合理原景 Ŝ 再读有向差分 Ŝ → I。第二是病态逆向的归因污染（Ill Posed Inverse Attribution）：单步逆向存在 20 至 60 px 的结构漂移且会在浓雾或强光处自由脑补，必须结合几何守恒锁定与多假设不确定性掩码 U(Ŝ)，防止把编辑器幻觉误读为画家意图。第三是心境表征的可证伪性、时期演化性与可组合性：通过严禁看原画的双通道（E_sem 与 E_photo）盲重绘闭环验证因果充分性，刻画同一画家随年份演化的决策函数 E(artist, t)，并支持跨画家按场景语义无误触发地动态拼装新流派。</p>
 <div class="am-grid-3" style="padding:0;margin:22px 0 26px;">
   <div class="am-kpi"><div class="am-kpi-k">难点 1 · 反事实不可辨识性</div><div style="font-weight:600;font-size:15px;color:var(--ink);margin-bottom:6px;">减法型「抹除决策」不可见</div><div class="am-kpi-s" style="line-height:1.5;">只看成品画 {I} 分不清「没云」是晴天还是画家把云擦了。必须先反推原景 Ŝ，把隐形舍弃显性化为 Ŝ → I 差分。</div></div>
@@ -101,6 +193,68 @@
 </div>
 
 <div class="chart" data-chart="chart_artistx"></div><div class="trace" data-trace="c-agent-trace"></div></section><section id="blind-cycle"><h2>3. 双通道心智压缩：用 21 个无布局标量修复盲重绘过冲<a class="heading-link" href="#blind-cycle" aria-label="章节链接">#</a></h2><p>如何证明提炼出的「心境 E」真能解释这幅画？我们引入严苛的无泄露盲重绘自闭环检验：彻底藏起原画 I、剥离一切画家名与作品名，仅凭锁定的真实照片 Ŝ* 与心智卡 E 让冻结编辑器盲画。Phase 0A 实测显示，纯文字残差反馈（R1）在《鲁昂大教堂》上表现惊艳（RGB MAE 由实景 47.48 降至 28.87，SSIM 提升 69.1%），但在《日出》与《睡莲》上暴露了典型的控制论过冲：诸如「更暗、更沉郁」的形容词导致明度一脚踩进黑夜，MAE 反退至 36.29 与 59.21。</p><p>将心智表征拆为双通道 E = (E_sem, E_photo)，其中 E_photo 仅补充 21 个全局标量（6 色主色板与亮度分位 p10、p50、p90，零空间布局泄露），再配合零泄露 Verifier Best of K 选优（只核对 E_photo 与 Ŝ*，绝不碰原画 I），彻底根治了过冲。莫奈全部 3 幅作品在严格盲重绘下相对实景照片基线均实现 30.0% 至 39.2% 的 RGB MAE 下降与 41.9% 至 45.6% 的色彩直方图距离下降。《印象·日出》往返三锚点漂移锁在 2.53 px，零泄露 Verifier 2 次全部精准命中真实误差更低的候选。</p>
+<div class="am-fig am-mc" id="mind-card-studio">
+  <div class="am-bar">
+    <span class="am-bar-title">交互演示 · 在线查阅并导出真实双通道心境卡 (E_sem, E_photo)</span>
+    <div class="am-pills">
+      <button class="am-pill active" data-mc-card="monet_sunrise">莫奈 1872《日出》</button>
+      <button class="am-pill" data-mc-card="artistX">盲测 Artist X</button>
+      <button class="am-pill" data-mc-card="renoir_early">早期雷诺阿 1867 至 1870</button>
+      <button class="am-pill" data-mc-card="renoir_high">盛期雷诺阿 1875 至 1879</button>
+    </div>
+  </div>
+  <div class="am-mc-body">
+    <div class="am-mc-panel">
+      <div class="am-mc-kicker">
+        <span>通道 1 · E_sem（人类可读的创作心境与决策规则）</span>
+        <span>提取自低 U(Ŝ) 差分</span>
+      </div>
+      <div class="am-mc-tone">
+        <div class="am-mc-tone-lbl">L1 · 心境与艺术品鉴解读</div>
+        <div data-mc-tone></div>
+      </div>
+      <div class="am-mc-kicker" style="margin-top:2px;">
+        <span>L2 · 场景条件视觉决策（IF 物理区域 → THEN 保留 / 改写 / 省略）</span>
+      </div>
+      <div class="am-mc-rules" data-mc-rules></div>
+    </div>
+    <div class="am-mc-panel">
+      <div class="am-mc-kicker">
+        <span>通道 2 · E_photo（可验证的 21 维无布局色光锚点）</span>
+        <span>零空间布局泄露</span>
+      </div>
+      <div class="am-swatch-grid" data-mc-swatches></div>
+      <div class="am-lum-box">
+        <div class="am-mc-kicker">
+          <span>全图亮度分位标尺（0 纯黑 至 255 纯白）</span>
+        </div>
+        <div class="am-lum-bar">
+          <div class="am-lum-mark am-lum-p10" data-mc-p10 style="left:37%"></div>
+          <div class="am-lum-mark am-lum-p50" data-mc-p50 style="left:43%"></div>
+          <div class="am-lum-mark am-lum-p90" data-mc-p90 style="left:49%"></div>
+        </div>
+        <div class="am-lum-stats">
+          <div class="am-lum-stat"><span>p10 暗部</span><strong data-mc-p10-v>94.3</strong></div>
+          <div class="am-lum-stat"><span>p50 中间调</span><strong data-mc-p50-v>110.9</strong></div>
+          <div class="am-lum-stat"><span>p90 高光</span><strong data-mc-p90-v>126.2</strong></div>
+        </div>
+      </div>
+      <div class="am-ver-box" data-mc-ver></div>
+    </div>
+  </div>
+  <div class="am-mc-actions">
+    <span class="am-badge-muted">产出流程：画作 I → 反推 Ŝ* 与 U(Ŝ*) → VLM 读取低 U 差分产出 E_sem + 脚本提取 E_photo → 盲重绘自检通过后输出 JSON</span>
+    <div class="am-mc-btns">
+      <button type="button" class="am-pill" data-mc-toggle data-show="查看 JSON" data-hide="收起 JSON">查看 JSON</button>
+      <button type="button" class="am-pill" data-mc-copy data-orig="复制 JSON" data-done="已复制">复制 JSON</button>
+      <button type="button" class="am-pill active" data-mc-dl>导出 .json 心境卡</button>
+    </div>
+  </div>
+  <pre class="am-mc-json"></pre>
+  <script type="application/json">{"monet_sunrise": {"e_sem": {"L1_affective_tone": "克制而短暂的黎明凝视，画家并非在记录工业港口，而是捕捉转瞬即逝的晨雾与色光振动。空气与水雾凌驾于清晰轮廓之上，只把唯一的暖色视觉重心留给孤立的红日与破碎倒影。", "L2_scene_rules": [{"kind": "omit", "tag": "省略", "region": "IF 远景工业港桅杆、吊车与索具", "action": "抹去清晰的窗格、索具与硬建筑边界，化作半透明烟蓝灰竖向薄涂，让港口建筑漂浮在晨雾中。"}, {"kind": "trans", "tag": "改写", "region": "IF 低空太阳与水面纵列倒影", "action": "将太阳画作几乎无白光晕的孤立朱红圆盘，并将水面垂直光柱拆成一行行扁平横向橙红短笔触。"}, {"kind": "keep", "tag": "保留", "region": "IF 前景与中景划桨小船", "action": "锁死船只与人物的几何坐标，将衣物与木纹压成深蓝灰剪影，作为薄雾画面的视觉锚点。"}, {"kind": "trans", "tag": "改写", "region": "IF 港湾水雾与高空云霞", "action": "将全画八成区域压缩进极窄的灰蓝与淡杏中灰亮度带，依靠冷暖色相微差而非强烈黑白反差表现微光。"}]}, "e_photo": {"mean_rgb": [110.6, 112.4, 98.6], "lum_p10_p50_p90": [94.3, 110.9, 126.2], "swatches": [{"hex": "#54645A", "pct": 21.1}, {"hex": "#687269", "pct": 19.9}, {"hex": "#6D796C", "pct": 17.2}, {"hex": "#756A5A", "pct": 16.6}, {"hex": "#827666", "pct": 14.9}, {"hex": "#878371", "pct": 10.3}]}, "verification": {"protocol": "已验证 · 严禁看原画且无画家名盲重绘闭环", "result": "盲重绘 R1.5 色差较原照片降低 33.1%（20.96 降至 14.03），色彩直方图距离 0.407，三锚点往返漂移 2.53 px，输出亮度分位 [94.3, 112.3, 126.8] 贴合真迹 [94.3, 110.9, 126.2]。"}, "export_json": {"schema": "ateliermind.dual_channel_mind_card.v1", "artist_period": "Claude Monet (1872, Impression Sunrise)", "blind_protocol": {"target_painting_hidden": true, "artist_name_stripped": true, "uncertainty_gate": "U(S_hat) < 0.25"}, "E_sem": {"L1_affective_tone": "Quiet, fleeting dawn contemplation where atmosphere overrides physical edges.", "L2_scene_rules": [{"if_region": "distant_port_masts_and_cranes", "type": "omit", "then_operator": "Dissolve crisp rigging and architectural borders into thin smoky blue grey vertical washes."}, {"if_region": "low_solar_disc_and_reflection", "type": "transform", "then_operator": "Isolate flat vermilion orange orb with broken horizontal coral water dabs."}, {"if_region": "foreground_rowboats", "type": "keep", "then_operator": "Lock spatial anchors and compress into dark slate silhouettes."}]}, "E_photo": {"zero_spatial_layout": true, "scalar_count": 21, "mean_rgb": [110.6, 112.4, 98.6], "lum_p10_p50_p90": [94.3, 110.9, 126.2], "swatches": ["#54645A (21.1%)", "#687269 (19.9%)", "#6D796C (17.2%)", "#756A5A (16.6%)", "#827666 (14.9%)", "#878371 (10.3%)"]}, "verified_blind_cycle": {"rgb_mae": 14.03, "photo_baseline_mae": 20.96, "hist_l1": 0.407, "anchor_drift_px": 2.53}}}, "artistX": {"e_sem": {"L1_affective_tone": "全盲智能体在历史上不存在的新画家 Artist X 上自主归纳的心境卡。高度秩序化的版画式平面构成取代自然光影，把天空浮云与水面真实倒影彻底抹除并替换为几何色带。", "L2_scene_rules": [{"kind": "omit", "tag": "省略", "region": "IF 可见天空与云层", "action": "彻底抹平所有白云形态与自然天空渐变，替换为平涂哑光灰青色水平阶梯带。"}, {"kind": "omit", "tag": "省略", "region": "IF 水面与建筑树影倒影", "action": "删除水面真实倒影与自然波纹，替换为交替排列的赭金与炭黑木刻横条。"}, {"kind": "trans", "tag": "改写", "region": "IF 建筑墙体、屋顶与窗框", "action": "剥离墙面原色改为灰白与石墨斜排线，并用利落的朱红细线描出全部建筑轮廓与窗框。"}, {"kind": "keep", "tag": "保留", "region": "IF 岸边树木与前后遮挡关系", "action": "严格保留物理遮挡边界与景深顺序，同时将植被压暗为低饱和炭橄榄灰。"}]}, "e_photo": {"mean_rgb": [119.1, 116.4, 93.7], "lum_p10_p50_p90": [61.5, 114.0, 167.3], "swatches": [{"hex": "#88AEA6", "pct": 25.1}, {"hex": "#4A4E3D", "pct": 23.0}, {"hex": "#6F6149", "pct": 19.2}, {"hex": "#AE8C75", "pct": 12.5}, {"hex": "#C88730", "pct": 10.8}, {"hex": "#272B2B", "pct": 9.4}]}, "verification": {"protocol": "已验证 · 全盲 C_agent 消融（未见真照片、未见规则文本）", "result": "未见带云城堡测试照取得 RGB MAE 19.75（较仅看画基线降低 30.1%）、SSIM 0.6397、Layout NCC 0.9453，天空抹云合规率达 99.96%（真值 99.97%）。"}, "export_json": {"schema": "ateliermind.dual_channel_mind_card.v1", "artist_period": "Synthetic Artist X (Zero Memorization Benchmark, Blind C_agent)", "blind_protocol": {"true_train_photos_hidden": true, "rule_prompt_hidden": true, "test_gt_hidden": true}, "E_sem": {"L1_affective_tone": "Strict regional graphic print grammar replacing atmospheric depth with stepped bands and vermilion architectural lines.", "L2_scene_rules": [{"if_region": "open_sky_and_clouds", "type": "omit", "then_operator": "Erase clouds and gradients completely into matte sage teal horizontal bands."}, {"if_region": "open_water_reflections", "type": "omit", "then_operator": "Replace reflections with alternating amber ochre and charcoal ink horizontal bars."}, {"if_region": "architecture_masonry", "type": "transform", "then_operator": "Desaturate walls to hatched parchment and outline structural edges in vermilion ink."}, {"if_region": "foliage", "type": "keep", "then_operator": "Keep occlusion contours and mute into dark charcoal olive washes."}]}, "E_photo": {"zero_spatial_layout": true, "scalar_count": 21, "mean_rgb": [119.1, 116.4, 93.7], "lum_p10_p50_p90": [61.5, 114.0, 167.3], "swatches": ["#88AEA6 (25.1%)", "#4A4E3D (23.0%)", "#6F6149 (19.2%)", "#AE8C75 (12.5%)", "#C88730 (10.8%)", "#272B2B (9.4%)"]}, "verified_blind_test": {"rgb_mae": 19.75, "a_only_i_mae": 28.24, "ssim": 0.6397, "sky_compliance_pct": 99.96}}}, "renoir_early": {"e_sem": {"L1_affective_tone": "早期雷诺阿（1867 至 1870，从巴比松写实迈向早期印象派）。画面保留沉稳厚重的明暗跨度，在树荫、船身与衣物处牢牢守住深墨绿与炭灰暗部，以洁净象牙白高光托起河面阳光。", "L2_scene_rules": [{"kind": "keep", "tag": "保留", "region": "IF 树荫、岸边阴影与深色船体", "action": "保留深沉的暗部基准（深墨绿与炭黑灰），不把所有暗影抬亮成粉紫色。"}, {"kind": "trans", "tag": "改写", "region": "IF 阳光下的休闲人物与浅色衣裙", "action": "将阳光下的人物服饰画成柔和象牙白与银灰褶皱，赋予温润的肤色与生动姿态。"}, {"kind": "trans", "tag": "改写", "region": "IF 受光河面与波纹", "action": "用轻快短促笔触打破河面，交织深橄榄树影、淡蓝天光与暖白碎光。"}, {"kind": "omit", "tag": "省略", "region": "IF 远景人物五官与精细砖石细节", "action": "省略远景琐碎五官与硬线条，用利落色点保留人群聚会氛围。"}]}, "e_photo": {"mean_rgb": [124.1, 129.4, 120.1], "lum_p10_p50_p90": [45.5, 116.8, 213.2], "swatches": [{"hex": "#C8CCD2", "pct": 25.6}, {"hex": "#4C5543", "pct": 20.7}, {"hex": "#253027", "pct": 18.3}, {"hex": "#727362", "pct": 17.3}, {"hex": "#969B95", "pct": 13.1}, {"hex": "#DED2B0", "pct": 5.0}]}, "verification": {"protocol": "已验证 · 1869《青蛙塘》同期时间轴盲测（零同景重叠）", "result": "盲预测 1869 雷诺阿暗部 p10 精准落在 40.4（距 1869 真迹 38.5 仅差 1.9），色彩直方图距离降至 0.330（反超 A_direct 的 0.337），实景边对齐 0.759。"}, "export_json": {"schema": "ateliermind.dual_channel_mind_card.v1", "artist_period": "Auguste Renoir (1867 to 1870, Early Pre High Impressionist)", "blind_protocol": {"held_out_1869_gt_hidden": true, "reference_works": ["Le Pont des Arts (1867)", "La Promenade (1870)"]}, "E_sem": {"L1_affective_tone": "Grounded early tonal contrast pairing deep Barbizon ink green shadows with crisp sunlit ivory highlights.", "L2_scene_rules": [{"if_region": "canopy_shade_and_hulls", "type": "keep", "then_operator": "Keep deep ink green and charcoal shadow floor without pastel lifting."}, {"if_region": "sunlit_figures", "type": "transform", "then_operator": "Render dresses in warm ivory and silver grey folds with intimate social warmth."}, {"if_region": "river_water", "type": "transform", "then_operator": "Break water into brisk flickering short dabs blending dark canopy reflection with sky sparkle."}]}, "E_photo": {"zero_spatial_layout": true, "scalar_count": 21, "mean_rgb": [124.1, 129.4, 120.1], "lum_p10_p50_p90": [45.5, 116.8, 213.2], "swatches": ["#C8CCD2 (25.6%)", "#4C5543 (20.7%)", "#253027 (18.3%)", "#727362 (17.3%)", "#969B95 (13.1%)", "#DED2B0 (5.0%)"]}, "verified_1869_reveal": {"pred_p10": 40.4, "gt_1869_p10": 38.5, "color_hist_l1": 0.33, "edge_ncc_vs_S": 0.759}}}, "renoir_high": {"e_sem": {"L1_affective_tone": "盛期印象派雷诺阿（1875 至 1879，《小舟》与《沙图划船者》）。纯黑颜料几乎彻底退场，通透的钴蓝、淡紫、暖桃粉与镉黄阳光填满暗部，画面洋溢轻盈温暖的日光氛围。", "L2_scene_rules": [{"kind": "omit", "tag": "省略", "region": "IF 照片中的深黑阴影与暗剪影", "action": "彻底剔除纯黑色阴影，将暗部亮度大幅抬高 18 至 24 个灰度值，转为通透的靛蓝与淡紫蓝。"}, {"kind": "trans", "tag": "改写", "region": "IF 木船与受光暖色物体", "action": "将写实深棕木船提亮为发光的镉黄与暖橙金色，并在蓝色河水中投下珊瑚橙倒影。"}, {"kind": "trans", "tag": "改写", "region": "IF 阳光下的人物与岸边绿树", "action": "将清晰轮廓柔化一半以上，化作羽毛般轻盈的粉白、蜜桃肤色与紫绿交织细笔触。"}, {"kind": "keep", "tag": "保留", "region": "IF 人物社交焦点与河岸布局", "action": "始终以人物的温暖存在感为核心焦点，而非将其消融为冷色调暗色块。"}]}, "e_photo": {"mean_rgb": [126.0, 130.5, 123.5], "lum_p10_p50_p90": [84.3, 125.0, 176.8], "swatches": [{"hex": "#98988F", "pct": 19.5}, {"hex": "#6A7D81", "pct": 19.0}, {"hex": "#545B53", "pct": 17.9}, {"hex": "#B4B6B4", "pct": 17.9}, {"hex": "#91774D", "pct": 16.2}, {"hex": "#395F7A", "pct": 9.6}]}, "verification": {"protocol": "已验证 · 在 1869《青蛙塘》上发现创作时期漂移 E(artist, t)", "result": "成功削减 26.1% 莫奈布局泄露（0.889 降至 0.657），同时暗部抬升至 p10 = 87.0（忠实匹配盛期雷诺阿 84.3 而非 1869 真迹 38.5）。点左侧切换早期雷诺阿可见暗部标尺瞬间回落。"}, "export_json": {"schema": "ateliermind.dual_channel_mind_card.v1", "artist_period": "Auguste Renoir (1875 to 1879, High Impressionist)", "blind_protocol": {"held_out_1869_gt_hidden": true, "reference_works": ["The Skiff (1875)", "Oarsmen at Chatou (1879)"]}, "E_sem": {"L1_affective_tone": "Airy sunlit optimism banishing black shadows in favor of glowing indigo, cadmium gold, and soft rose.", "L2_scene_rules": [{"if_region": "dark_shadows", "type": "omit", "then_operator": "Eliminate pure black and lift p10 shadow floor into luminous indigo violet."}, {"if_region": "wooden_boats", "type": "transform", "then_operator": "Shift brown wood toward glowing cadmium yellow and golden orange."}, {"if_region": "figures_and_reeds", "type": "transform", "then_operator": "Dissolve crisp borders into gossamer feathery pastel strokes."}]}, "E_photo": {"zero_spatial_layout": true, "scalar_count": 21, "mean_rgb": [126.0, 130.5, 123.5], "lum_p10_p50_p90": [84.3, 125.0, 176.8], "swatches": ["#98988F (19.5%)", "#6A7D81 (19.0%)", "#545B53 (17.9%)", "#B4B6B4 (17.9%)", "#91774D (16.2%)", "#395F7A (9.6%)"]}, "verified_1869_reveal": {"pred_p10": 87.0, "monet_leakage_ncc": 0.657, "edge_ncc_vs_S": 0.53}}}}</script>
+</div>
+
+
 <div class="am-fig am-expa">
   <div class="am-bar">
     <span class="am-bar-title">图 3 · 无原画与无画家名盲重绘自闭环：纯文本过冲 vs 双通道 E_sem + E_photo 修复</span>
@@ -147,6 +301,37 @@
 </div>
 
 <div class="chart" data-chart="chart_expa"></div></section><section id="cross-artist-temporal"><h2>4. 跨画家迁移与意外发现：心智随创作时期演化 E(artist, t)<a class="heading-link" href="#cross-artist-temporal" aria-label="章节链接">#</a></h2><p>首先，在「莫奈 → 梵高」跨画家迁移上，经由锁定实景 Ŝ* 与梵高双边差分算子（从《罗讷河上的星夜》与《麦田里的丝柏》提取）生成的作品 3 幅全部完胜直接画转画基线。《日出》对实景的边缘对齐提升 3.5 倍（0.088 升至 0.306），同时莫奈原画布局泄露大降 66.7%（0.691 降至 0.230）。《鲁昂大教堂》实景边对齐提升 77.6%（0.416 升至 0.740），厚涂笔触能量达到 30.2。</p><p>接着，我们在 1869 年夏天莫奈与雷诺阿塞纳河畔并肩写生的《青蛙塘》上做了完全拆盲测试（在预测完成前连主控编排器都未查看 1869 雷诺阿真迹）。C_agent 从雷诺阿两张后期河景（1875《小舟》与 1879《沙图划船者》）提取双边差分并注入 Ŝ。拆盲后出现了极富洞察的科学发现：C_agent 干净剥离了 26.1% 的莫奈横条泄露（0.889 降至 0.657），物理边对齐大涨 54.4%（0.343 升至 0.530），并准确预测了雷诺阿温暖生动的人物社交与轻盈碎光。同时，它的暗部抬升（p10 = 87.0）忠实复现的是 1875 至 1879 盛期雷诺阿（p10 = 85.9），而 1869 早期雷诺阿真迹仍带有巴比松式的深暗影（p10 = 38.5）。这直接说明艺术家心境并非静态身份标签，而是随创作时期演化的函数 E(artist, t)。</p>
+<div class="am-fig am-evo" id="monet-evolution-video">
+  <div class="am-bar">
+    <span class="am-bar-title">视频演示 · 莫奈 55 年心境演进 E(Monet, t)：同一海港日出与梵高自画像的跨时期重绘</span>
+    <div class="am-pills">
+      <button class="am-pill active" data-evo="sun" data-note="锁定同一片 1872 年勒阿弗尔晨港实景 Ŝ*，看莫奈跨越 55 年的心境与视觉演化：从 1867 早期写实海港，经由真实的 1872《印象·日出》，一路演进至 1894 盛期光色拆解与 1922 晚年白内障时期的炽热抽象表现。">莫奈《日出》55 年演化</button>
+      <button class="am-pill" data-evo="vg" data-note="跨画家时代迁移实验：先将 1889 年梵高《自画像》逆向还原为无漩涡笔触的真实 1889 肖像照片 Ŝ*，再把莫奈 1867、1872、1894、1922 四个时期的心境算子依次施加到同一张锁定肖像上。">莫奈 4 个时期画梵高自画像</button>
+    </div>
+  </div>
+  <div class="am-evo-stage">
+    <video class="am-evo-video shown" data-key="sun" src="../media/monet_sunrise_evolution.mp4" controls autoplay loop muted playsinline></video>
+    <video class="am-evo-video" data-key="vg" src="../media/vg_monet_eras.mp4" controls loop muted playsinline></video>
+    <div class="am-evo-strip" data-key="sun">
+      <div class="am-evo-thumb"><img src="../media/evo_sun_s0.webp" alt="锁定勒阿弗尔晨港实景照片 Ŝ*"><span>0 · 实景照片 Ŝ*</span></div>
+      <div class="am-evo-thumb"><img src="../media/evo_sun_1867.webp" alt="1867 早期写实莫奈（基于圣阿德雷斯海滩差分）"><span>1 · 早期 1867</span></div>
+      <div class="am-evo-thumb"><img src="../media/evo_sun_1872.webp" alt="1872 真实历史名画《印象·日出》"><span>2 · 1872 真迹</span></div>
+      <div class="am-evo-thumb"><img src="../media/evo_sun_1894.webp" alt="1894 盛期光色拆解莫奈（基于鲁昂大教堂差分）"><span>3 · 中期 1894</span></div>
+      <div class="am-evo-thumb"><img src="../media/evo_sun_1922.webp" alt="1922 晚年吉维尼白内障时期莫奈（基于 MoMA 日本桥差分）"><span>4 · 晚期 1922</span></div>
+    </div>
+    <div class="am-evo-strip six" data-key="vg" style="display:none">
+      <div class="am-evo-thumb portrait"><img src="../media/evo_vg_orig.webp" alt="1889 梵高《自画像》原画（奥赛博物馆）"><span>1889 梵高原画</span></div>
+      <div class="am-evo-thumb portrait"><img src="../media/evo_vg_s0.webp" alt="逆向重建 1889 真实肖像照 Ŝ*（剥离梵高漩涡）"><span>逆向实景照 Ŝ*</span></div>
+      <div class="am-evo-thumb portrait"><img src="../media/evo_vg_1867.webp" alt="1867 早期写实莫奈笔下的梵高"><span>莫奈 1867</span></div>
+      <div class="am-evo-thumb portrait"><img src="../media/evo_vg_1872.webp" alt="1872 印象派莫奈笔下的梵高"><span>莫奈 1872</span></div>
+      <div class="am-evo-thumb portrait"><img src="../media/evo_vg_1894.webp" alt="1894 盛期光色莫奈笔下的梵高"><span>莫奈 1894</span></div>
+      <div class="am-evo-thumb portrait"><img src="../media/evo_vg_1922.webp" alt="1922 晚年白内障时期莫奈笔下的梵高"><span>莫奈 1922</span></div>
+    </div>
+  </div>
+  <div class="am-note" data-evo-note>锁定同一片 1872 年勒阿弗尔晨港实景 Ŝ*，看莫奈跨越 55 年的心境与视觉演化：从 1867 早期写实海港，经由真实的 1872《印象·日出》，一路演进至 1894 盛期光色拆解与 1922 晚年白内障时期的炽热抽象表现。</div>
+</div>
+
+
 <div class="am-fig am-m2vg">
   <div class="am-bar">
     <span class="am-bar-title">图 4A · 莫奈 → 梵高跨画家迁移：画转画直迁 vs 经由锁定实景 Ŝ* 路由</span>
@@ -230,11 +415,11 @@
   </div>
 </div>
 
-<div class="chart" data-chart="chart_p04"></div></section><section id="roadmap"><h2>6. 下一步：开源底座跨模型验证与完整论文基准<a class="heading-link" href="#roadmap" aria-label="章节链接">#</a></h2><p>Phase 0A 与 0B 已在冻结闭源编辑器上跑通全部核心机制。下一阶段（Phase 1）将把 AtelierMind 封装为底座无关的开源 Python Agent 框架，在远端 GPU 开源编辑模型（Qwen Image Edit 与 FLUX.1 Kontext）上验证跨底座普适性，并扩展至 ZeroMem 5（5 位零记忆合成画家共 25 张盲测）、BlindCycle 30（6 位大师 30 幅馆藏作品）与历史跨时期心智演化轨迹 E(artist, t)。</p><div class="code-wrap"><button class="copy-button">复制</button><pre><code># AtelierMind Core Loop (Editor Agnostic)
+<div class="chart" data-chart="chart_p04"></div></section><section id="roadmap"><h2>6. 下一步：开源底座跨模型验证与完整论文基准<a class="heading-link" href="#roadmap" aria-label="章节链接">#</a></h2><p>Phase 0A 与 0B 已在冻结闭源编辑器上跑通全部核心机制。下一阶段（Phase 1）将把 AtelierMind 封装为底座无关的开源 Python Agent 框架，在远端 GPU 开源编辑模型（Qwen Image Edit 与 FLUX.1 Kontext）上验证跨底座普适性，并扩展至 ZeroMem 5（5 位零记忆合成画家共 25 张盲测）、BlindCycle 30（6 位大师 30 幅馆藏作品）与历史跨时期心智演化轨迹 E(artist, t)。</p><p>与 ECCV 2026《Through Van Gogh&#x27;s Eyes》（全局风格迁移 GST）的对照定位：Jeongha Lee 等人从每位画家的数百幅成品画中在扩散模型 h 空间学习全局风格残差，有效缓解了写画家名带来的提示词偏置，并在 WikiArt 上以 ArtFID、FID、CFSD 与 CLIP Div 验证了多画家重绘。AtelierMind 在四个关键维度上与其形成清晰互补与突破：仅需 2 至 5 幅少样本画作、经由反事实 Ŝ → I 发现省略类决策、输出人类可读可验证的双通道心境卡（而非黑盒隐向量），以及支持按时期演化的 E(artist, t) 与区域条件组合。后续 Phase 1 与 2 正式评测中，我们会直接将其作为强基线对比，并在现有确定性指标之上引入 ArtFID、CFSD、CLIP Div 与盲测人工评估。</p><div class="code-wrap"><button class="copy-button">复制</button><pre><code># AtelierMind Core Loop (Editor Agnostic)
 S_hat, U_mask = m1_inverse_reality(I_art, K=3, cv_anchor_lock=True)
 E_sem, E_photo = m2_extract_mind(S_hat, I_art, valid_mask=(U_mask &lt; tau))
 I_cycle = m2_blind_self_cycle(S_hat, E_sem, E_photo, select=&#x27;zero_leakage_verifier&#x27;)
-I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_vg[&#x27;sky_arch&#x27;]])</code></pre></div></section><h2>参考资料</h2><ol class="notes"><li><a class="" href="https://openaccess.thecvf.com/">What Was Monet Seeing While Painting? (ECCVW 2018)</a></li><li><a class="" href="https://openaccess.thecvf.com/">Art2Real: Unfolding the Reality of Artworks via Semantically Aware Image Translation (CVPR 2019)</a></li><li><a class="" href="https://www.metmuseum.org/art/collection/search/437135">Metropolitan Museum of Art Open Access: Claude Monet, La Grenouillère (1869)</a></li><li><a class="" href="https://collection.nationalmuseum.se/">Nationalmuseum Stockholm: Auguste Renoir, La Grenouillère (1869)</a></li></ol><h2>引用</h2><div class="code-wrap"><button class="copy-button">复制</button><pre><code>@misc{huang2026ateliermind,
+I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_vg[&#x27;sky_arch&#x27;]])</code></pre></div></section><h2>参考资料</h2><ol class="notes"><li><a class="" href="https://lakeeye1220.github.io/Global_Style_Transfer/">Through Van Gogh&#x27;s Eyes: Global Style Transfer with Diffusion Models (ECCV 2026, Jeongha Lee et al.)</a></li><li><a class="" href="https://openaccess.thecvf.com/content/ICCV2025/papers/Huang_ArtEditor_Learning_Customized_Instructional_Image_Editor_from_Few-Shot_Examples_ICCV_2025_paper.pdf">ArtEditor: Learning Customized Instructional Image Editor from Few Shot Examples (ICCV 2025)</a></li><li><a class="" href="https://arxiv.org/abs/2608.05213">StyleComposer: Composable Style Transfer across Color, Texture, and Structure (arXiv 2026)</a></li><li><a class="" href="https://arxiv.org/abs/2611.33894">Selective Image Analogy (arXiv 2026)</a></li><li><a class="" href="https://openaccess.thecvf.com/content_ECCVW_2018/papers/11130/Tomei_What_was_Monet_seeing_while_painting_Translating_artworks_to_photo-realistic_ECCVW_2018_paper.pdf">What Was Monet Seeing While Painting? (ECCVW 2018, Matteo Tomei et al.)</a></li><li><a class="" href="https://openaccess.thecvf.com/content_CVPR_2019/papers/Tomei_Art2Real_Unfolding_the_Reality_of_Artworks_via_Semantically-Aware_Image-To-Image_Translation_CVPR_2019_paper.pdf">Art2Real: Unfolding the Reality of Artworks via Semantically Aware Image Translation (CVPR 2019)</a></li><li><a class="" href="https://www.metmuseum.org/art/collection/search/437135">Metropolitan Museum of Art Open Access: Claude Monet, La Grenouillère (1869)</a></li><li><a class="" href="https://collection.nationalmuseum.se/en/collection/item/19486/">Nationalmuseum Stockholm: Auguste Renoir, La Grenouillère (1869)</a></li></ol><h2>引用</h2><div class="code-wrap"><button class="copy-button">复制</button><pre><code>@misc{huang2026ateliermind,
   title={AtelierMind: Counterfactual Inverse Decoupling of Artistic Minds via Scene Conditioned Decision Operators},
   author={Huang, Jinfa},
   year={2026},
@@ -334,15 +519,123 @@ I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_v
     dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   }
-  document.querySelectorAll('.am-slot').forEach(slot => {
+  document.querySelectorAll('.am-slot, .am-evo-thumb').forEach(slot => {
     slot.addEventListener('click', () => {
-      const img = slot.querySelector('img.shown');
+      const img = slot.querySelector('img.shown') || slot.querySelector('img');
       if (!img) return;
       dlg.querySelector('img').src = img.src;
       dlg.querySelector('img').alt = img.alt;
       dlg.querySelector('.lightbox-caption').textContent = img.alt;
       dlg.showModal();
     });
+  });
+
+  document.querySelectorAll('.am-evo').forEach(fig => {
+    fig.querySelectorAll('[data-evo]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.evo;
+        fig.querySelectorAll('[data-evo]').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        fig.querySelectorAll('.am-evo-video').forEach(v => {
+          const on = v.dataset.key === k;
+          v.classList.toggle('shown', on);
+          if (on) { v.currentTime = 0; v.play().catch(() => {}); } else { v.pause(); }
+        });
+        fig.querySelectorAll('.am-evo-strip').forEach(s => {
+          s.style.display = s.dataset.key === k ? 'grid' : 'none';
+        });
+        const note = fig.querySelector('[data-evo-note]');
+        if (note && btn.dataset.note) note.textContent = btn.dataset.note;
+      });
+    });
+  });
+
+  document.querySelectorAll('.am-mc').forEach(box => {
+    const dataEl = box.querySelector('script[type="application/json"]');
+    if (!dataEl) return;
+    const cards = JSON.parse(dataEl.textContent);
+    let curKey = Object.keys(cards)[0];
+    const toneEl = box.querySelector('[data-mc-tone]');
+    const rulesEl = box.querySelector('[data-mc-rules]');
+    const swEl = box.querySelector('[data-mc-swatches]');
+    const p10M = box.querySelector('[data-mc-p10]');
+    const p50M = box.querySelector('[data-mc-p50]');
+    const p90M = box.querySelector('[data-mc-p90]');
+    const p10V = box.querySelector('[data-mc-p10-v]');
+    const p50V = box.querySelector('[data-mc-p50-v]');
+    const p90V = box.querySelector('[data-mc-p90-v]');
+    const verEl = box.querySelector('[data-mc-ver]');
+    const jsonEl = box.querySelector('.am-mc-json');
+    const copyBtn = box.querySelector('[data-mc-copy]');
+    const dlBtn = box.querySelector('[data-mc-dl]');
+    const togBtn = box.querySelector('[data-mc-toggle]');
+
+    function escHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function render(key) {
+      curKey = key;
+      const c = cards[key];
+      if (!c) return;
+      toneEl.textContent = c.e_sem.L1_affective_tone;
+      rulesEl.innerHTML = c.e_sem.L2_scene_rules.map(r => {
+        const cls = r.kind === 'omit' ? 'am-tag-omit' : (r.kind === 'keep' ? 'am-tag-keep' : 'am-tag-trans');
+        return '<div class="am-mc-rule"><div class="am-mc-rule-top"><span class="am-tag ' + cls + '">' + escHtml(r.tag) + '</span><span class="am-mc-region">' + escHtml(r.region) + '</span></div><div>' + escHtml(r.action) + '</div></div>';
+      }).join('');
+      swEl.innerHTML = c.e_photo.swatches.map(s => (
+        '<div class="am-swatch-chip"><div class="am-swatch-color" style="background:' + escHtml(s.hex) + '"></div><div class="am-swatch-meta"><span>' + escHtml(s.hex) + '</span><span>' + escHtml(s.pct) + '%</span></div></div>'
+      )).join('');
+      const [p10, p50, p90] = c.e_photo.lum_p10_p50_p90;
+      p10M.style.left = Math.max(2, Math.min(98, p10 / 255 * 100)) + '%';
+      p50M.style.left = Math.max(2, Math.min(98, p50 / 255 * 100)) + '%';
+      p90M.style.left = Math.max(2, Math.min(98, p90 / 255 * 100)) + '%';
+      p10V.textContent = p10;
+      p50V.textContent = p50;
+      p90V.textContent = p90;
+      verEl.innerHTML = '<strong>' + escHtml(c.verification.protocol) + '</strong>' + escHtml(c.verification.result);
+      jsonEl.textContent = JSON.stringify(c.export_json, null, 2);
+    }
+
+    box.querySelectorAll('[data-mc-card]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        box.querySelectorAll('[data-mc-card]').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        render(btn.dataset.mcCard);
+      });
+    });
+    if (togBtn) {
+      togBtn.addEventListener('click', () => {
+        const open = jsonEl.classList.toggle('open');
+        togBtn.textContent = open ? togBtn.dataset.hide : togBtn.dataset.show;
+      });
+    }
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const txt = jsonEl.textContent;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(txt).then(() => {
+            const orig = copyBtn.dataset.orig;
+            copyBtn.textContent = copyBtn.dataset.done;
+            setTimeout(() => { copyBtn.textContent = orig; }, 1600);
+          }).catch(() => {});
+        }
+      });
+    }
+    if (dlBtn) {
+      dlBtn.addEventListener('click', () => {
+        const blob = new Blob([jsonEl.textContent + '
+'], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'ateliermind_' + curKey + '_mind_card.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      });
+    }
+    render(curKey);
   });
 })();
 </script></body></html>

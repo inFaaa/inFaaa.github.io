@@ -27,7 +27,61 @@
 .am-kpi-v{font-size:22px;font-weight:600;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
 .am-kpi-s{font-size:12px;color:var(--muted);margin-top:4px}
 .am-formula{margin:24px 0;padding:16px 18px;border:1px solid var(--faint);border-radius:8px;background:var(--soft);font-family:var(--mono);font-size:13.5px;color:var(--ink);text-align:center;letter-spacing:-.01em;white-space:nowrap;overflow-x:auto}
-@media(max-width:700px){.am-grid-2,.am-grid-3{grid-template-columns:1fr}.am-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.am-guide{margin:0 0 28px;border:1px solid var(--faint);border-radius:8px;background:var(--paper);overflow:hidden}
+.am-guide summary{cursor:pointer;list-style:none;padding:12px 16px;background:var(--soft);font-size:14px;font-weight:600;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.am-guide summary::-webkit-details-marker{display:none}
+.am-guide-toggle{font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:500;flex-shrink:0}
+.am-guide[open] summary{border-bottom:1px solid var(--faint)}
+.am-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px}
+.am-guide-item{border:1px solid var(--faint);border-radius:6px;padding:12px 14px;background:var(--soft)}
+.am-guide-item h4{margin:0 0 8px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.am-guide-item ul{margin:0;padding-left:16px;font-size:13px;line-height:1.58;color:var(--muted)}
+.am-guide-item li{margin-bottom:5px}
+.am-guide-item strong{color:var(--ink);font-weight:600}
+.am-mc-body{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;padding:14px}
+.am-mc-panel{border:1px solid var(--faint);border-radius:6px;background:var(--soft);padding:13px 14px;display:flex;flex-direction:column;gap:11px}
+.am-mc-kicker{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.am-mc-tone{background:var(--paper);border:1px solid var(--faint);border-radius:6px;padding:10px 12px;font-size:13.5px;line-height:1.58;color:var(--ink)}
+.am-mc-tone-lbl{font-size:11.5px;font-weight:600;color:var(--blue);margin-bottom:4px;font-family:var(--mono)}
+.am-mc-rules{display:flex;flex-direction:column;gap:8px}
+.am-mc-rule{background:var(--paper);border:1px solid var(--faint);border-radius:6px;padding:9px 11px;font-size:12.8px;line-height:1.52;color:var(--muted)}
+.am-mc-rule-top{display:flex;align-items:center;gap:7px;margin-bottom:4px;flex-wrap:wrap}
+.am-mc-region{font-weight:600;color:var(--ink);font-size:12.8px}
+.am-tag{font-family:var(--mono);font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px}
+.am-tag-omit{background:#fce8e6;color:#b3261e}
+.am-tag-trans{background:#fef3c7;color:#92400e}
+.am-tag-keep{background:#e6f4ea;color:#137333}
+.am-swatch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.am-swatch-chip{border:1px solid var(--faint);border-radius:6px;overflow:hidden;background:var(--paper)}
+.am-swatch-color{height:30px;width:100%}
+.am-swatch-meta{padding:5px 7px;display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:11px;color:var(--ink)}
+.am-swatch-meta span:last-child{color:var(--muted)}
+.am-lum-box{background:var(--paper);border:1px solid var(--faint);border-radius:6px;padding:10px 12px}
+.am-lum-bar{position:relative;height:14px;border-radius:99px;background:linear-gradient(90deg,#111315 0%,#777b80 50%,#f5f6f7 100%);border:1px solid var(--faint);margin:10px 0 10px}
+.am-lum-mark{position:absolute;top:-3px;width:4px;height:20px;border-radius:2px;transform:translateX(-50%);transition:left .25s ease}
+.am-lum-p10{background:#c5221f}
+.am-lum-p50{background:#d97706}
+.am-lum-p90{background:#1a73e8}
+.am-lum-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-family:var(--mono);font-size:11.5px;text-align:center}
+.am-lum-stat{background:var(--soft);border:1px solid var(--faint);border-radius:5px;padding:5px 4px}
+.am-lum-stat strong{display:block;color:var(--ink);font-size:12.5px}
+.am-lum-stat span{color:var(--muted);font-size:10.5px}
+.am-ver-box{background:var(--paper);border:1px solid var(--faint);border-radius:6px;padding:10px 12px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.am-ver-box strong{color:#137333;font-family:var(--mono);font-size:11.5px;display:block;margin-bottom:3px}
+.am-mc-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--faint);background:var(--soft)}
+.am-mc-btns{display:flex;flex-wrap:wrap;gap:7px}
+.am-mc-json{display:none;margin:0;padding:14px 16px;background:#181a1f;color:#e6edf3;font-family:var(--mono);font-size:12px;line-height:1.55;overflow-x:auto;max-height:320px;border-top:1px solid var(--faint)}
+.am-mc-json.open{display:block}
+.am-evo-stage{padding:14px;background:var(--paper)}
+.am-evo-video{display:none;width:100%;border-radius:6px;border:1px solid var(--faint);background:#16171a}
+.am-evo-video.shown{display:block}
+.am-evo-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.am-evo-strip.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.am-evo-thumb{border:1px solid var(--faint);border-radius:6px;overflow:hidden;background:var(--soft);cursor:zoom-in;display:flex;flex-direction:column}
+.am-evo-thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.am-evo-thumb.portrait img{aspect-ratio:4/5;object-fit:cover}
+.am-evo-thumb span{padding:5px 6px;font-size:11px;font-weight:600;color:var(--ink);text-align:center;line-height:1.3;background:var(--paper);border-top:1px solid var(--faint)}
+@media(max-width:720px){.am-grid-2,.am-grid-3,.am-guide-grid,.am-mc-body{grid-template-columns:1fr}.am-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.am-evo-strip,.am-evo-strip.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body class=""><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6l9 6 9-6v12l-9-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>AtelierMind</a><button class="menu-button" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" class="nav" aria-label="Main navigation"><a href="index.html">Home</a></nav></div></header><main id="main" class="article"><div class="crumb"><a class="" href="index.html">Home</a> / Article</div><header class="article-head"><div class="meta">2026-12-03</div><h1>What Did the Artist Leave Out? Counterfactual Inverse Decoupling of Artistic Minds</h1><p class="lede">Most people visiting a museum only see the finished painting on the wall, never the real harbor, river, or light the artist stood before. Our motivation is to help more people truly appreciate art by revealing how a painting comes into being from ordinary reality and how it intertwines with the artist&#x27;s mind and era. By reconstructing a structurally locked counterfactual scene Ŝ and reading the paired delta (Ŝ → I), AtelierMind makes an artist&#x27;s creative choices visible, falsifiable, and composable.</p><div class="byline"><span class="byline-avatar">JH</span><span>Jinfa Huang · University of Rochester</span><div class="language" aria-label="Language"><a href="index.html" aria-current="true">EN</a><a href="zh/index.html" aria-current="false">中文</a></div></div></header><nav class="toc" aria-label="Contents"><div class="toc-inner"><a class="" href="#research-problem">0. Motivation &amp; Research Problem: Seeing How Art Is Born</a><a class="" href="#problem">1. Structural Conservation &amp; Epistemic Masking (H1)</a><a class="" href="#counterfactual-artistx">2. The Zero Memorization Proof: Counterfactual Cloud Erasure on Artist X</a><a class="" href="#blind-cycle">3. Dual Channel Mind Compression: Fixing Overshoot in Blind Self Cycle</a><a class="" href="#cross-artist-temporal">4. Cross Artist Transfer &amp; Discovering Period Indexed Minds E(artist, t)</a><a class="" href="#composable-genre">5. Composable New Art Genres via Selective Scene Routing</a><a class="" href="#roadmap">6. Next Steps: Open Weight Backbones &amp; Full Paper Benchmark</a></div></nav><div class="article-body"><div class="film" data-film="ateliermind-story"></div>
 
@@ -38,6 +92,44 @@
   <div class="am-kpi"><div class="am-kpi-k">Composable New Genre</div><div class="am-kpi-v">3 / 3 Clean</div><div class="am-kpi-s">Zero false water trigger on S2</div></div>
 </div>
 <div class="am-formula">I = S × E(artist, t) &nbsp;⟶&nbsp; [ Ŝ*, U(Ŝ*), E_sem, E_photo ] &nbsp;⟶&nbsp; I' = S × E'(artist', t')</div>
+
+
+<details class="am-guide">
+  <summary>
+    <span>1 Minute Metric Guide: How to Read Every Number on This Page</span>
+    <span class="am-guide-toggle">Expand / Collapse</span>
+  </summary>
+  <div class="am-guide-grid">
+    <div class="am-guide-item">
+      <h4>1. Did the Inverse Photo Drift or Hallucinate?</h4>
+      <ul>
+        <li><strong>3 Anchor Drift (px, lower is better)</strong>：Average pixel shift of the sun disc and two boats on normalized 800×621 coordinates. Single step drifts 18.7 px, while our locked round trip stays at 2.53 px.</li>
+        <li><strong>Uncertainty U(Ŝ) (0 to 1)</strong>：Pixel and edge disagreement across two independent inverse photos. High U marks fog or glare zones where the agent refuses to blame editor guesses on the artist.</li>
+      </ul>
+    </div>
+    <div class="am-guide-item">
+      <h4>2. Does the Mind Card E Truly Explain the Artwork?</h4>
+      <ul>
+        <li><strong>RGB MAE & Color Hist L1 (lower is better)</strong>：Pixelwise RGB error (0 to 255) and overall 24 bin palette distance (0 to 2) during strict zero target blind repainting.</li>
+        <li><strong>SSIM & Sky Cloud Compliance (higher is better)</strong>：Local structural similarity (0 to 1) plus exact percentage of sky pixels flattened into Artist X sage bands rather than leaving clouds.</li>
+      </ul>
+    </div>
+    <div class="am-guide-item">
+      <h4>3. Is Cross Artist & Cross Period Transfer Cleanly Decoupled?</h4>
+      <ul>
+        <li><strong>Edge NCC vs Ŝ* (higher) & Monet Leakage (lower)</strong>：Normalized correlation (negative 1 to 1) ignoring brightness shifts. Higher against Ŝ* means loyal geometry, while lower against original Monet means zero canvas bleed.</li>
+        <li><strong>Shadow Quantile p10 (0 to 255)</strong>：Brightness of the darkest 10% pixels. Captures Renoir shifting from deep 1869 shadows (38.5) to bright 1875 to 1879 shadows (85.9).</li>
+      </ul>
+    </div>
+    <div class="am-guide-item">
+      <h4>4. Did Composable Genres Route by Region? (+ Full Paper Metrics)</h4>
+      <ul>
+        <li><strong>High Frequency Brushwork Energy HF</strong>：Mean absolute difference between image and light Gaussian blur. Soft Monet mist stays low (7.9), while Van Gogh impasto spikes high (18.9 to 22.8).</li>
+        <li><strong>Upcoming Full Benchmark Suite</strong>：Phase 1 and 2 add ArtFID, CFSD, CLIP Div (aligning with ECCV 2026 Through Van Gogh's Eyes), and anonymized blind human evaluation.</li>
+      </ul>
+    </div>
+  </div>
+</details>
 <section id="research-problem"><h2>0. Motivation &amp; Research Problem: Seeing How Art Is Born<a class="heading-link" href="#research-problem" aria-label="Link to section">#</a></h2><p>Why this matters (Motivation): True art appreciation begins when you understand not just what hangs in a frame, but the creative leap between the ordinary world and the canvas: how an artwork comes into being, what moved the artist in that moment, and how their state of mind reshaped reality. Yet for almost every painting in history, the original scene S is missing. By recovering the counterfactual reality Ŝ beside the finished artwork I, we let anyone directly see how Monet dissolved harbor industry into morning mist, or why Monet and Renoir standing side by side at the same river in 1869 painted two completely different emotional worlds.</p><p>Formal Research Problem (Counterfactual Artistic Decision Recovery): Given only a few finished artworks {I_i}, with no ground truth source photographs {S_i}, how can we decouple and recover an explicit, falsifiable, scene conditioned, and composable artistic decision operator E(artist, t), so that any physical scene S (or the underlying reality of another painting) can be faithfully rendered as I&#x27; = S × E&#x27;?</p><p>This goes far beyond painting to photo translation or global style transfer, confronting three coupled scientific challenges. First is the Counterfactual Omission Gap: finished paintings alone cannot distinguish whether an artist erases clouds or simply painted on clear days, requiring counterfactual inverse Ŝ and directional deltas Ŝ → I. Second is Ill Posed Inverse Attribution: single step inverse editing drifts 20 to 60 px and hallucinates details in fog or glare, demanding structural anchoring plus an epistemic uncertainty mask U(Ŝ) so editor hallucinations are never misattributed to the artist. Third is Falsifiable, Temporal, and Composable Mind Representation: validating E through strict zero target blind self cycle via dual channel E_sem and E_photo, modeling career stage evolution E(artist, t), and routing operators selectively across regions with zero false triggering.</p>
 <div class="am-grid-3" style="padding:0;margin:22px 0 26px;">
   <div class="am-kpi"><div class="am-kpi-k">Challenge 1 · Identifiability</div><div style="font-weight:600;font-size:15px;color:var(--ink);margin-bottom:6px;">Counterfactual Omission Gap</div><div class="am-kpi-s" style="line-height:1.5;">Canvas space {I} hides what the artist erased (clouds, reflections, and hard edges). Recovering Ŝ turns omissions into observable Ŝ → I deltas.</div></div>
@@ -101,6 +193,68 @@
 </div>
 
 <div class="chart" data-chart="chart_artistx"></div><div class="trace" data-trace="c-agent-trace"></div></section><section id="blind-cycle"><h2>3. Dual Channel Mind Compression: Fixing Overshoot in Blind Self Cycle<a class="heading-link" href="#blind-cycle" aria-label="Link to section">#</a></h2><p>How do we verify that an extracted artistic mind E actually explains a painting? We enforce a strict Blind Self Cycle test: hide the original painting I completely, strip all artist names and artwork titles, and ask a frozen editor to repaint the locked photograph Ŝ* using only our extracted mind card E. In Phase 0A, text only residual refinement (R1) succeeded on Rouen Cathedral (RGB MAE dropped from 47.48 to 28.87, a 39.2% gain, while SSIM rose +69.1%). However, it exposed a classic control failure on Impression, Sunrise and Water Lilies: qualitative adjectives such as &#x27;dimmer&#x27; and &#x27;darker&#x27; triggered oscillating luminance overshoot into near black night scenes, degrading MAE to 36.29 and 59.21.</p><p>Splitting the artistic mind into E = (E_sem, E_photo), where E_photo adds only 21 global scalars (6 dominant K means pigment swatches plus luminance quantiles p10, p50, and p90, with zero spatial layout), paired with a zero leakage Verifier Best of K selector (scoring candidates solely against E_photo and Ŝ*, never touching I) completely eliminated overshoot. All 3 out of 3 Monet paintings now beat the real photo baseline by 30.0% to 39.2% in RGB MAE and 41.9% to 45.6% in color histogram L1, with Sunrise round trip anchor drift locked at 2.53 px and exact 2 out of 2 Verifier winner selection.</p>
+<div class="am-fig am-mc" id="mind-card-studio">
+  <div class="am-bar">
+    <span class="am-bar-title">Interactive Studio · Inspect & Export Real Dual Channel Mind Cards (E_sem, E_photo)</span>
+    <div class="am-pills">
+      <button class="am-pill active" data-mc-card="monet_sunrise">Monet 1872 Sunrise</button>
+      <button class="am-pill" data-mc-card="artistX">Blind Artist X</button>
+      <button class="am-pill" data-mc-card="renoir_early">Early Renoir 1867 to 1870</button>
+      <button class="am-pill" data-mc-card="renoir_high">High Renoir 1875 to 1879</button>
+    </div>
+  </div>
+  <div class="am-mc-body">
+    <div class="am-mc-panel">
+      <div class="am-mc-kicker">
+        <span>Channel 1 · E_sem (Human Readable Mind & Rules)</span>
+        <span>From low U(Ŝ) delta</span>
+      </div>
+      <div class="am-mc-tone">
+        <div class="am-mc-tone-lbl">L1 · Affective Tone & Art Appreciation Reading</div>
+        <div data-mc-tone></div>
+      </div>
+      <div class="am-mc-kicker" style="margin-top:2px;">
+        <span>L2 · Scene Conditioned Decisions (IF Region → THEN Choice)</span>
+      </div>
+      <div class="am-mc-rules" data-mc-rules></div>
+    </div>
+    <div class="am-mc-panel">
+      <div class="am-mc-kicker">
+        <span>Channel 2 · E_photo (Verifiable 21 Scalar Anchors)</span>
+        <span>Zero layout leakage</span>
+      </div>
+      <div class="am-swatch-grid" data-mc-swatches></div>
+      <div class="am-lum-box">
+        <div class="am-mc-kicker">
+          <span>Luminance Distribution Scale (0 Black to 255 White)</span>
+        </div>
+        <div class="am-lum-bar">
+          <div class="am-lum-mark am-lum-p10" data-mc-p10 style="left:37%"></div>
+          <div class="am-lum-mark am-lum-p50" data-mc-p50 style="left:43%"></div>
+          <div class="am-lum-mark am-lum-p90" data-mc-p90 style="left:49%"></div>
+        </div>
+        <div class="am-lum-stats">
+          <div class="am-lum-stat"><span>p10 Shadow</span><strong data-mc-p10-v>94.3</strong></div>
+          <div class="am-lum-stat"><span>p50 Midtone</span><strong data-mc-p50-v>110.9</strong></div>
+          <div class="am-lum-stat"><span>p90 Highlight</span><strong data-mc-p90-v>126.2</strong></div>
+        </div>
+      </div>
+      <div class="am-ver-box" data-mc-ver></div>
+    </div>
+  </div>
+  <div class="am-mc-actions">
+    <span class="am-badge-muted">Pipeline: I → Ŝ* & U(Ŝ*) → VLM extracts E_sem + CV extracts E_photo → Blind Cycle Verifier → Export JSON</span>
+    <div class="am-mc-btns">
+      <button type="button" class="am-pill" data-mc-toggle data-show="Inspect JSON" data-hide="Hide JSON">Inspect JSON</button>
+      <button type="button" class="am-pill" data-mc-copy data-orig="Copy JSON" data-done="Copied">Copy JSON</button>
+      <button type="button" class="am-pill active" data-mc-dl>Download .json</button>
+    </div>
+  </div>
+  <pre class="am-mc-json"></pre>
+  <script type="application/json">{"monet_sunrise": {"e_sem": {"L1_affective_tone": "Quiet, fleeting dawn contemplation rather than industrial documentation. Atmosphere and chromatic vibration override hard physical edges, reserving warm thermal contrast strictly for the lone solar orb and its broken reflection.", "L2_scene_rules": [{"kind": "omit", "tag": "Omit", "region": "IF distant masts, cranes, and rigging", "action": "Dissolve crisp architectural lines and windows into thin smoky blue grey vertical washes so structures float inside humid fog."}, {"kind": "trans", "tag": "Transform", "region": "IF low solar disc and water trail", "action": "Paint the sun as an unblended vermilion orange disc with almost no white glare halo, breaking its reflection into flat horizontal coral dabs."}, {"kind": "keep", "tag": "Keep", "region": "IF foreground and midground rowboats", "action": "Lock exact silhouette position and compress fine clothing or wood texture into dark slate human anchors that stabilize the hazy composition."}, {"kind": "trans", "tag": "Transform", "region": "IF open harbor mist and upper sky", "action": "Compress 80% of the canvas into a narrow muted blue grey and dusty apricot midtone band so subtle warm cool shifts carry the light."}]}, "e_photo": {"mean_rgb": [110.6, 112.4, 98.6], "lum_p10_p50_p90": [94.3, 110.9, 126.2], "swatches": [{"hex": "#54645A", "pct": 21.1}, {"hex": "#687269", "pct": 19.9}, {"hex": "#6D796C", "pct": 17.2}, {"hex": "#756A5A", "pct": 16.6}, {"hex": "#827666", "pct": 14.9}, {"hex": "#878371", "pct": 10.3}]}, "verification": {"protocol": "VERIFIED · BLIND SELF CYCLE (ZERO TARGET, ZERO NAME)", "result": "Blind R1.5 MAE dropped 33.1% vs photo (20.96 to 14.03), Hist L1 0.407, 3 anchor drift 2.53 px, output quantiles [94.3, 112.3, 126.8] match target [94.3, 110.9, 126.2]."}, "export_json": {"schema": "ateliermind.dual_channel_mind_card.v1", "artist_period": "Claude Monet (1872, Impression Sunrise)", "blind_protocol": {"target_painting_hidden": true, "artist_name_stripped": true, "uncertainty_gate": "U(S_hat) < 0.25"}, "E_sem": {"L1_affective_tone": "Quiet, fleeting dawn contemplation where atmosphere overrides physical edges.", "L2_scene_rules": [{"if_region": "distant_port_masts_and_cranes", "type": "omit", "then_operator": "Dissolve crisp rigging and architectural borders into thin smoky blue grey vertical washes."}, {"if_region": "low_solar_disc_and_reflection", "type": "transform", "then_operator": "Isolate flat vermilion orange orb with broken horizontal coral water dabs."}, {"if_region": "foreground_rowboats", "type": "keep", "then_operator": "Lock spatial anchors and compress into dark slate silhouettes."}]}, "E_photo": {"zero_spatial_layout": true, "scalar_count": 21, "mean_rgb": [110.6, 112.4, 98.6], "lum_p10_p50_p90": [94.3, 110.9, 126.2], "swatches": ["#54645A (21.1%)", "#687269 (19.9%)", "#6D796C (17.2%)", "#756A5A (16.6%)", "#827666 (14.9%)", "#878371 (10.3%)"]}, "verified_blind_cycle": {"rgb_mae": 14.03, "photo_baseline_mae": 20.96, "hist_l1": 0.407, "anchor_drift_px": 2.53}}}, "artistX": {"e_sem": {"L1_affective_tone": "Autonomous blind discovery on an unseen synthetic printmaker (Artist X). Graphic flatness and strict regional grammar replace photographic atmosphere, wiping out sky clouds and water reflections completely.", "L2_scene_rules": [{"kind": "omit", "tag": "Omit", "region": "IF visible sky and clouds", "action": "Erase all clouds, sky blue, and continuous gradients, replacing them with flat horizontal matte sage teal steps."}, {"kind": "omit", "tag": "Omit", "region": "IF open water surface and reflections", "action": "Remove mirrored reflections and ripples, substituting alternating horizontal bars of amber ochre and deep charcoal ink."}, {"kind": "trans", "tag": "Transform", "region": "IF architectural walls, roofs, and windows", "action": "Strip wall color into desaturated parchment and graphite hatching, tracing every structural border and window frame in crisp vermilion ink."}, {"kind": "keep", "tag": "Keep", "region": "IF foreground trees, banks, and depth order", "action": "Preserve true object occlusion boundaries while muting foliage into dark charcoal olive silhouettes."}]}, "e_photo": {"mean_rgb": [119.1, 116.4, 93.7], "lum_p10_p50_p90": [61.5, 114.0, 167.3], "swatches": [{"hex": "#88AEA6", "pct": 25.1}, {"hex": "#4A4E3D", "pct": 23.0}, {"hex": "#6F6149", "pct": 19.2}, {"hex": "#AE8C75", "pct": 12.5}, {"hex": "#C88730", "pct": 10.8}, {"hex": "#272B2B", "pct": 9.4}]}, "verification": {"protocol": "VERIFIED · STRICT BLIND C_AGENT (ZERO TRUE PHOTOS, ZERO RULE PROMPT)", "result": "Held out cloudy castle test achieved RGB MAE 19.75 (30.1% lower than A_only_I), SSIM 0.6397, Layout NCC 0.9453, and 99.96% sky cloud erasure compliance (GT is 99.97%)."}, "export_json": {"schema": "ateliermind.dual_channel_mind_card.v1", "artist_period": "Synthetic Artist X (Zero Memorization Benchmark, Blind C_agent)", "blind_protocol": {"true_train_photos_hidden": true, "rule_prompt_hidden": true, "test_gt_hidden": true}, "E_sem": {"L1_affective_tone": "Strict regional graphic print grammar replacing atmospheric depth with stepped bands and vermilion architectural lines.", "L2_scene_rules": [{"if_region": "open_sky_and_clouds", "type": "omit", "then_operator": "Erase clouds and gradients completely into matte sage teal horizontal bands."}, {"if_region": "open_water_reflections", "type": "omit", "then_operator": "Replace reflections with alternating amber ochre and charcoal ink horizontal bars."}, {"if_region": "architecture_masonry", "type": "transform", "then_operator": "Desaturate walls to hatched parchment and outline structural edges in vermilion ink."}, {"if_region": "foliage", "type": "keep", "then_operator": "Keep occlusion contours and mute into dark charcoal olive washes."}]}, "E_photo": {"zero_spatial_layout": true, "scalar_count": 21, "mean_rgb": [119.1, 116.4, 93.7], "lum_p10_p50_p90": [61.5, 114.0, 167.3], "swatches": ["#88AEA6 (25.1%)", "#4A4E3D (23.0%)", "#6F6149 (19.2%)", "#AE8C75 (12.5%)", "#C88730 (10.8%)", "#272B2B (9.4%)"]}, "verified_blind_test": {"rgb_mae": 19.75, "a_only_i_mae": 28.24, "ssim": 0.6397, "sky_compliance_pct": 99.96}}}, "renoir_early": {"e_sem": {"L1_affective_tone": "Early Renoir (1867 to 1870, bridging Barbizon realism into early Impressionism). Rich tonal depth anchors foliage, boats, and shade in deep ink green and charcoal while crisp ivory whites catch open river light.", "L2_scene_rules": [{"kind": "keep", "tag": "Keep", "region": "IF deep shade under canopy, banks, and boat hulls", "action": "Retain a grounded dark tonal floor (ink green and charcoal) rather than lifting shadows into bright pastel violet."}, {"kind": "trans", "tag": "Transform", "region": "IF sunlit figures and social clothing", "action": "Warm sunlit garments into crisp ivory, cream, and silver grey folds with human warmth and lively posture."}, {"kind": "trans", "tag": "Transform", "region": "IF sunlit river surface", "action": "Break open water into brisk flickering short strokes mixing olive reflection, pale blue sky glint, and warm cream sparkle."}, {"kind": "omit", "tag": "Omit", "region": "IF fine distant facial and architectural detail", "action": "Simplify distant crowds into brisk warm tonal daubs while preserving readable social groupings."}]}, "e_photo": {"mean_rgb": [124.1, 129.4, 120.1], "lum_p10_p50_p90": [45.5, 116.8, 213.2], "swatches": [{"hex": "#C8CCD2", "pct": 25.6}, {"hex": "#4C5543", "pct": 20.7}, {"hex": "#253027", "pct": 18.3}, {"hex": "#727362", "pct": 17.3}, {"hex": "#969B95", "pct": 13.1}, {"hex": "#DED2B0", "pct": 5.0}]}, "verification": {"protocol": "VERIFIED · BLIND 1869 TEMPORAL CONTROL (ZERO LA GRENOUILLÈRE OVERLAP)", "result": "Predicted 1869 Renoir shadow floor p10 = 40.4 (within 1.9 of real 1869 GT 38.5), Color Hist L1 dropped to 0.330 (beating A_direct 0.337), edge alignment 0.759."}, "export_json": {"schema": "ateliermind.dual_channel_mind_card.v1", "artist_period": "Auguste Renoir (1867 to 1870, Early Pre High Impressionist)", "blind_protocol": {"held_out_1869_gt_hidden": true, "reference_works": ["Le Pont des Arts (1867)", "La Promenade (1870)"]}, "E_sem": {"L1_affective_tone": "Grounded early tonal contrast pairing deep Barbizon ink green shadows with crisp sunlit ivory highlights.", "L2_scene_rules": [{"if_region": "canopy_shade_and_hulls", "type": "keep", "then_operator": "Keep deep ink green and charcoal shadow floor without pastel lifting."}, {"if_region": "sunlit_figures", "type": "transform", "then_operator": "Render dresses in warm ivory and silver grey folds with intimate social warmth."}, {"if_region": "river_water", "type": "transform", "then_operator": "Break water into brisk flickering short dabs blending dark canopy reflection with sky sparkle."}]}, "E_photo": {"zero_spatial_layout": true, "scalar_count": 21, "mean_rgb": [124.1, 129.4, 120.1], "lum_p10_p50_p90": [45.5, 116.8, 213.2], "swatches": ["#C8CCD2 (25.6%)", "#4C5543 (20.7%)", "#253027 (18.3%)", "#727362 (17.3%)", "#969B95 (13.1%)", "#DED2B0 (5.0%)"]}, "verified_1869_reveal": {"pred_p10": 40.4, "gt_1869_p10": 38.5, "color_hist_l1": 0.33, "edge_ncc_vs_S": 0.759}}}, "renoir_high": {"e_sem": {"L1_affective_tone": "High Impressionist Renoir (1875 to 1879, The Skiff and Chatou). Black pigment is banished completely as airy sunlit cobalt, peach rose, and warm cadmium gold fill shadows with luminous joy.", "L2_scene_rules": [{"kind": "omit", "tag": "Omit", "region": "IF dark photographic shadows and black silhouettes", "action": "Eliminate pure black completely, lifting shadow floors by +18 to +24 luminance units into airy indigo and violet blue."}, {"kind": "trans", "tag": "Transform", "region": "IF wooden boats and warm sunlit surfaces", "action": "Glow natural brown wood into luminous cadmium yellow and golden orange with coral reflections."}, {"kind": "trans", "tag": "Transform", "region": "IF sunlit figures and foliage", "action": "Soften crisp borders by over 50% into feathery pastel rose, pearl white, and gossamer green violet brushwork."}, {"kind": "keep", "tag": "Keep", "region": "IF human focal narrative and river layout", "action": "Keep figures as the warm emotional center of the scene rather than dissolving them into abstract dark marks."}]}, "e_photo": {"mean_rgb": [126.0, 130.5, 123.5], "lum_p10_p50_p90": [84.3, 125.0, 176.8], "swatches": [{"hex": "#98988F", "pct": 19.5}, {"hex": "#6A7D81", "pct": 19.0}, {"hex": "#545B53", "pct": 17.9}, {"hex": "#B4B6B4", "pct": 17.9}, {"hex": "#91774D", "pct": 16.2}, {"hex": "#395F7A", "pct": 9.6}]}, "verification": {"protocol": "VERIFIED · PERIOD DRIFT DISCOVERY ON 1869 LA GRENOUILLÈRE", "result": "Cut Monet leakage by 26.1% (0.889 to 0.657), while lifting shadow p10 to 87.0 (matching 1875 to 1879 Renoir 84.3 instead of 1869 GT 38.5). Switching left to Early Renoir moves p10 straight back to 40.4."}, "export_json": {"schema": "ateliermind.dual_channel_mind_card.v1", "artist_period": "Auguste Renoir (1875 to 1879, High Impressionist)", "blind_protocol": {"held_out_1869_gt_hidden": true, "reference_works": ["The Skiff (1875)", "Oarsmen at Chatou (1879)"]}, "E_sem": {"L1_affective_tone": "Airy sunlit optimism banishing black shadows in favor of glowing indigo, cadmium gold, and soft rose.", "L2_scene_rules": [{"if_region": "dark_shadows", "type": "omit", "then_operator": "Eliminate pure black and lift p10 shadow floor into luminous indigo violet."}, {"if_region": "wooden_boats", "type": "transform", "then_operator": "Shift brown wood toward glowing cadmium yellow and golden orange."}, {"if_region": "figures_and_reeds", "type": "transform", "then_operator": "Dissolve crisp borders into gossamer feathery pastel strokes."}]}, "E_photo": {"zero_spatial_layout": true, "scalar_count": 21, "mean_rgb": [126.0, 130.5, 123.5], "lum_p10_p50_p90": [84.3, 125.0, 176.8], "swatches": ["#98988F (19.5%)", "#6A7D81 (19.0%)", "#545B53 (17.9%)", "#B4B6B4 (17.9%)", "#91774D (16.2%)", "#395F7A (9.6%)"]}, "verified_1869_reveal": {"pred_p10": 87.0, "monet_leakage_ncc": 0.657, "edge_ncc_vs_S": 0.53}}}}</script>
+</div>
+
+
 <div class="am-fig am-expa">
   <div class="am-bar">
     <span class="am-bar-title">Figure 3 · Blind Self Cycle (Zero Target I, Zero Artist Name): Text Overshoot vs E_sem + E_photo</span>
@@ -147,6 +301,37 @@
 </div>
 
 <div class="chart" data-chart="chart_expa"></div></section><section id="cross-artist-temporal"><h2>4. Cross Artist Transfer &amp; Discovering Period Indexed Minds E(artist, t)<a class="heading-link" href="#cross-artist-temporal" aria-label="Link to section">#</a></h2><p>First, transferring Monet&#x27;s three scenes to Van Gogh via locked physical reality Ŝ* and paired delta Van Gogh operators (extracted from Starry Night Over the Rhône and Wheat Field with Cypresses) won 3 out of 3 over direct painting to painting transfer. On Sunrise, structural edge grounding against Ŝ* jumped 3.5× (0.088 to 0.306) while Monet layout leakage dropped 66.7% (0.691 to 0.230). On Rouen Cathedral, edge grounding jumped +77.6% (0.416 to 0.740) with authentic impasto energy (HF = 30.2).</p><p>Next, we ran a genuine historical blind reveal on summer 1869 La Grenouillère, where Monet and Renoir set up easels side by side. Holding out Renoir&#x27;s real 1869 painting completely (not even viewed by the orchestrator until reveal), C_agent transferred paired deltas from two later Renoir river works (The Skiff from 1875 and Oarsmen at Chatou from 1879). Unsealing the 1869 ground truth revealed a deeper insight: C_agent cleanly shed Monet&#x27;s dark horizontal slab leakage (0.889 to 0.657, a 26.1% drop), boosted physical edge grounding by +54.4% (0.343 to 0.530), and predicted Renoir&#x27;s warm individualized social figures and flickering broken water. Yet its global shadow floor (p10 = 87.0) faithfully matched 1875 to 1879 High Impressionist Renoir (p10 = 85.9) rather than 1869 Early Renoir (p10 = 38.5). Artistic mind is not a static artist ID, but a period indexed function E(artist, t).</p>
+<div class="am-fig am-evo" id="monet-evolution-video">
+  <div class="am-bar">
+    <span class="am-bar-title">Video Showcase · 55 Years of Monet's Mind E(Monet, t): Sunrise & Van Gogh's Self Portrait</span>
+    <div class="am-pills">
+      <button class="am-pill active" data-evo="sun" data-note="Watch the exact same 1872 Le Havre harbor scene Ŝ* evolve across 55 years of Monet's life: from grounded 1867 Realism, through the actual historical 1872 Impression Sunrise, to 1894 chromatic light facets and 1922 late Giverny cataract expressionism.">Monet Sunrise (1867 to 1922)</button>
+      <button class="am-pill" data-evo="vg" data-note="Cross artist temporal proof: we first invert Van Gogh's 1889 Self Portrait into a realistic 1889 studio photograph Ŝ* (stripping Van Gogh swirls completely), then paint that exact locked portrait with Monet's 1867, 1872, 1894, and 1922 minds.">Van Gogh Painted by Monet (4 Eras)</button>
+    </div>
+  </div>
+  <div class="am-evo-stage">
+    <video class="am-evo-video shown" data-key="sun" src="media/monet_sunrise_evolution.mp4" controls autoplay loop muted playsinline></video>
+    <video class="am-evo-video" data-key="vg" src="media/vg_monet_eras.mp4" controls loop muted playsinline></video>
+    <div class="am-evo-strip" data-key="sun">
+      <div class="am-evo-thumb"><img src="media/evo_sun_s0.webp" alt="Locked Le Havre harbor reality Ŝ*"><span>0 · Reality Ŝ*</span></div>
+      <div class="am-evo-thumb"><img src="media/evo_sun_1867.webp" alt="Early Realist Monet (1867 Sainte Adresse delta)"><span>1 · Early 1867</span></div>
+      <div class="am-evo-thumb"><img src="media/evo_sun_1872.webp" alt="Real 1872 Monet Impression Sunrise"><span>2 · 1872 Real</span></div>
+      <div class="am-evo-thumb"><img src="media/evo_sun_1894.webp" alt="Mid Career Chromatic Monet (1894 Rouen delta)"><span>3 · Mid 1894</span></div>
+      <div class="am-evo-thumb"><img src="media/evo_sun_1922.webp" alt="Late Giverny Cataract Monet (1920 to 1922 MoMA delta)"><span>4 · Late 1922</span></div>
+    </div>
+    <div class="am-evo-strip six" data-key="vg" style="display:none">
+      <div class="am-evo-thumb portrait"><img src="media/evo_vg_orig.webp" alt="Original 1889 Van Gogh Self Portrait (Musée d Orsay)"><span>1889 Van Gogh</span></div>
+      <div class="am-evo-thumb portrait"><img src="media/evo_vg_s0.webp" alt="Inverse 1889 Portrait Photograph Ŝ* (swirls stripped)"><span>Inverse Photo Ŝ*</span></div>
+      <div class="am-evo-thumb portrait"><img src="media/evo_vg_1867.webp" alt="Van Gogh painted by 1867 Early Realist Monet"><span>Monet 1867</span></div>
+      <div class="am-evo-thumb portrait"><img src="media/evo_vg_1872.webp" alt="Van Gogh painted by 1872 Impressionist Monet"><span>Monet 1872</span></div>
+      <div class="am-evo-thumb portrait"><img src="media/evo_vg_1894.webp" alt="Van Gogh painted by 1894 Chromatic Series Monet"><span>Monet 1894</span></div>
+      <div class="am-evo-thumb portrait"><img src="media/evo_vg_1922.webp" alt="Van Gogh painted by 1922 Late Cataract Monet"><span>Monet 1922</span></div>
+    </div>
+  </div>
+  <div class="am-note" data-evo-note>Watch the exact same 1872 Le Havre harbor scene Ŝ* evolve across 55 years of Monet's life: from grounded 1867 Realism, through the actual historical 1872 Impression Sunrise, to 1894 chromatic light facets and 1922 late Giverny cataract expressionism.</div>
+</div>
+
+
 <div class="am-fig am-m2vg">
   <div class="am-bar">
     <span class="am-bar-title">Figure 4A · Monet → Van Gogh: Direct Painting Transfer vs AtelierMind via Locked Reality Ŝ*</span>
@@ -230,11 +415,11 @@
   </div>
 </div>
 
-<div class="chart" data-chart="chart_p04"></div></section><section id="roadmap"><h2>6. Next Steps: Open Weight Backbones &amp; Full Paper Benchmark<a class="heading-link" href="#roadmap" aria-label="Link to section">#</a></h2><p>Phase 0A and 0B verified all core mechanisms on a frozen closed source editor. Phase 1 now packages AtelierMind as an editor agnostic Python Agent library and tests cross backbone generality on open weight GPU editors (Qwen Image Edit and FLUX.1 Kontext), scaling to ZeroMem 5 (5 unseen synthetic artists across 25 held out tests), BlindCycle 30 (30 museum paintings across 6 masters), and historical cross period trajectories E(artist, t).</p><div class="code-wrap"><button class="copy-button">Copy</button><pre><code># AtelierMind Core Loop (Editor Agnostic)
+<div class="chart" data-chart="chart_p04"></div></section><section id="roadmap"><h2>6. Next Steps: Open Weight Backbones &amp; Full Paper Benchmark<a class="heading-link" href="#roadmap" aria-label="Link to section">#</a></h2><p>Phase 0A and 0B verified all core mechanisms on a frozen closed source editor. Phase 1 now packages AtelierMind as an editor agnostic Python Agent library and tests cross backbone generality on open weight GPU editors (Qwen Image Edit and FLUX.1 Kontext), scaling to ZeroMem 5 (5 unseen synthetic artists across 25 held out tests), BlindCycle 30 (30 museum paintings across 6 masters), and historical cross period trajectories E(artist, t).</p><p>Positioning against ECCV 2026 Through Van Gogh&#x27;s Eyes (Global Style Transfer): Jeongha Lee et al. learn an artist&#x27;s global style residual in diffusion h space from hundreds of finished paintings, solving artist name prompt bias and achieving strong multi artist rendering on WikiArt (evaluated via ArtFID, FID, CFSD, and CLIP Div). AtelierMind complements and pushes beyond canvas only global style transfer in four concrete ways: few shot extraction from 2 to 5 paintings, counterfactual Ŝ → I omission discovery, human readable and verifiable dual channel Mind Cards (E_sem, E_photo) instead of opaque latent vectors, and period indexed plus region routed composition. In Phase 1 and 2, we directly benchmark against Global Style Transfer and incorporate ArtFID, CFSD, CLIP Div, and blind human evaluation alongside our deterministic rule compliance metrics.</p><div class="code-wrap"><button class="copy-button">Copy</button><pre><code># AtelierMind Core Loop (Editor Agnostic)
 S_hat, U_mask = m1_inverse_reality(I_art, K=3, cv_anchor_lock=True)
 E_sem, E_photo = m2_extract_mind(S_hat, I_art, valid_mask=(U_mask &lt; tau))
 I_cycle = m2_blind_self_cycle(S_hat, E_sem, E_photo, select=&#x27;zero_leakage_verifier&#x27;)
-I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_vg[&#x27;sky_arch&#x27;]])</code></pre></div></section><h2>References</h2><ol class="notes"><li><a class="" href="https://openaccess.thecvf.com/">What Was Monet Seeing While Painting? (ECCVW 2018)</a></li><li><a class="" href="https://openaccess.thecvf.com/">Art2Real: Unfolding the Reality of Artworks via Semantically Aware Image Translation (CVPR 2019)</a></li><li><a class="" href="https://www.metmuseum.org/art/collection/search/437135">Metropolitan Museum of Art Open Access: Claude Monet, La Grenouillère (1869)</a></li><li><a class="" href="https://collection.nationalmuseum.se/">Nationalmuseum Stockholm: Auguste Renoir, La Grenouillère (1869)</a></li></ol><h2>Citation</h2><div class="code-wrap"><button class="copy-button">Copy</button><pre><code>@misc{huang2026ateliermind,
+I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_vg[&#x27;sky_arch&#x27;]])</code></pre></div></section><h2>References</h2><ol class="notes"><li><a class="" href="https://lakeeye1220.github.io/Global_Style_Transfer/">Through Van Gogh&#x27;s Eyes: Global Style Transfer with Diffusion Models (ECCV 2026, Jeongha Lee et al.)</a></li><li><a class="" href="https://openaccess.thecvf.com/content/ICCV2025/papers/Huang_ArtEditor_Learning_Customized_Instructional_Image_Editor_from_Few-Shot_Examples_ICCV_2025_paper.pdf">ArtEditor: Learning Customized Instructional Image Editor from Few Shot Examples (ICCV 2025)</a></li><li><a class="" href="https://arxiv.org/abs/2608.05213">StyleComposer: Composable Style Transfer across Color, Texture, and Structure (arXiv 2026)</a></li><li><a class="" href="https://arxiv.org/abs/2611.33894">Selective Image Analogy (arXiv 2026)</a></li><li><a class="" href="https://openaccess.thecvf.com/content_ECCVW_2018/papers/11130/Tomei_What_was_Monet_seeing_while_painting_Translating_artworks_to_photo-realistic_ECCVW_2018_paper.pdf">What Was Monet Seeing While Painting? (ECCVW 2018, Matteo Tomei et al.)</a></li><li><a class="" href="https://openaccess.thecvf.com/content_CVPR_2019/papers/Tomei_Art2Real_Unfolding_the_Reality_of_Artworks_via_Semantically-Aware_Image-To-Image_Translation_CVPR_2019_paper.pdf">Art2Real: Unfolding the Reality of Artworks via Semantically Aware Image Translation (CVPR 2019)</a></li><li><a class="" href="https://www.metmuseum.org/art/collection/search/437135">Metropolitan Museum of Art Open Access: Claude Monet, La Grenouillère (1869)</a></li><li><a class="" href="https://collection.nationalmuseum.se/en/collection/item/19486/">Nationalmuseum Stockholm: Auguste Renoir, La Grenouillère (1869)</a></li></ol><h2>Citation</h2><div class="code-wrap"><button class="copy-button">Copy</button><pre><code>@misc{huang2026ateliermind,
   title={AtelierMind: Counterfactual Inverse Decoupling of Artistic Minds via Scene Conditioned Decision Operators},
   author={Huang, Jinfa},
   year={2026},
@@ -334,15 +519,123 @@ I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_v
     dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   }
-  document.querySelectorAll('.am-slot').forEach(slot => {
+  document.querySelectorAll('.am-slot, .am-evo-thumb').forEach(slot => {
     slot.addEventListener('click', () => {
-      const img = slot.querySelector('img.shown');
+      const img = slot.querySelector('img.shown') || slot.querySelector('img');
       if (!img) return;
       dlg.querySelector('img').src = img.src;
       dlg.querySelector('img').alt = img.alt;
       dlg.querySelector('.lightbox-caption').textContent = img.alt;
       dlg.showModal();
     });
+  });
+
+  document.querySelectorAll('.am-evo').forEach(fig => {
+    fig.querySelectorAll('[data-evo]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.evo;
+        fig.querySelectorAll('[data-evo]').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        fig.querySelectorAll('.am-evo-video').forEach(v => {
+          const on = v.dataset.key === k;
+          v.classList.toggle('shown', on);
+          if (on) { v.currentTime = 0; v.play().catch(() => {}); } else { v.pause(); }
+        });
+        fig.querySelectorAll('.am-evo-strip').forEach(s => {
+          s.style.display = s.dataset.key === k ? 'grid' : 'none';
+        });
+        const note = fig.querySelector('[data-evo-note]');
+        if (note && btn.dataset.note) note.textContent = btn.dataset.note;
+      });
+    });
+  });
+
+  document.querySelectorAll('.am-mc').forEach(box => {
+    const dataEl = box.querySelector('script[type="application/json"]');
+    if (!dataEl) return;
+    const cards = JSON.parse(dataEl.textContent);
+    let curKey = Object.keys(cards)[0];
+    const toneEl = box.querySelector('[data-mc-tone]');
+    const rulesEl = box.querySelector('[data-mc-rules]');
+    const swEl = box.querySelector('[data-mc-swatches]');
+    const p10M = box.querySelector('[data-mc-p10]');
+    const p50M = box.querySelector('[data-mc-p50]');
+    const p90M = box.querySelector('[data-mc-p90]');
+    const p10V = box.querySelector('[data-mc-p10-v]');
+    const p50V = box.querySelector('[data-mc-p50-v]');
+    const p90V = box.querySelector('[data-mc-p90-v]');
+    const verEl = box.querySelector('[data-mc-ver]');
+    const jsonEl = box.querySelector('.am-mc-json');
+    const copyBtn = box.querySelector('[data-mc-copy]');
+    const dlBtn = box.querySelector('[data-mc-dl]');
+    const togBtn = box.querySelector('[data-mc-toggle]');
+
+    function escHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function render(key) {
+      curKey = key;
+      const c = cards[key];
+      if (!c) return;
+      toneEl.textContent = c.e_sem.L1_affective_tone;
+      rulesEl.innerHTML = c.e_sem.L2_scene_rules.map(r => {
+        const cls = r.kind === 'omit' ? 'am-tag-omit' : (r.kind === 'keep' ? 'am-tag-keep' : 'am-tag-trans');
+        return '<div class="am-mc-rule"><div class="am-mc-rule-top"><span class="am-tag ' + cls + '">' + escHtml(r.tag) + '</span><span class="am-mc-region">' + escHtml(r.region) + '</span></div><div>' + escHtml(r.action) + '</div></div>';
+      }).join('');
+      swEl.innerHTML = c.e_photo.swatches.map(s => (
+        '<div class="am-swatch-chip"><div class="am-swatch-color" style="background:' + escHtml(s.hex) + '"></div><div class="am-swatch-meta"><span>' + escHtml(s.hex) + '</span><span>' + escHtml(s.pct) + '%</span></div></div>'
+      )).join('');
+      const [p10, p50, p90] = c.e_photo.lum_p10_p50_p90;
+      p10M.style.left = Math.max(2, Math.min(98, p10 / 255 * 100)) + '%';
+      p50M.style.left = Math.max(2, Math.min(98, p50 / 255 * 100)) + '%';
+      p90M.style.left = Math.max(2, Math.min(98, p90 / 255 * 100)) + '%';
+      p10V.textContent = p10;
+      p50V.textContent = p50;
+      p90V.textContent = p90;
+      verEl.innerHTML = '<strong>' + escHtml(c.verification.protocol) + '</strong>' + escHtml(c.verification.result);
+      jsonEl.textContent = JSON.stringify(c.export_json, null, 2);
+    }
+
+    box.querySelectorAll('[data-mc-card]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        box.querySelectorAll('[data-mc-card]').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        render(btn.dataset.mcCard);
+      });
+    });
+    if (togBtn) {
+      togBtn.addEventListener('click', () => {
+        const open = jsonEl.classList.toggle('open');
+        togBtn.textContent = open ? togBtn.dataset.hide : togBtn.dataset.show;
+      });
+    }
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const txt = jsonEl.textContent;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(txt).then(() => {
+            const orig = copyBtn.dataset.orig;
+            copyBtn.textContent = copyBtn.dataset.done;
+            setTimeout(() => { copyBtn.textContent = orig; }, 1600);
+          }).catch(() => {});
+        }
+      });
+    }
+    if (dlBtn) {
+      dlBtn.addEventListener('click', () => {
+        const blob = new Blob([jsonEl.textContent + '
+'], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'ateliermind_' + curKey + '_mind_card.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      });
+    }
+    render(curKey);
   });
 })();
 </script></body></html>

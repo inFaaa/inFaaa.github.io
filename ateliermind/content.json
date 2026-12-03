@@ -165,6 +165,10 @@
             {
               "en": "Phase 0A and 0B verified all core mechanisms on a frozen closed source editor. Phase 1 now packages AtelierMind as an editor agnostic Python Agent library and tests cross backbone generality on open weight GPU editors (Qwen Image Edit and FLUX.1 Kontext), scaling to ZeroMem 5 (5 unseen synthetic artists across 25 held out tests), BlindCycle 30 (30 museum paintings across 6 masters), and historical cross period trajectories E(artist, t).",
               "zh": "Phase 0A 与 0B 已在冻结闭源编辑器上跑通全部核心机制。下一阶段（Phase 1）将把 AtelierMind 封装为底座无关的开源 Python Agent 框架，在远端 GPU 开源编辑模型（Qwen Image Edit 与 FLUX.1 Kontext）上验证跨底座普适性，并扩展至 ZeroMem 5（5 位零记忆合成画家共 25 张盲测）、BlindCycle 30（6 位大师 30 幅馆藏作品）与历史跨时期心智演化轨迹 E(artist, t)。"
+            },
+            {
+              "en": "Positioning against ECCV 2026 Through Van Gogh's Eyes (Global Style Transfer): Jeongha Lee et al. learn an artist's global style residual in diffusion h space from hundreds of finished paintings, solving artist name prompt bias and achieving strong multi artist rendering on WikiArt (evaluated via ArtFID, FID, CFSD, and CLIP Div). AtelierMind complements and pushes beyond canvas only global style transfer in four concrete ways: few shot extraction from 2 to 5 paintings, counterfactual Ŝ → I omission discovery, human readable and verifiable dual channel Mind Cards (E_sem, E_photo) instead of opaque latent vectors, and period indexed plus region routed composition. In Phase 1 and 2, we directly benchmark against Global Style Transfer and incorporate ArtFID, CFSD, CLIP Div, and blind human evaluation alongside our deterministic rule compliance metrics.",
+              "zh": "与 ECCV 2026《Through Van Gogh's Eyes》（全局风格迁移 GST）的对照定位：Jeongha Lee 等人从每位画家的数百幅成品画中在扩散模型 h 空间学习全局风格残差，有效缓解了写画家名带来的提示词偏置，并在 WikiArt 上以 ArtFID、FID、CFSD 与 CLIP Div 验证了多画家重绘。AtelierMind 在四个关键维度上与其形成清晰互补与突破：仅需 2 至 5 幅少样本画作、经由反事实 Ŝ → I 发现省略类决策、输出人类可读可验证的双通道心境卡（而非黑盒隐向量），以及支持按时期演化的 E(artist, t) 与区域条件组合。后续 Phase 1 与 2 正式评测中，我们会直接将其作为强基线对比，并在现有确定性指标之上引入 ArtFID、CFSD、CLIP Div 与盲测人工评估。"
             }
           ],
           "code": "# AtelierMind Core Loop (Editor Agnostic)\nS_hat, U_mask = m1_inverse_reality(I_art, K=3, cv_anchor_lock=True)\nE_sem, E_photo = m2_extract_mind(S_hat, I_art, valid_mask=(U_mask < tau))\nI_cycle = m2_blind_self_cycle(S_hat, E_sem, E_photo, select='zero_leakage_verifier')\nI_prime = m3_route_and_compose(S_new, operators=[E_monet['water'], E_vg['sky_arch']])"
@@ -172,12 +176,28 @@
       ],
       "references": [
         {
-          "title": "What Was Monet Seeing While Painting? (ECCVW 2018)",
-          "url": "https://openaccess.thecvf.com/"
+          "title": "Through Van Gogh's Eyes: Global Style Transfer with Diffusion Models (ECCV 2026, Jeongha Lee et al.)",
+          "url": "https://lakeeye1220.github.io/Global_Style_Transfer/"
+        },
+        {
+          "title": "ArtEditor: Learning Customized Instructional Image Editor from Few Shot Examples (ICCV 2025)",
+          "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Huang_ArtEditor_Learning_Customized_Instructional_Image_Editor_from_Few-Shot_Examples_ICCV_2025_paper.pdf"
+        },
+        {
+          "title": "StyleComposer: Composable Style Transfer across Color, Texture, and Structure (arXiv 2026)",
+          "url": "https://arxiv.org/abs/2608.05213"
+        },
+        {
+          "title": "Selective Image Analogy (arXiv 2026)",
+          "url": "https://arxiv.org/abs/2611.33894"
+        },
+        {
+          "title": "What Was Monet Seeing While Painting? (ECCVW 2018, Matteo Tomei et al.)",
+          "url": "https://openaccess.thecvf.com/content_ECCVW_2018/papers/11130/Tomei_What_was_Monet_seeing_while_painting_Translating_artworks_to_photo-realistic_ECCVW_2018_paper.pdf"
         },
         {
           "title": "Art2Real: Unfolding the Reality of Artworks via Semantically Aware Image Translation (CVPR 2019)",
-          "url": "https://openaccess.thecvf.com/"
+          "url": "https://openaccess.thecvf.com/content_CVPR_2019/papers/Tomei_Art2Real_Unfolding_the_Reality_of_Artworks_via_Semantically-Aware_Image-To-Image_Translation_CVPR_2019_paper.pdf"
         },
         {
           "title": "Metropolitan Museum of Art Open Access: Claude Monet, La Grenouillère (1869)",
@@ -185,7 +205,7 @@
         },
         {
           "title": "Nationalmuseum Stockholm: Auguste Renoir, La Grenouillère (1869)",
-          "url": "https://collection.nationalmuseum.se/"
+          "url": "https://collection.nationalmuseum.se/en/collection/item/19486/"
         }
       ],
       "citation": "@misc{huang2026ateliermind,\n  title={AtelierMind: Counterfactual Inverse Decoupling of Artistic Minds via Scene Conditioned Decision Operators},\n  author={Huang, Jinfa},\n  year={2026},\n  note={Research Preview, University of Rochester}\n}"

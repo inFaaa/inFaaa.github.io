@@ -1,0 +1,1033 @@
+{
+  "demo": false,
+  "site": {
+    "name": "AtelierMind",
+    "tagline": {
+      "en": "Helping more people see how art is born from reality and an artist's mind.",
+      "zh": "让更多人品鉴到艺术如何从现实与作者心境中诞生。"
+    },
+    "bio": [
+      {
+        "en": "Counterfactual inverse decoupling of artistic minds: I = S × E(artist, t) → I' = S × E'.",
+        "zh": "基于反事实逆向解耦的艺术家创作心境解读与重组：I = S × E(artist, t) → I' = S × E'。"
+      }
+    ],
+    "footer": {
+      "en": "Jinfa Huang · Research Preview (Phase 0A and 0B Verified). All metrics are computed by deterministic Python CV scripts, and all museum scans are public domain.",
+      "zh": "Jinfa Huang · 研究展示页（Phase 0A 与 0B 全实测数据）。全部指标由确定性 Python CV 脚本复算，馆藏名画均为公有领域扫描。"
+    }
+  },
+  "posts": [
+    {
+      "id": "ateliermind",
+      "title": {
+        "en": "What Did the Artist Leave Out? Counterfactual Inverse Decoupling of Artistic Minds",
+        "zh": "艺术家到底舍弃了什么？基于反事实逆向解耦的创作心境解读与重组"
+      },
+      "summary": {
+        "en": "Most people visiting a museum only see the finished painting on the wall, never the real harbor, river, or light the artist stood before. Our motivation is to help more people truly appreciate art by revealing how a painting comes into being from ordinary reality and how it intertwines with the artist's mind and era. By reconstructing a structurally locked counterfactual scene Ŝ and reading the paired delta (Ŝ → I), AtelierMind makes an artist's creative choices visible, falsifiable, and composable.",
+        "zh": "绝大多数人走进美术馆时，只能看到墙上的成品画，却看不到画家动笔前眼前真实的海港、河面与光线。这项研究的出发点，是让更多人能够真正品鉴到艺术，直观看见一幅作品如何从平凡现实中诞生，又如何与作者当时的心境、时代交织在一起。通过先逆向重建结构守恒的反事实原景 Ŝ，再读取双边差分 (Ŝ → I)，AtelierMind 让艺术家的每一次保留、扭曲与舍弃变得肉眼可见、可验证且可组合。"
+      },
+      "date": "2026-12-03",
+      "film": "ateliermind-story",
+      "sections": [
+        {
+          "id": "research-problem",
+          "title": {
+            "en": "0. Motivation & Research Problem: Seeing How Art Is Born",
+            "zh": "0. 研究动机与核心问题：让更多人看见艺术是如何诞生的"
+          },
+          "paragraphs": [
+            {
+              "en": "Why this matters (Motivation): True art appreciation begins when you understand not just what hangs in a frame, but the creative leap between the ordinary world and the canvas: how an artwork comes into being, what moved the artist in that moment, and how their state of mind reshaped reality. Yet for almost every painting in history, the original scene S is missing. By recovering the counterfactual reality Ŝ beside the finished artwork I, we let anyone directly see how Monet dissolved harbor industry into morning mist, or why Monet and Renoir standing side by side at the same river in 1869 painted two completely different emotional worlds.",
+              "zh": "研究动机：真正品鉴一幅艺术作品，不只是记住画家的名字或墙上的标签，而是理解「艺术是怎么产生的」，也就是普通人眼前平凡的风景，如何结合创作者当下的心境、目光与时代，一步步跃迁成画布上的艺术。但对于历史上绝大多数作品，我们看不到画家面前的原始现实 S，这道最迷人的创作鸿沟也就被隐藏了起来。如果我们能把反事实原景 Ŝ 与成品画 I 并排呈现出来，任何人都能直观「看见」莫奈如何把喧嚣港口的轮廓消融进晨雾，也能看懂 1869 年并肩站在塞纳河畔的莫奈与雷诺阿，为什么把同一片河水画成了两种截然不同的心境。"
+            },
+            {
+              "en": "Formal Research Problem (Counterfactual Artistic Decision Recovery): Given only a few finished artworks {I_i}, with no ground truth source photographs {S_i}, how can we decouple and recover an explicit, falsifiable, scene conditioned, and composable artistic decision operator E(artist, t), so that any physical scene S (or the underlying reality of another painting) can be faithfully rendered as I' = S × E'?",
+              "zh": "形式化研究问题（无原图反事实创作决策解耦）：为了把这份「品鉴心境」的直觉做成严谨可证伪的科学，我们将核心问题定义为：仅给定少量成品艺术作品 {I_i}（完全没有真实原景底图 {S_i}），如何解耦并反推出一个显式、可验证、按物理场景条件触发且可组合的艺术家创作决策算子 E(artist, t)，从而把任意真实世界或另一幅画的底层现实 S 重新映射为 I' = S × E'？"
+            },
+            {
+              "en": "This goes far beyond painting to photo translation or global style transfer, confronting three coupled scientific challenges. First is the Counterfactual Omission Gap: finished paintings alone cannot distinguish whether an artist erases clouds or simply painted on clear days, requiring counterfactual inverse Ŝ and directional deltas Ŝ → I. Second is Ill Posed Inverse Attribution: single step inverse editing drifts 20 to 60 px and hallucinates details in fog or glare, demanding structural anchoring plus an epistemic uncertainty mask U(Ŝ) so editor hallucinations are never misattributed to the artist. Third is Falsifiable, Temporal, and Composable Mind Representation: validating E through strict zero target blind self cycle via dual channel E_sem and E_photo, modeling career stage evolution E(artist, t), and routing operators selectively across regions with zero false triggering.",
+              "zh": "这既不是简单的「画转照片」，也不是传统的「风格迁移」，而是需要同时攻克三个环环相扣的科学难点。第一是反事实抹除的不可辨识性（Counterfactual Omission Gap）：画作 I = S × E 是有损投影，只看成品画分不清「天空没云」是画家主动抹掉了云还是写生当天恰好无云，必须先反推合理原景 Ŝ 再读有向差分 Ŝ → I。第二是病态逆向的归因污染（Ill Posed Inverse Attribution）：单步逆向存在 20 至 60 px 的结构漂移且会在浓雾或强光处自由脑补，必须结合几何守恒锁定与多假设不确定性掩码 U(Ŝ)，防止把编辑器幻觉误读为画家意图。第三是心境表征的可证伪性、时期演化性与可组合性：通过严禁看原画的双通道（E_sem 与 E_photo）盲重绘闭环验证因果充分性，刻画同一画家随年份演化的决策函数 E(artist, t)，并支持跨画家按场景语义无误触发地动态拼装新流派。"
+            }
+          ],
+          "note": {
+            "en": "In one sentence: We want more people to experience how art is born from reality and an artist's state of mind. Scientifically, we turn that creative leap into a testable, period indexed, composable visual program grounded in counterfactual Ŝ → I deltas.",
+            "zh": "一句话总结：人文上，我们希望让更多人直观品鉴到艺术如何从现实与作者心境中诞生。科学上，我们通过反事实原景 Ŝ → 成品画 I 的闭环解耦，把这种创作心境转化为可盲测证伪、随时期演化、可跨画家组合的场景条件视觉程序。"
+          }
+        },
+        {
+          "id": "problem",
+          "title": {
+            "en": "1. Structural Conservation & Epistemic Masking (H1)",
+            "zh": "1. 结构守恒与脑补不确定性隔离（H1）"
+          },
+          "paragraphs": [
+            {
+              "en": "Every artwork I is the product of two entangled factors: an objective physical scene S (geometry, objects, and natural light) and the artist's expressive mind E(artist, t), describing how they selectively preserve, exaggerate, dissolve, or omit elements of S at a specific point in their career. Yet for historical art, we almost never possess the source photograph S.",
+              "zh": "每一幅艺术作品 I 都是两股因子的纠缠乘积：客观物理场景 S（几何结构、物体布局与自然光照），以及艺术家在特定创作时期的心境与视觉决策算子 E(artist, t)。但在艺术史上，我们几乎永远只有成品画 I，没有画家面前的原始场景底图 S。"
+            },
+            {
+              "en": "When style transfer looks only at finished paintings {I}, it faces an identifiability gap: if two paintings show a flat cloudless sky, did the artist intentionally erase clouds, or did they merely paint on cloudless days? Without a counterfactual source scene Ŝ, even frontier image editors guess wrong. Meanwhile, naive single step painting to photo editing drifts structurally by 21 to 61 pixels on weak edges, corrupting any downstream attribution.",
+              "zh": "当传统风格迁移只看成品画 {I} 时，会遇到根本的不可辨识缺口：如果两幅画里的天空都没有云，究竟是画家刻意把云层抹平了，还是写生那天恰好无云？没有反事实原景 Ŝ，哪怕最强的图像编辑模型也会猜错。另一方面，单步画转照片在弱边界上存在 21 至 61 px 的严重结构漂移，直接拿来归因会把编辑器的脑补错当成画家的意图。"
+            }
+          ],
+          "chart": "chart_drift",
+          "note": {
+            "en": "Model formula: I = S × E(artist, t) → inverse lock (Ŝ*, U(Ŝ*)) → paired delta E = (E_sem, E_photo) → counterfactual transfer I' = S × E'. Here E is operationalized strictly as verifiable scene conditioned visual decision operators rather than biographical mind reading.",
+            "zh": "核心建模：I = S × E(artist, t) → 逆向锁定 (Ŝ*, U(Ŝ*)) → 双边差分心境 E = (E_sem, E_photo) → 反事实重组 I' = S × E'。我们将「心境」严格操作化为可验证、可盲重绘的场景条件视觉决策算子，而非不可证伪的文学赏析。"
+          }
+        },
+        {
+          "id": "counterfactual-artistx",
+          "title": {
+            "en": "2. The Zero Memorization Proof: Counterfactual Cloud Erasure on Artist X",
+            "zh": "2. 零记忆杀手锏：在虚拟新画家 Artist X 上证明「反事实抹除」"
+          },
+          "paragraphs": [
+            {
+              "en": "A natural critique of testing on Monet or Van Gogh is pretraining memorization. To eliminate memorization completely, we created an unseen contemporary synthetic artist (Artist X) governed by four strict region conditioned rules applied to ordinary Wikimedia landscape photos. Rule 1 flattens sky and clouds into matte sage teal bands. Rule 2 replaces water reflections with ochre gold and charcoal ink horizontal woodblock bars. Rule 3 traces architecture in vermilion ink over desaturated hatched stone. Rule 4 mutes foliage into dark charcoal olive washes.",
+              "zh": "在莫奈或梵高上做实验，审稿人最容易质疑模型背过名画。为彻底杜绝预训练记忆泄露，我们在普通未见真实照片上构造了一位历史上从未存在过的合成画家 Artist X，遵循四条严格区域条件规则：第一，天空与云层压平为灰青色水平阶梯带。第二，水面与倒影替换为赭金与墨黑木刻横条。第三，建筑以朱红细线描边并剥离墙体原色为灰白排线。第四，植被与地面压暗为低饱和橄榄灰。"
+            },
+            {
+              "en": "Using the exact same frozen GPT Image editor across four strictly isolated blind arms on a held out lakeside castle photograph with prominent bright clouds, both painting only transfer (A_only_I) and mismatched pair control (B_shuffle) failed in the exact same way: they hallucinated vermilion outlined clouds floating across the sky (89.1% and 86.3% sky compliance). In contrast, blind C_agent never saw the true training photos, never saw our rule prompt, and never saw the ground truth test artwork. Instead, it first inverted the two training artworks into realistic photographs Ŝ₁ and Ŝ₂ containing clouds and water reflections, contrasted (Ŝ → I), autonomously discovered 9 region conditioned rules including cloud erasure, and achieved 19.75 RGB MAE (30.1% lower than A_only_I), 0.6397 SSIM (+23.9%), 0.9453 Layout NCC, and 99.96% sky rule compliance.",
+              "zh": "在同一冻结图像编辑器、四个严格隔离防串音的盲测组中（测试照为带大片白云的湖畔城堡），仅看成品画的 A_only_I 与错位配对的 B_shuffle 犯了完全相同的错：都在天空里幻觉出了朱红描边的米白浮云（天空规则合规仅 89.1% 与 86.3%）。相反，全盲自主的 C_agent 严禁读取真训练照、严禁读取规则文本、严禁查看测试真值，它先将两张训练画逆向重建为含蓝天白云与河面倒影的真实照片 Ŝ₁ 与 Ŝ₂，通过对比 (Ŝ → I) 自主归纳出 9 条区域规则（精准点出「云层与渐变被彻底抹平」），在未见测试照上取得 19.75 RGB MAE（较 A_only_I 降低 30.1%）、0.6397 SSIM（+23.9%）、0.9453 Layout NCC 与 99.96% 天空合规率（与真值 99.97% 及上界 D_oracle 99.97% 持平）。"
+            }
+          ],
+          "chart": "chart_artistx",
+          "trace": "c-agent-trace"
+        },
+        {
+          "id": "blind-cycle",
+          "title": {
+            "en": "3. Dual Channel Mind Compression: Fixing Overshoot in Blind Self Cycle",
+            "zh": "3. 双通道心智压缩：用 21 个无布局标量修复盲重绘过冲"
+          },
+          "paragraphs": [
+            {
+              "en": "How do we verify that an extracted artistic mind E actually explains a painting? We enforce a strict Blind Self Cycle test: hide the original painting I completely, strip all artist names and artwork titles, and ask a frozen editor to repaint the locked photograph Ŝ* using only our extracted mind card E. In Phase 0A, text only residual refinement (R1) succeeded on Rouen Cathedral (RGB MAE dropped from 47.48 to 28.87, a 39.2% gain, while SSIM rose +69.1%). However, it exposed a classic control failure on Impression, Sunrise and Water Lilies: qualitative adjectives such as 'dimmer' and 'darker' triggered oscillating luminance overshoot into near black night scenes, degrading MAE to 36.29 and 59.21.",
+              "zh": "如何证明提炼出的「心境 E」真能解释这幅画？我们引入严苛的无泄露盲重绘自闭环检验：彻底藏起原画 I、剥离一切画家名与作品名，仅凭锁定的真实照片 Ŝ* 与心智卡 E 让冻结编辑器盲画。Phase 0A 实测显示，纯文字残差反馈（R1）在《鲁昂大教堂》上表现惊艳（RGB MAE 由实景 47.48 降至 28.87，SSIM 提升 69.1%），但在《日出》与《睡莲》上暴露了典型的控制论过冲：诸如「更暗、更沉郁」的形容词导致明度一脚踩进黑夜，MAE 反退至 36.29 与 59.21。"
+            },
+            {
+              "en": "Splitting the artistic mind into E = (E_sem, E_photo), where E_photo adds only 21 global scalars (6 dominant K means pigment swatches plus luminance quantiles p10, p50, and p90, with zero spatial layout), paired with a zero leakage Verifier Best of K selector (scoring candidates solely against E_photo and Ŝ*, never touching I) completely eliminated overshoot. All 3 out of 3 Monet paintings now beat the real photo baseline by 30.0% to 39.2% in RGB MAE and 41.9% to 45.6% in color histogram L1, with Sunrise round trip anchor drift locked at 2.53 px and exact 2 out of 2 Verifier winner selection.",
+              "zh": "将心智表征拆为双通道 E = (E_sem, E_photo)，其中 E_photo 仅补充 21 个全局标量（6 色主色板与亮度分位 p10、p50、p90，零空间布局泄露），再配合零泄露 Verifier Best of K 选优（只核对 E_photo 与 Ŝ*，绝不碰原画 I），彻底根治了过冲。莫奈全部 3 幅作品在严格盲重绘下相对实景照片基线均实现 30.0% 至 39.2% 的 RGB MAE 下降与 41.9% 至 45.6% 的色彩直方图距离下降。《印象·日出》往返三锚点漂移锁在 2.53 px，零泄露 Verifier 2 次全部精准命中真实误差更低的候选。"
+            }
+          ],
+          "chart": "chart_expa"
+        },
+        {
+          "id": "cross-artist-temporal",
+          "title": {
+            "en": "4. Cross Artist Transfer & Discovering Period Indexed Minds E(artist, t)",
+            "zh": "4. 跨画家迁移与意外发现：心智随创作时期演化 E(artist, t)"
+          },
+          "paragraphs": [
+            {
+              "en": "First, transferring Monet's three scenes to Van Gogh via locked physical reality Ŝ* and paired delta Van Gogh operators (extracted from Starry Night Over the Rhône and Wheat Field with Cypresses) won 3 out of 3 over direct painting to painting transfer. On Sunrise, structural edge grounding against Ŝ* jumped 3.5× (0.088 to 0.306) while Monet layout leakage dropped 66.7% (0.691 to 0.230). On Rouen Cathedral, edge grounding jumped +77.6% (0.416 to 0.740) with authentic impasto energy (HF = 30.2).",
+              "zh": "首先，在「莫奈 → 梵高」跨画家迁移上，经由锁定实景 Ŝ* 与梵高双边差分算子（从《罗讷河上的星夜》与《麦田里的丝柏》提取）生成的作品 3 幅全部完胜直接画转画基线。《日出》对实景的边缘对齐提升 3.5 倍（0.088 升至 0.306），同时莫奈原画布局泄露大降 66.7%（0.691 降至 0.230）。《鲁昂大教堂》实景边对齐提升 77.6%（0.416 升至 0.740），厚涂笔触能量达到 30.2。"
+            },
+            {
+              "en": "Next, we ran a genuine historical blind reveal on summer 1869 La Grenouillère, where Monet and Renoir set up easels side by side. Holding out Renoir's real 1869 painting completely (not even viewed by the orchestrator until reveal), C_agent transferred paired deltas from two later Renoir river works (The Skiff from 1875 and Oarsmen at Chatou from 1879). Unsealing the 1869 ground truth revealed a deeper insight: C_agent cleanly shed Monet's dark horizontal slab leakage (0.889 to 0.657, a 26.1% drop), boosted physical edge grounding by +54.4% (0.343 to 0.530), and predicted Renoir's warm individualized social figures and flickering broken water. Yet its global shadow floor (p10 = 87.0) faithfully matched 1875 to 1879 High Impressionist Renoir (p10 = 85.9) rather than 1869 Early Renoir (p10 = 38.5). Artistic mind is not a static artist ID, but a period indexed function E(artist, t).",
+              "zh": "接着，我们在 1869 年夏天莫奈与雷诺阿塞纳河畔并肩写生的《青蛙塘》上做了完全拆盲测试（在预测完成前连主控编排器都未查看 1869 雷诺阿真迹）。C_agent 从雷诺阿两张后期河景（1875《小舟》与 1879《沙图划船者》）提取双边差分并注入 Ŝ。拆盲后出现了极富洞察的科学发现：C_agent 干净剥离了 26.1% 的莫奈横条泄露（0.889 降至 0.657），物理边对齐大涨 54.4%（0.343 升至 0.530），并准确预测了雷诺阿温暖生动的人物社交与轻盈碎光。同时，它的暗部抬升（p10 = 87.0）忠实复现的是 1875 至 1879 盛期雷诺阿（p10 = 85.9），而 1869 早期雷诺阿真迹仍带有巴比松式的深暗影（p10 = 38.5）。这直接说明艺术家心境并非静态身份标签，而是随创作时期演化的函数 E(artist, t)。"
+            }
+          ],
+          "chart": "chart_cross_temporal",
+          "note": {
+            "en": "Temporal control confirmed. Swapping only the two references from 1875 to 1879 to 1867 to 1870 Early Renoir (zero La Grenouillère overlap) shifted shadow floor p10 from 87.0 to 40.4 (1869 GT is 38.5), reduced color histogram L1 against real 1869 Renoir from 0.479 to 0.33 (beating A_direct at 0.337), and preserved strong physical edge alignment (0.759) with low Monet leakage (0.818).",
+            "zh": "时间轴对照验证成立：仅将两张参考画从 1875 至 1879 盛期替换为 1867 至 1870 早期雷诺阿（零同景重叠），暗部基准 p10 从 87.0 回落至 40.4（1869 真迹为 38.5），相对 1869 真迹的色彩直方图距离从 0.479 降至 0.33（反超 A_direct 的 0.337），同时保持了低莫奈泄露（0.818）与高物理边对齐（0.759）。"
+          }
+        },
+        {
+          "id": "composable-genre",
+          "title": {
+            "en": "5. Composable New Art Genres via Selective Scene Routing",
+            "zh": "5. 可组合新艺术流派：按物理语义动态路由，拒绝全局盲混"
+          },
+          "paragraphs": [
+            {
+              "en": "Because extracted operators are explicitly structured as (IF scene_region THEN visual_operator), we can compose novel hybrid artistic minds without retraining or muddled global prompt blending. Combining E_new = E_Monet(Water / Optical Light) ⊕ E_VanGogh(Sky / Architecture) using purely visual operator definitions (zero artist names in the prompt) across three unseen real photographs validates selective triggering.",
+              "zh": "由于提炼出的心智算子天然具有 (IF 物理区域 THEN 视觉决策) 的模块化结构，我们无需训练，也无需模糊的「50% A + 50% B」全局混合，即可直接拼装出全新的艺术流派。仅用 Phase 0A 提取的纯视觉算子定义（全程不含画家名），将 E_new = E_Monet(水面/光学倒影) ⊕ E_VanGogh(天空/建筑雕塑感) 路由到三张未见实景照片上，完整验证了选择性触发机制。"
+            },
+            {
+              "en": "On Scene 1 (Alpine lake and sky, no buildings), water renders in soft optical dabs (HF = 7.93) beneath swirling cobalt impasto clouds (HF = 10.26) with zero invented architecture. On Scene 2 (hilltop church and brick hall, zero water), Monet's water operator remains completely silent, producing pure sculpted impasto (HF = 20.60, +61% over photo) with zero hallucinated puddles or ripples. On Scene 3 (Belcastel stone castle, arch bridge, river, and blue sky), dark contoured impasto stonework (HF = 18.95) and turbulent cobalt sky (HF = 14.91) fuse seamlessly with soft luminous optical reflections in the river below (HF = 14.46, edge NCC = 0.643).",
+              "zh": "在场景 1（阿尔卑斯湖泊与蓝天，无建筑）中，湖面激活柔和莫奈光学碎笔（HF = 7.93），天空激活旋涡钴蓝厚涂（HF = 10.26），无任何虚构建筑。在场景 2（山顶教堂与砖楼，完全无水）中，莫奈水面算子严格静默，全画面保持雕塑感厚涂（HF = 20.60，较原照提升 61%），零水洼或水波误触发。在场景 3（贝尔卡斯泰勒古堡、石拱桥、河水与蓝天）中，粗轮廓厚涂石雕建筑（HF = 18.95）与旋涡天空（HF = 14.91）和下方柔和浮光河面（HF = 14.46，边缘对齐 0.643）有机融为一幅统一的新流派油画。"
+            }
+          ],
+          "chart": "chart_p04"
+        },
+        {
+          "id": "roadmap",
+          "title": {
+            "en": "6. Next Steps: Open Weight Backbones & Full Paper Benchmark",
+            "zh": "6. 下一步：开源底座跨模型验证与完整论文基准"
+          },
+          "paragraphs": [
+            {
+              "en": "Phase 0A and 0B verified all core mechanisms on a frozen closed source editor. Phase 1 now packages AtelierMind as an editor agnostic Python Agent library and tests cross backbone generality on open weight GPU editors (Qwen Image Edit and FLUX.1 Kontext), scaling to ZeroMem 5 (5 unseen synthetic artists across 25 held out tests), BlindCycle 30 (30 museum paintings across 6 masters), and historical cross period trajectories E(artist, t).",
+              "zh": "Phase 0A 与 0B 已在冻结闭源编辑器上跑通全部核心机制。下一阶段（Phase 1）将把 AtelierMind 封装为底座无关的开源 Python Agent 框架，在远端 GPU 开源编辑模型（Qwen Image Edit 与 FLUX.1 Kontext）上验证跨底座普适性，并扩展至 ZeroMem 5（5 位零记忆合成画家共 25 张盲测）、BlindCycle 30（6 位大师 30 幅馆藏作品）与历史跨时期心智演化轨迹 E(artist, t)。"
+            }
+          ],
+          "code": "# AtelierMind Core Loop (Editor Agnostic)\nS_hat, U_mask = m1_inverse_reality(I_art, K=3, cv_anchor_lock=True)\nE_sem, E_photo = m2_extract_mind(S_hat, I_art, valid_mask=(U_mask < tau))\nI_cycle = m2_blind_self_cycle(S_hat, E_sem, E_photo, select='zero_leakage_verifier')\nI_prime = m3_route_and_compose(S_new, operators=[E_monet['water'], E_vg['sky_arch']])"
+        }
+      ],
+      "references": [
+        {
+          "title": "What Was Monet Seeing While Painting? (ECCVW 2018)",
+          "url": "https://openaccess.thecvf.com/"
+        },
+        {
+          "title": "Art2Real: Unfolding the Reality of Artworks via Semantically Aware Image Translation (CVPR 2019)",
+          "url": "https://openaccess.thecvf.com/"
+        },
+        {
+          "title": "Metropolitan Museum of Art Open Access: Claude Monet, La Grenouillère (1869)",
+          "url": "https://www.metmuseum.org/art/collection/search/437135"
+        },
+        {
+          "title": "Nationalmuseum Stockholm: Auguste Renoir, La Grenouillère (1869)",
+          "url": "https://collection.nationalmuseum.se/"
+        }
+      ],
+      "citation": "@misc{huang2026ateliermind,\n  title={AtelierMind: Counterfactual Inverse Decoupling of Artistic Minds via Scene Conditioned Decision Operators},\n  author={Huang, Jinfa},\n  year={2026},\n  note={Research Preview, University of Rochester}\n}"
+    }
+  ],
+  "charts": {
+    "chart_drift": {
+      "title": {
+        "en": "Impression, Sunrise: 3 anchor structural drift across stages (lower is better)",
+        "zh": "《印象·日出》三锚点均值漂移：从单步编辑到盲重绘闭环（越低越好）"
+      },
+      "type": "bar",
+      "palette": "hermes",
+      "xLabel": {
+        "en": "Stage",
+        "zh": "阶段"
+      },
+      "yLabel": {
+        "en": "Mean 3 anchor drift (px)",
+        "zh": "三锚点均值漂移（像素）"
+      },
+      "yDomain": [
+        0,
+        22
+      ],
+      "categories": [
+        "v0 (single)",
+        "Ŝ_a",
+        "Ŝ_b",
+        "Blind R1.5"
+      ],
+      "caption": {
+        "en": "Measured deterministically on normalized 800×621 coordinates (sun disc, foreground rowboat, and midground rowboat). Closed loop anchoring cuts drift by 79.7% to 86.5% even after a full blind round trip (I → Ŝ* → Î_cycle).",
+        "zh": "在归一化 800×621 坐标系下由确定性脚本测量（太阳圆盘、前景小船、中景小船三锚点均值）。即使经过完整无原画往返闭环（I → Ŝ* → Î_cycle），锚点漂移仍保持在 2.53 px（降幅 86.5%）。"
+      },
+      "series": [
+        {
+          "name": {
+            "en": "Mean 3 anchor drift (px)",
+            "zh": "三锚点均值位移 (px)"
+          },
+          "values": [
+            [
+              0,
+              18.7
+            ],
+            [
+              1,
+              3.8
+            ],
+            [
+              2,
+              2.7
+            ],
+            [
+              3,
+              2.53
+            ]
+          ]
+        }
+      ]
+    },
+    "chart_artistx": {
+      "panels": [
+        {
+          "title": {
+            "en": "Artist X held out RGB MAE ↓",
+            "zh": "Artist X 盲测集 RGB MAE ↓"
+          },
+          "type": "bar",
+          "palette": "hermes",
+          "xLabel": {
+            "en": "Ablation arm",
+            "zh": "消融组"
+          },
+          "yLabel": {
+            "en": "RGB MAE",
+            "zh": "RGB MAE"
+          },
+          "yDomain": [
+            0,
+            34
+          ],
+          "categories": [
+            "A_only_I",
+            "B_shuffle",
+            "C_agent",
+            "D_oracle"
+          ],
+          "caption": {
+            "en": "Identical frozen editor on unseen lakeside castle photo. Blind C_agent lowers MAE by 30.1% compared to A_only_I.",
+            "zh": "同一冻结编辑器在未见湖畔城堡照上测试。全盲 C_agent 较 A_only_I 误差降低 30.1%。"
+          },
+          "series": [
+            {
+              "name": {
+                "en": "RGB MAE vs GT",
+                "zh": "相对 GT 的 RGB MAE"
+              },
+              "values": [
+                [
+                  0,
+                  28.24
+                ],
+                [
+                  1,
+                  24.78
+                ],
+                [
+                  2,
+                  19.75
+                ],
+                [
+                  3,
+                  24.86
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "X1 Sky cloud erasure compliance (%) ↑",
+            "zh": "X1 天空抹云规则合规率 (%) ↑"
+          },
+          "type": "bar",
+          "palette": "google",
+          "xLabel": {
+            "en": "Ablation arm",
+            "zh": "消融组"
+          },
+          "yLabel": {
+            "en": "Sage teal band %",
+            "zh": "灰青阶梯带占比 %"
+          },
+          "yDomain": [
+            0,
+            105
+          ],
+          "categories": [
+            "Photo",
+            "A_only_I",
+            "B_shuffle",
+            "C_agent",
+            "D_oracle"
+          ],
+          "caption": {
+            "en": "A_only_I and B_shuffle hallucinate vermilion clouds (89.1% and 86.3%). Blind C_agent hits 99.96% (GT is 99.97%).",
+            "zh": "A_only_I 与 B_shuffle 在天空错留红边云（89.1% 与 86.3%）。全盲 C_agent 达到 99.96%（真值 99.97%）。"
+          },
+          "series": [
+            {
+              "name": {
+                "en": "Sky rule compliance (%)",
+                "zh": "天空规则合规率 (%)"
+              },
+              "values": [
+                [
+                  0,
+                  40.38
+                ],
+                [
+                  1,
+                  89.05
+                ],
+                [
+                  2,
+                  86.29
+                ],
+                [
+                  3,
+                  99.96
+                ],
+                [
+                  4,
+                  99.97
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "chart_expa": {
+      "title": {
+        "en": "Blind Self Cycle RGB MAE: text only overshoot vs dual channel E_sem + E_photo",
+        "zh": "无原画盲重绘 RGB MAE：纯文本过冲（R1）与双通道色板校准（R1.5）对比"
+      },
+      "type": "bar",
+      "palette": "hermes",
+      "xLabel": {
+        "en": "Stage (strictly zero target I, zero artist name)",
+        "zh": "阶段（严禁看原画 I、不含画家名）"
+      },
+      "yLabel": {
+        "en": "RGB MAE vs True Monet ↓",
+        "zh": "相对莫奈真迹 RGB MAE ↓"
+      },
+      "yDomain": [
+        0,
+        65
+      ],
+      "categories": [
+        "Photo Ŝ_a",
+        "R0 Text",
+        "R1 Overshoot",
+        "R1.5 Calib."
+      ],
+      "caption": {
+        "en": "Text only R1 overshot into night darkness on Sunrise (36.29) and Water Lilies (59.21). Adding 21 scalar E_photo and zero leakage Verifier Best of K brings both sharply below the real photo baseline (14.03 and 22.05). Rouen Cathedral already converged at R1 (47.48 to 28.87).",
+        "zh": "纯文字 R1 在《日出》(36.29) 与《睡莲》(59.21) 上严重过冲偏黑。补入 21 标量 E_photo 与零泄露 Verifier 后，两幅画均大幅低于照片基线（14.03 与 22.05）。《鲁昂大教堂》在 R1 已收敛至 28.87（照片基线 47.48）。"
+      },
+      "series": [
+        {
+          "name": {
+            "en": "Impression, Sunrise",
+            "zh": "印象·日出"
+          },
+          "values": [
+            [
+              0,
+              20.96
+            ],
+            [
+              1,
+              24.29
+            ],
+            [
+              2,
+              36.29
+            ],
+            [
+              3,
+              14.03
+            ]
+          ]
+        },
+        {
+          "name": {
+            "en": "Water Lilies (1906)",
+            "zh": "睡莲 (1906)"
+          },
+          "values": [
+            [
+              0,
+              31.52
+            ],
+            [
+              1,
+              35.62
+            ],
+            [
+              2,
+              59.21
+            ],
+            [
+              3,
+              22.05
+            ]
+          ]
+        }
+      ]
+    },
+    "chart_cross_temporal": {
+      "panels": [
+        {
+          "title": {
+            "en": "Monet → Van Gogh: edge alignment to Ŝ* ↑",
+            "zh": "莫奈 → 梵高：相对实景 Ŝ* 的边缘对齐 ↑"
+          },
+          "type": "bar",
+          "palette": "hermes",
+          "xLabel": {
+            "en": "Painting",
+            "zh": "作品"
+          },
+          "yLabel": {
+            "en": "Coarse Edge NCC",
+            "zh": "粗边缘对齐 NCC"
+          },
+          "yDomain": [
+            0,
+            0.85
+          ],
+          "categories": [
+            "Sunrise",
+            "Rouen",
+            "Water Lilies"
+          ],
+          "caption": {
+            "en": "Routing through locked reality Ŝ* improves structural edge alignment on Sunrise (3.5×) and Rouen (+77.6%) while cutting Monet layout leakage up to 66.7%.",
+            "zh": "经由锁定实景 Ŝ* 路由在《日出》(3.5×) 与《鲁昂》(+77.6%) 上大幅提升结构接地度，莫奈布局泄露最高降低 66.7%。"
+          },
+          "series": [
+            {
+              "name": {
+                "en": "Direct I_Monet → VG",
+                "zh": "直接画转画基线"
+              },
+              "values": [
+                [
+                  0,
+                  0.088
+                ],
+                [
+                  1,
+                  0.416
+                ],
+                [
+                  2,
+                  0.258
+                ]
+              ]
+            },
+            {
+              "name": {
+                "en": "AtelierMind (via Ŝ*)",
+                "zh": "AtelierMind (经 Ŝ*)"
+              },
+              "values": [
+                [
+                  0,
+                  0.306
+                ],
+                [
+                  1,
+                  0.74
+                ],
+                [
+                  2,
+                  0.296
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "1869 La Grenouillère: leakage ↓ vs structure ↑",
+            "zh": "1869《青蛙塘》：莫奈泄露 ↓ 与结构接地 ↑"
+          },
+          "type": "bar",
+          "palette": "google",
+          "xLabel": {
+            "en": "Method",
+            "zh": "方法"
+          },
+          "yLabel": {
+            "en": "Normalized score (0 to 1)",
+            "zh": "归一化指标 (0 至 1)"
+          },
+          "yDomain": [
+            0,
+            1.0
+          ],
+          "categories": [
+            "A_direct (No Ŝ)",
+            "C_agent (1875 to 1879)",
+            "C_agent (1867 to 1870)"
+          ],
+          "caption": {
+            "en": "Lower Monet layout leakage and higher Ŝ edge grounding show genuine decoupling from Monet's horizontal slabs. Color Hist L1 reflects period indexed shadow floor E(artist, t).",
+            "zh": "更低的莫奈布局泄露与更高的实景边缘对齐证明彻底摆脱了莫奈横条束缚。直方图距离差异则直接反映了时期心智 E(artist, t)。"
+          },
+          "series": [
+            {
+              "name": {
+                "en": "Monet leakage ↓",
+                "zh": "莫奈布局泄露 ↓"
+              },
+              "values": [
+                [
+                  0,
+                  0.889
+                ],
+                [
+                  1,
+                  0.657
+                ],
+                [
+                  2,
+                  0.818
+                ]
+              ]
+            },
+            {
+              "name": {
+                "en": "Ŝ edge align ↑",
+                "zh": "实景边缘对齐 ↑"
+              },
+              "values": [
+                [
+                  0,
+                  0.343
+                ],
+                [
+                  1,
+                  0.53
+                ],
+                [
+                  2,
+                  0.759
+                ]
+              ]
+            },
+            {
+              "name": {
+                "en": "vs 1869 GT Hist L1 ↓",
+                "zh": "vs 1869 真迹 Hist L1 ↓"
+              },
+              "values": [
+                [
+                  0,
+                  0.337
+                ],
+                [
+                  1,
+                  0.479
+                ],
+                [
+                  2,
+                  0.33
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "chart_p04": {
+      "title": {
+        "en": "Composable Genre E_Monet(Water) ⊕ E_VanGogh(Sky/Arch): regional texture energy (HF)",
+        "zh": "可组合新流派 E_Monet(水) ⊕ E_VanGogh(天/建筑)：分区域高频笔触能量 (HF)"
+      },
+      "type": "bar",
+      "palette": "hermes",
+      "xLabel": {
+        "en": "Unseen real photograph",
+        "zh": "未见真实照片"
+      },
+      "yLabel": {
+        "en": "High frequency texture energy",
+        "zh": "高频笔触能量 (HF)"
+      },
+      "yDomain": [
+        0,
+        26
+      ],
+      "categories": [
+        "S1 Water+Sky",
+        "S2 Arch+Sky",
+        "S3 Composite"
+      ],
+      "caption": {
+        "en": "In S1 and S3, the lower water band keeps softer Monet optical brushwork (7.93 and 14.46) while sky and architecture zones trigger heavy Van Gogh impasto (10.26 and 18.95). In water free S2, all bands stay high impasto (17.79 to 22.79) with zero water hallucination.",
+        "zh": "在含水的 S1 与 S3 中，底部水面保持更柔和的莫奈光学笔触（7.93 与 14.46），而天空与建筑区激活高能梵高厚涂（10.26 与 18.95）。在无水的 S2 中全区域保持厚涂（17.79 至 22.79），零水面误触发。"
+      },
+      "series": [
+        {
+          "name": {
+            "en": "Top (Sky zone)",
+            "zh": "上部（天空区）"
+          },
+          "values": [
+            [
+              0,
+              10.26
+            ],
+            [
+              1,
+              17.79
+            ],
+            [
+              2,
+              14.91
+            ]
+          ]
+        },
+        {
+          "name": {
+            "en": "Mid (Arch / Shore)",
+            "zh": "中部（建筑/山岸）"
+          },
+          "values": [
+            [
+              0,
+              7.1
+            ],
+            [
+              1,
+              21.31
+            ],
+            [
+              2,
+              18.95
+            ]
+          ]
+        },
+        {
+          "name": {
+            "en": "Bottom (Water / Lawn)",
+            "zh": "下部（水面/草坡）"
+          },
+          "values": [
+            [
+              0,
+              7.93
+            ],
+            [
+              1,
+              22.79
+            ],
+            [
+              2,
+              14.46
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "films": {
+    "ateliermind-story": {
+      "title": {
+        "en": "AtelierMind in 60 seconds: reading an artist's counterfactual choices",
+        "zh": "一分钟看懂 AtelierMind：如何读出艺术家的反事实取舍"
+      },
+      "caption": {
+        "en": "Six scene interactive SVG walkthrough driven by verified Phase 0A and 0B metrics. Play, scrub chapters, or export any frame as editable SVG.",
+        "zh": "由 Phase 0A 与 0B 实测数据驱动的六段式交互 SVG 讲解动画。支持分章跳转、暂停拖动，以及一键导出可编辑 SVG 帧。"
+      },
+      "scenes": [
+        {
+          "type": "title",
+          "duration": 3.5,
+          "label": {
+            "en": "Thesis",
+            "zh": "核心问题"
+          },
+          "title": {
+            "en": "I = S × E(artist, t) → I' = S × E'",
+            "zh": "I = S × E(artist, t) → I' = S × E'"
+          },
+          "subtitle": {
+            "en": "Finished artworks hide what the artist deliberately omitted.",
+            "zh": "成品画藏住了画家主动抹去的世界，必须先反推原景 Ŝ。"
+          }
+        },
+        {
+          "type": "sequence",
+          "duration": 6.5,
+          "label": {
+            "en": "Decouple",
+            "zh": "逆向解耦"
+          },
+          "title": {
+            "en": "Compare painting only vs counterfactual inverse decoupling",
+            "zh": "对比「仅看成品画」与「反事实逆向解耦」"
+          },
+          "subtitle": {
+            "en": "Reconstructing Ŝ turns invisible omissions into observable deltas (Ŝ → I).",
+            "zh": "重建 Ŝ 把不可见的「舍弃决策」转化为肉眼可见的双边差分 (Ŝ → I)。"
+          },
+          "rows": [
+            {
+              "label": {
+                "en": "Direct I→I'",
+                "zh": "画转画直迁"
+              },
+              "items": [
+                "I₁, I₂",
+                "Guess style",
+                "No Ŝ",
+                "Keep clouds",
+                "Leakage"
+              ]
+            },
+            {
+              "label": {
+                "en": "AtelierMind",
+                "zh": "AtelierMind"
+              },
+              "items": [
+                "I₁, I₂",
+                "Invert Ŝ*",
+                "Mask U(Ŝ)",
+                "Diff Ŝ→I",
+                "Route Ê"
+              ]
+            }
+          ],
+          "note": {
+            "en": "Without Ŝ, a model cannot tell whether cloudless paintings mean 'erase clouds' or 'clear weather'.",
+            "zh": "没有 Ŝ，模型分不清「画里没云」究竟是画家把云擦了，还是当天正好晴天。"
+          }
+        },
+        {
+          "type": "tokens",
+          "duration": 6.0,
+          "label": {
+            "en": "Mind Card",
+            "zh": "心智算子"
+          },
+          "title": {
+            "en": "From vague prose to scene conditioned visual operators",
+            "zh": "从空泛赏析，压缩为场景条件视觉决策算子"
+          },
+          "subtitle": {
+            "en": "Each operator binds a physical trigger in Ŝ to an artistic decision in I.",
+            "zh": "每条算子精确绑定物理场景触发条件与画布决策，不含画家姓名。"
+          },
+          "rows": [
+            {
+              "label": "X1 Sky",
+              "tokens": [
+                "IF sky + clouds",
+                "→",
+                "ERASE clouds",
+                "matte sage teal bands"
+              ],
+              "highlight": [
+                2
+              ]
+            },
+            {
+              "label": "X2 Water",
+              "tokens": [
+                "IF water surface",
+                "→",
+                "REPLACE reflections",
+                "ochre & ink bars"
+              ],
+              "highlight": [
+                2
+              ]
+            },
+            {
+              "label": "E_photo",
+              "tokens": [
+                "6 hex swatches",
+                "+",
+                "lum [p10, p50, p90]",
+                "zero layout leak"
+              ],
+              "highlight": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "type": "bars",
+          "duration": 6.0,
+          "label": {
+            "en": "Artist X",
+            "zh": "零记忆验证"
+          },
+          "title": {
+            "en": "Zero memorization Artist X: blind C_agent cuts RGB MAE by 30.1%",
+            "zh": "零记忆 Artist X 盲测：全盲 C_agent 将误差压低 30.1%"
+          },
+          "subtitle": {
+            "en": "Held out lakeside castle test (lower RGB MAE is closer to ground truth).",
+            "zh": "未见湖畔城堡测试照（RGB MAE 越低越接近真值）。"
+          },
+          "items": [
+            {
+              "label": "A_only_I",
+              "value": 28.24,
+              "display": "28.24"
+            },
+            {
+              "label": "B_shuffle",
+              "value": 24.78,
+              "display": "24.78"
+            },
+            {
+              "label": "D_oracle",
+              "value": 24.86,
+              "display": "24.86"
+            },
+            {
+              "label": "C_agent (Blind)",
+              "value": 19.75,
+              "display": "19.75"
+            }
+          ],
+          "note": {
+            "en": "C_agent never saw true training photos or rules, yet matched GT sky compliance (99.96% vs 99.97%).",
+            "zh": "C_agent 从未见过真训练照与规则文本，却在天空抹云合规率上拿到了 99.96%（真值 99.97%）。"
+          }
+        },
+        {
+          "type": "share",
+          "duration": 6.0,
+          "label": {
+            "en": "Sky Rule",
+            "zh": "反事实抹云"
+          },
+          "title": {
+            "en": "Sky cloud erasure compliance: painting only vs counterfactual C_agent",
+            "zh": "天空抹云合规率：仅看成品画 vs 反事实逆向 C_agent"
+          },
+          "subtitle": {
+            "en": "Orange bar shows exact sage teal band share on the cloudy test photograph.",
+            "zh": "橙色进度条显示有云测试照的天空区域准确变为平涂灰青带的比例。"
+          },
+          "rows": [
+            {
+              "label": {
+                "en": "A_only_I (paintings only)",
+                "zh": "A_only_I（仅看成品画）"
+              },
+              "share": 0.8905,
+              "display": "89.1%"
+            },
+            {
+              "label": {
+                "en": "C_agent (blind inverse Ŝ)",
+                "zh": "C_agent（全盲逆向 Ŝ）"
+              },
+              "share": 0.9996,
+              "display": "99.96%"
+            }
+          ],
+          "note": {
+            "en": "The missing 11% to 14% area in A_only_I and B_shuffle is literally hallucinated vermilion outlined clouds.",
+            "zh": "A_only_I 与 B_shuffle 缺失的 11% 至 14%，正是它们在天空里错画出的大片朱红描边浮云。"
+          }
+        },
+        {
+          "type": "merge",
+          "duration": 7.5,
+          "label": {
+            "en": "Compose",
+            "zh": "流派重组"
+          },
+          "title": {
+            "en": "Compose new artistic genres without global muddling",
+            "zh": "按场景语义拼装全新艺术流派，零跨区串扰"
+          },
+          "subtitle": {
+            "en": "Route Monet optical light to water and Van Gogh impasto to sky and architecture.",
+            "zh": "水面激活莫奈光学碎笔，天空与古堡激活梵高厚涂，无水场景严格静默。"
+          },
+          "parts": [
+            {
+              "en": "Monet (Water)",
+              "zh": "莫奈（水面/光）"
+            },
+            {
+              "en": "Van Gogh (Sky/Arch)",
+              "zh": "梵高（天空/建筑）"
+            }
+          ],
+          "result": {
+            "en": "Hybrid Mind E_new",
+            "zh": "新流派算子 E_new"
+          },
+          "steps": [
+            {
+              "en": "Lock physical scene Ŝ*",
+              "zh": "锁定物理场景结构 Ŝ*"
+            },
+            {
+              "en": "Route operators by region",
+              "zh": "按语义区域动态路由算子"
+            },
+            {
+              "en": "Verify zero false triggers",
+              "zh": "核验无水场景零误触发"
+            }
+          ],
+          "comparison": [
+            {
+              "label": {
+                "en": "Sunrise Ŝ_a MAE",
+                "zh": "日出实景 MAE"
+              },
+              "value": 20.96,
+              "display": "20.96"
+            },
+            {
+              "label": {
+                "en": "Blind R1.5 MAE",
+                "zh": "日出盲闭环 MAE"
+              },
+              "value": 14.03,
+              "display": "14.03"
+            }
+          ],
+          "note": {
+            "en": "All 3 out of 3 Monet blind self cycles beat real photo baselines by 30% to 39% RGB MAE.",
+            "zh": "莫奈全部 3 幅作品盲闭环 MAE 均较真实照片基线下降 30% 至 39%。"
+          }
+        }
+      ]
+    }
+  },
+  "traces": {
+    "c-agent-trace": {
+      "title": {
+        "en": "Trace replay: how blind C_agent autonomously discovered Artist X's 9 rules",
+        "zh": "智能体推理回放：全盲 C_agent 如何自主发现 Artist X 的 9 条规则"
+      },
+      "events": [
+        {
+          "kind": "input",
+          "text": {
+            "en": "Received only two finished prints (I_ax_train1 and I_ax_train2) and one unseen cloudy test photo (ax_test). Zero access to true training photos or rule prompt.",
+            "zh": "仅收到两幅成品画（I_ax_train1 与 I_ax_train2）与一张带白云的未见测试照（ax_test）。严禁读取真训练照与规则文本。"
+          }
+        },
+        {
+          "kind": "inverse",
+          "text": {
+            "en": "Step 1 (I → Ŝ): Reconstructed plausible daylight photographs Ŝ₁ and Ŝ₂. Notably, Ŝ₂ recovered broken white clouds in a blue sky and mirrored building reflections in the river.",
+            "zh": "第 1 步（I → Ŝ）：逆向还原自然日光真实照片 Ŝ₁ 与 Ŝ₂。关键在于：从无云无倒影的画作 I₂ 中，Ŝ₂ 合理还原出了蓝天白云与河面建筑倒影。"
+          }
+        },
+        {
+          "kind": "delta",
+          "text": {
+            "en": "Step 2 (Diff Ŝ → I): Contrasting Ŝ₁→I₁ and Ŝ₂→I₂ exposed Artist X's subtractive decisions: 'The clear blue of Ŝ₁ and broken clouds in Ŝ₂ both become flat matte teal steps (#709B99 to #ABC8BF). Cloud forms and daylight gradient disappear.'",
+            "zh": "第 2 步（对比 Ŝ → I）：对比两对实景与成品画后，自主捕捉到抹除类决策：「Ŝ₁ 的晴空与 Ŝ₂ 的碎云都被压平为灰青阶梯带（#709B99 至 #ABC8BF），云层形态与自然渐变彻底消失。」"
+          }
+        },
+        {
+          "kind": "mind_card",
+          "text": {
+            "en": "Saved 9 structured conditional region operators to c_agent_mind_card.json (sky steps, perspective amber and charcoal water bars, vermilion outlined parchment and graphite walls and roofs, muted charcoal olive foliage).",
+            "zh": "将 9 条结构化条件区域规则写入 c_agent_mind_card.json（青灰天空阶梯、透视收窄的琥珀与炭黑水条、朱红描边配灰白斜排线建筑、暗橄榄灰植被）。"
+          }
+        },
+        {
+          "kind": "render",
+          "text": {
+            "en": "Step 3 (Route to ax_test): Erased Chillon Castle's bright white cumulus clouds cleanly into matte teal bands, achieving RGB MAE 19.75 (30.1% lower than A_only_I), SSIM 0.6397, and Sky Compliance 99.96%.",
+            "zh": "第 3 步（路由至未见测试照）：干净抹去西庸城堡上空的大片积云，取得 RGB MAE 19.75（较 A_only_I 降 30.1%）、SSIM 0.6397 与天空合规 99.96%。"
+          }
+        }
+      ]
+    }
+  }
+}

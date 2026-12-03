@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What Did the Artist Leave Out? Counterfactual Inverse Decoupling of Artistic Minds · AtelierMind</title><meta name="description" content="Helping more people see how art is born from reality and an artist&#x27;s mind."><link rel="stylesheet" href="assets/site.css"><script defer src="assets/data.js"></script><script defer src="assets/site.js"></script><script defer src="assets/motion.js"></script><style>
+.am-fig{margin:34px 0 40px;border:1px solid var(--faint);border-radius:8px;background:var(--paper);overflow:hidden}
+.am-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:var(--soft);border-bottom:1px solid var(--faint)}
+.am-bar-title{font-size:14px;font-weight:600;color:var(--ink)}
+.am-pills{display:flex;flex-wrap:wrap;gap:6px}
+.am-pill{border:1px solid var(--rule);background:var(--paper);color:var(--muted);border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:500;transition:background .15s,color .15s,border-color .15s}
+.am-pill:hover{color:var(--ink);border-color:var(--blue)}
+.am-pill.active{background:var(--pill);color:var(--navy);border-color:var(--pill);font-weight:600}
+.am-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px}
+.am-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px}
+.am-card{border:1px solid var(--faint);border-radius:6px;overflow:hidden;background:var(--soft);display:flex;flex-direction:column}
+.am-slot{position:relative;background:#111214;cursor:zoom-in}
+.am-slot img{display:none;width:100%;height:auto}
+.am-slot img.shown{display:block}
+.am-grid-3 .am-slot img{aspect-ratio:4/3;object-fit:cover}
+.am-cap{padding:8px 10px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid var(--faint);background:var(--paper);margin-top:auto}
+.am-cap strong{color:var(--ink);font-weight:600}
+.am-badge-ok{color:#137333;font-family:var(--mono);font-size:11.5px;font-weight:600}
+.am-badge-bad{color:#c5221f;font-family:var(--mono);font-size:11.5px;font-weight:600}
+.am-badge-muted{color:var(--muted);font-family:var(--mono);font-size:11.5px}
+.am-note{padding:0 16px 14px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.am-swatches{display:flex;height:14px;border-radius:4px;overflow:hidden;border:1px solid var(--faint);margin:10px 14px 0}
+.am-kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 32px}
+.am-kpi{border:1px solid var(--faint);border-radius:8px;padding:12px 14px;background:var(--soft)}
+.am-kpi-k{font-size:12px;color:var(--muted);margin-bottom:4px}
+.am-kpi-v{font-size:22px;font-weight:600;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.am-kpi-s{font-size:12px;color:var(--muted);margin-top:4px}
+.am-formula{margin:24px 0;padding:16px 18px;border:1px solid var(--faint);border-radius:8px;background:var(--soft);font-family:var(--mono);font-size:13.5px;color:var(--ink);text-align:center;letter-spacing:-.01em;white-space:nowrap;overflow-x:auto}
+@media(max-width:700px){.am-grid-2,.am-grid-3{grid-template-columns:1fr}.am-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body class=""><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6l9 6 9-6v12l-9-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>AtelierMind</a><button class="menu-button" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" class="nav" aria-label="Main navigation"><a href="index.html">Home</a></nav></div></header><main id="main" class="article"><div class="crumb"><a class="" href="index.html">Home</a> / Article</div><header class="article-head"><div class="meta">2026-12-03</div><h1>What Did the Artist Leave Out? Counterfactual Inverse Decoupling of Artistic Minds</h1><p class="lede">Most people visiting a museum only see the finished painting on the wall, never the real harbor, river, or light the artist stood before. Our motivation is to help more people truly appreciate art by revealing how a painting comes into being from ordinary reality and how it intertwines with the artist&#x27;s mind and era. By reconstructing a structurally locked counterfactual scene Ŝ and reading the paired delta (Ŝ → I), AtelierMind makes an artist&#x27;s creative choices visible, falsifiable, and composable.</p><div class="byline"><span class="byline-avatar">JH</span><span>Jinfa Huang · University of Rochester</span><div class="language" aria-label="Language"><a href="index.html" aria-current="true">EN</a><a href="zh/index.html" aria-current="false">中文</a></div></div></header><nav class="toc" aria-label="Contents"><div class="toc-inner"><a class="" href="#research-problem">0. Motivation &amp; Research Problem: Seeing How Art Is Born</a><a class="" href="#problem">1. Structural Conservation &amp; Epistemic Masking (H1)</a><a class="" href="#counterfactual-artistx">2. The Zero Memorization Proof: Counterfactual Cloud Erasure on Artist X</a><a class="" href="#blind-cycle">3. Dual Channel Mind Compression: Fixing Overshoot in Blind Self Cycle</a><a class="" href="#cross-artist-temporal">4. Cross Artist Transfer &amp; Discovering Period Indexed Minds E(artist, t)</a><a class="" href="#composable-genre">5. Composable New Art Genres via Selective Scene Routing</a><a class="" href="#roadmap">6. Next Steps: Open Weight Backbones &amp; Full Paper Benchmark</a></div></nav><div class="article-body"><div class="film" data-film="ateliermind-story"></div>
+
+<div class="am-kpi-strip">
+  <div class="am-kpi"><div class="am-kpi-k">Artist X Blind C_agent</div><div class="am-kpi-v">19.75 MAE</div><div class="am-kpi-s">30.1% lower vs A_only_I · 99.96% sky</div></div>
+  <div class="am-kpi"><div class="am-kpi-k">Monet Blind Self Cycle</div><div class="am-kpi-v">33.1% Drop</div><div class="am-kpi-s">Sunrise 14.03 · Drift 2.53 px</div></div>
+  <div class="am-kpi"><div class="am-kpi-k">Monet → Van Gogh</div><div class="am-kpi-v">3.5× Edge</div><div class="am-kpi-s">Monet leakage down 66.7%</div></div>
+  <div class="am-kpi"><div class="am-kpi-k">Composable New Genre</div><div class="am-kpi-v">3 / 3 Clean</div><div class="am-kpi-s">Zero false water trigger on S2</div></div>
+</div>
+<div class="am-formula">I = S × E(artist, t) &nbsp;⟶&nbsp; [ Ŝ*, U(Ŝ*), E_sem, E_photo ] &nbsp;⟶&nbsp; I' = S × E'(artist', t')</div>
+<section id="research-problem"><h2>0. Motivation &amp; Research Problem: Seeing How Art Is Born<a class="heading-link" href="#research-problem" aria-label="Link to section">#</a></h2><p>Why this matters (Motivation): True art appreciation begins when you understand not just what hangs in a frame, but the creative leap between the ordinary world and the canvas: how an artwork comes into being, what moved the artist in that moment, and how their state of mind reshaped reality. Yet for almost every painting in history, the original scene S is missing. By recovering the counterfactual reality Ŝ beside the finished artwork I, we let anyone directly see how Monet dissolved harbor industry into morning mist, or why Monet and Renoir standing side by side at the same river in 1869 painted two completely different emotional worlds.</p><p>Formal Research Problem (Counterfactual Artistic Decision Recovery): Given only a few finished artworks {I_i}, with no ground truth source photographs {S_i}, how can we decouple and recover an explicit, falsifiable, scene conditioned, and composable artistic decision operator E(artist, t), so that any physical scene S (or the underlying reality of another painting) can be faithfully rendered as I&#x27; = S × E&#x27;?</p><p>This goes far beyond painting to photo translation or global style transfer, confronting three coupled scientific challenges. First is the Counterfactual Omission Gap: finished paintings alone cannot distinguish whether an artist erases clouds or simply painted on clear days, requiring counterfactual inverse Ŝ and directional deltas Ŝ → I. Second is Ill Posed Inverse Attribution: single step inverse editing drifts 20 to 60 px and hallucinates details in fog or glare, demanding structural anchoring plus an epistemic uncertainty mask U(Ŝ) so editor hallucinations are never misattributed to the artist. Third is Falsifiable, Temporal, and Composable Mind Representation: validating E through strict zero target blind self cycle via dual channel E_sem and E_photo, modeling career stage evolution E(artist, t), and routing operators selectively across regions with zero false triggering.</p>
+<div class="am-grid-3" style="padding:0;margin:22px 0 26px;">
+  <div class="am-kpi"><div class="am-kpi-k">Challenge 1 · Identifiability</div><div style="font-weight:600;font-size:15px;color:var(--ink);margin-bottom:6px;">Counterfactual Omission Gap</div><div class="am-kpi-s" style="line-height:1.5;">Canvas space {I} hides what the artist erased (clouds, reflections, and hard edges). Recovering Ŝ turns omissions into observable Ŝ → I deltas.</div></div>
+  <div class="am-kpi"><div class="am-kpi-k">Challenge 2 · Inverse Ill Posedness</div><div style="font-weight:600;font-size:15px;color:var(--ink);margin-bottom:6px;">Structure Drift & Hallucination</div><div class="am-kpi-s" style="line-height:1.5;">Single step edits drift 20 to 60 px and invent details in fog or glare. CV anchor lock and uncertainty mask U(Ŝ) isolate reliable attribution zones.</div></div>
+  <div class="am-kpi"><div class="am-kpi-k">Challenge 3 · Representation</div><div style="font-weight:600;font-size:15px;color:var(--ink);margin-bottom:6px;">Falsifiable, Temporal & Composable</div><div class="am-kpi-s" style="line-height:1.5;">Verify E via zero target blind self cycle (E_sem and E_photo), track period drift E(artist, t), and compose operators by region with zero false triggers.</div></div>
+</div>
+
+<aside class="callout"><p>In one sentence: We want more people to experience how art is born from reality and an artist&#x27;s state of mind. Scientifically, we turn that creative leap into a testable, period indexed, composable visual program grounded in counterfactual Ŝ → I deltas.</p></aside></section><section id="problem"><h2>1. Structural Conservation &amp; Epistemic Masking (H1)<a class="heading-link" href="#problem" aria-label="Link to section">#</a></h2><p>Every artwork I is the product of two entangled factors: an objective physical scene S (geometry, objects, and natural light) and the artist&#x27;s expressive mind E(artist, t), describing how they selectively preserve, exaggerate, dissolve, or omit elements of S at a specific point in their career. Yet for historical art, we almost never possess the source photograph S.</p><p>When style transfer looks only at finished paintings {I}, it faces an identifiability gap: if two paintings show a flat cloudless sky, did the artist intentionally erase clouds, or did they merely paint on cloudless days? Without a counterfactual source scene Ŝ, even frontier image editors guess wrong. Meanwhile, naive single step painting to photo editing drifts structurally by 21 to 61 pixels on weak edges, corrupting any downstream attribution.</p>
+<div class="am-fig">
+  <div class="am-bar">
+    <span class="am-bar-title">Figure 1 · From Painting I to Locked Reality Ŝ* and Epistemic Uncertainty U(Ŝ*)</span>
+    <span class="am-badge-muted">Click any image to zoom</span>
+  </div>
+  <div class="am-grid-3">
+    <div class="am-card"><div class="am-slot"><img class="shown" src="media/sun_orig.webp" alt="Monet, Impression, Sunrise (1872)"></div><div class="am-cap"><strong>Observed Painting I</strong><span class="am-badge-muted">1872</span></div></div>
+    <div class="am-card"><div class="am-slot"><img class="shown" src="media/sun_sa.webp" alt="Locked inverse reality Ŝ_a (3.8 px drift vs 18.7 px single step)"></div><div class="am-cap"><strong>Locked Reality Ŝ*</strong><span class="am-badge-ok">3.8 px (79.7% down)</span></div></div>
+    <div class="am-card"><div class="am-slot"><img class="shown" src="media/sun_u.webp" alt="Uncertainty map U(Ŝ) isolating fog hidden shoreline ambiguity"></div><div class="am-cap"><strong>Uncertainty U(Ŝ*)</strong><span class="am-badge-muted">1.4% high U</span></div></div>
+  </div>
+  <div class="am-note">Sampling K independent inverse hypotheses isolates fog hidden hallucination zones (Rouen glare 30.4%, Water Lilies 5.3%, and Sunrise 1.4%), preventing the agent from mistaking editor hallucinations for artistic choices.</div>
+</div>
+
+<div class="chart" data-chart="chart_drift"></div><aside class="callout"><p>Model formula: I = S × E(artist, t) → inverse lock (Ŝ*, U(Ŝ*)) → paired delta E = (E_sem, E_photo) → counterfactual transfer I&#x27; = S × E&#x27;. Here E is operationalized strictly as verifiable scene conditioned visual decision operators rather than biographical mind reading.</p></aside></section><section id="counterfactual-artistx"><h2>2. The Zero Memorization Proof: Counterfactual Cloud Erasure on Artist X<a class="heading-link" href="#counterfactual-artistx" aria-label="Link to section">#</a></h2><p>A natural critique of testing on Monet or Van Gogh is pretraining memorization. To eliminate memorization completely, we created an unseen contemporary synthetic artist (Artist X) governed by four strict region conditioned rules applied to ordinary Wikimedia landscape photos. Rule 1 flattens sky and clouds into matte sage teal bands. Rule 2 replaces water reflections with ochre gold and charcoal ink horizontal woodblock bars. Rule 3 traces architecture in vermilion ink over desaturated hatched stone. Rule 4 mutes foliage into dark charcoal olive washes.</p><p>Using the exact same frozen GPT Image editor across four strictly isolated blind arms on a held out lakeside castle photograph with prominent bright clouds, both painting only transfer (A_only_I) and mismatched pair control (B_shuffle) failed in the exact same way: they hallucinated vermilion outlined clouds floating across the sky (89.1% and 86.3% sky compliance). In contrast, blind C_agent never saw the true training photos, never saw our rule prompt, and never saw the ground truth test artwork. Instead, it first inverted the two training artworks into realistic photographs Ŝ₁ and Ŝ₂ containing clouds and water reflections, contrasted (Ŝ → I), autonomously discovered 9 region conditioned rules including cloud erasure, and achieved 19.75 RGB MAE (30.1% lower than A_only_I), 0.6397 SSIM (+23.9%), 0.9453 Layout NCC, and 99.96% sky rule compliance.</p>
+<div class="am-fig" data-group="ax">
+  <div class="am-bar">
+    <span class="am-bar-title">Figure 2 · Zero Memorization Artist X: Four Way Blind Ablation (Unseen Cloudy Castle)</span>
+    <div class="am-pills">
+      <button class="am-pill active" data-choice="c" data-label="C_agent (Blind Autonomous Ŝ + Ê_X)" data-stat="MAE 19.75 · Sky 99.96%" data-cls="am-badge-ok">C_agent (Blind)</button>
+      <button class="am-pill" data-choice="a" data-label="A_only_I (Paintings Only, No Ŝ)" data-stat="MAE 28.24 · Red clouds!" data-cls="am-badge-bad">A_only_I</button>
+      <button class="am-pill" data-choice="b" data-label="B_shuffle (Mismatched Pairs)" data-stat="MAE 24.78 · Red clouds!" data-cls="am-badge-bad">B_shuffle</button>
+      <button class="am-pill" data-choice="d" data-label="D_oracle (True Pairs + Rules)" data-stat="MAE 24.86 · Sky 99.97%" data-cls="am-badge-ok">D_oracle</button>
+      <button class="am-pill" data-choice="photo" data-label="Held Out Test Photo (Chillon)" data-stat="Sky sage 40.4%" data-cls="am-badge-muted">Input Photo</button>
+    </div>
+  </div>
+  <div class="am-grid-2">
+    <div class="am-card">
+      <div class="am-slot" data-switch="1">
+        <img class="shown" data-key="c" src="media/ax_c.webp" alt="C_agent blind output: clouds completely erased into matte teal bands (MAE 19.75, 99.96% sky compliance)">
+        <img data-key="a" src="media/ax_a.webp" alt="A_only_I baseline: hallucinates vermilion outlined clouds because it never saw Ŝ→I (MAE 28.24)">
+        <img data-key="b" src="media/ax_b.webp" alt="B_shuffle control: mismatched pairs still hallucinate vermilion clouds (MAE 24.78)">
+        <img data-key="d" src="media/ax_d.webp" alt="D_oracle upper bound with ground truth rules (MAE 24.86, 99.97% sky compliance)">
+        <img data-key="photo" src="media/ax_photo.webp" alt="Held out real test photograph with prominent bright cumulus clouds">
+      </div>
+      <div class="am-cap"><strong data-switch-label>C_agent (Blind Autonomous Ŝ + Ê_X)</strong><span data-switch-stat class="am-badge-ok">MAE 19.75 · Sky 99.96%</span></div>
+    </div>
+    <div class="am-card">
+      <div class="am-slot"><img class="shown" src="media/ax_gt.webp" alt="Artist X Ground Truth on held out test photo (99.97% sky compliance, 94.9% ochre and ink water)"></div>
+      <div class="am-cap"><strong>Artist X Ground Truth</strong><span class="am-badge-muted">Sky 99.97% · Water 94.9%</span></div>
+    </div>
+  </div>
+  <div class="am-note">Switch between A_only_I, B_shuffle, and C_agent above to inspect the sky. Painting only baselines hallucinate red outlined clouds, whereas blind C_agent autonomously inferred cloud erasure by first inverting the two training artworks (below).</div>
+</div>
+
+<div class="am-fig">
+  <div class="am-bar">
+    <span class="am-bar-title">Figure 2B · How Blind C_agent Discovered Omission: Inverting Train Print I₂ → Counterfactual Photo Ŝ₂</span>
+  </div>
+  <div class="am-grid-2">
+    <div class="am-card"><div class="am-slot"><img class="shown" src="media/ax_t2_i.webp" alt="Training print I₂ given to blind C_agent (flat teal sky, amber and charcoal water bars)"></div><div class="am-cap"><strong>Blind Input: Print I₂</strong><span class="am-badge-muted">No clouds · no reflections</span></div></div>
+    <div class="am-card"><div class="am-slot"><img class="shown" src="media/ax_t2_shat.webp" alt="Autonomous inverse photo Ŝ₂ reconstructed by blind C_agent, recovering white clouds and river reflections"></div><div class="am-cap"><strong>Autonomous Inverse Ŝ₂</strong><span class="am-badge-ok">Clouds & reflections recovered</span></div></div>
+  </div>
+</div>
+
+<div class="chart" data-chart="chart_artistx"></div><div class="trace" data-trace="c-agent-trace"></div></section><section id="blind-cycle"><h2>3. Dual Channel Mind Compression: Fixing Overshoot in Blind Self Cycle<a class="heading-link" href="#blind-cycle" aria-label="Link to section">#</a></h2><p>How do we verify that an extracted artistic mind E actually explains a painting? We enforce a strict Blind Self Cycle test: hide the original painting I completely, strip all artist names and artwork titles, and ask a frozen editor to repaint the locked photograph Ŝ* using only our extracted mind card E. In Phase 0A, text only residual refinement (R1) succeeded on Rouen Cathedral (RGB MAE dropped from 47.48 to 28.87, a 39.2% gain, while SSIM rose +69.1%). However, it exposed a classic control failure on Impression, Sunrise and Water Lilies: qualitative adjectives such as &#x27;dimmer&#x27; and &#x27;darker&#x27; triggered oscillating luminance overshoot into near black night scenes, degrading MAE to 36.29 and 59.21.</p><p>Splitting the artistic mind into E = (E_sem, E_photo), where E_photo adds only 21 global scalars (6 dominant K means pigment swatches plus luminance quantiles p10, p50, and p90, with zero spatial layout), paired with a zero leakage Verifier Best of K selector (scoring candidates solely against E_photo and Ŝ*, never touching I) completely eliminated overshoot. All 3 out of 3 Monet paintings now beat the real photo baseline by 30.0% to 39.2% in RGB MAE and 41.9% to 45.6% in color histogram L1, with Sunrise round trip anchor drift locked at 2.53 px and exact 2 out of 2 Verifier winner selection.</p>
+<div class="am-fig am-expa">
+  <div class="am-bar">
+    <span class="am-bar-title">Figure 3 · Blind Self Cycle (Zero Target I, Zero Artist Name): Text Overshoot vs E_sem + E_photo</span>
+    <div class="am-pills">
+      <button class="am-pill active" data-scene="sun">Impression, Sunrise</button>
+      <button class="am-pill" data-scene="wl">Water Lilies (1906)</button>
+    </div>
+  </div>
+  <div style="padding:10px 14px 0;display:flex;flex-wrap:wrap;gap:6px;">
+    <button class="am-pill active" data-stage="r15">R1.5 Calibrated</button>
+    <button class="am-pill" data-stage="r1">R1 Text Overshoot</button>
+    <button class="am-pill" data-stage="r0">R0 Initial Text</button>
+    <button class="am-pill" data-stage="sa">Input Photo Ŝ_a</button>
+  </div>
+  <div class="am-swatches" data-sw="sun" title="Sunrise 6 color E_photo swatches">
+    <div style="width:21.1%;background:#54645A"></div><div style="width:19.9%;background:#687269"></div><div style="width:17.2%;background:#6D796C"></div><div style="width:16.6%;background:#756A5A"></div><div style="width:14.9%;background:#827666"></div><div style="width:10.3%;background:#878371"></div>
+  </div>
+  <div class="am-swatches" data-sw="wl" style="display:none" title="Water Lilies 6 color E_photo swatches">
+    <div style="width:23.2%;background:#506675"></div><div style="width:22.0%;background:#355F6C"></div><div style="width:16.4%;background:#5B8191"></div><div style="width:14.3%;background:#5C7682"></div><div style="width:13.8%;background:#487483"></div><div style="width:10.2%;background:#759094"></div>
+  </div>
+  <div class="am-grid-2">
+    <div class="am-card">
+      <div class="am-slot" data-expa-left>
+        <img class="shown" data-key="sun_r15" src="media/sun_r15.webp" data-label="Sunrise · R1.5 Blind Repaint (E_sem + E_photo)" data-stat="MAE 14.03 · Drift 2.53 px" data-cls="am-badge-ok" alt="Sunrise R1.5 blind self cycle (MAE 14.03)">
+        <img data-key="sun_r1" src="media/sun_r1.webp" data-label="Sunrise · R1 Text Only Feedback (Dark Overshoot)" data-stat="MAE 36.29 · Lum 75.3" data-cls="am-badge-bad" alt="Sunrise R1 text only dark overshoot">
+        <img data-key="sun_r0" src="media/sun_r0.webp" data-label="Sunrise · R0 Initial Text (Warm Pink Bias)" data-stat="MAE 24.29 · Lum 130.8" data-cls="am-badge-muted" alt="Sunrise R0 initial text repaint">
+        <img data-key="sun_sa" src="media/sun_sa.webp" data-label="Sunrise · Input Locked Photo Ŝ_a" data-stat="MAE 20.96 · Hist 0.700" data-cls="am-badge-muted" alt="Sunrise locked inverse photo S_a">
+        <img data-key="wl_r15" src="media/wl_r15.webp" data-label="Water Lilies · R1.5 Blind Repaint (E_sem + E_photo)" data-stat="MAE 22.05 · Hist 0.474" data-cls="am-badge-ok" alt="Water Lilies R1.5 blind self cycle (MAE 22.05)">
+        <img data-key="wl_r1" src="media/wl_r1.webp" data-label="Water Lilies · R1 Text Only (Midnight Overshoot)" data-stat="MAE 59.21 · Lum 42.6" data-cls="am-badge-bad" alt="Water Lilies R1 midnight dark overshoot">
+        <img data-key="wl_r0" src="media/wl_r0.webp" data-label="Water Lilies · R0 Initial Text (Pastel Overbright)" data-stat="MAE 35.62 · Lum 134.4" data-cls="am-badge-muted" alt="Water Lilies R0 initial text repaint">
+        <img data-key="wl_sa" src="media/wl_sa.webp" data-label="Water Lilies · Input Locked Photo Ŝ_a" data-stat="MAE 31.52 · Hist 0.870" data-cls="am-badge-muted" alt="Water Lilies locked inverse photo S_a">
+      </div>
+      <div class="am-cap"><strong data-expa-label>Sunrise · R1.5 Blind Repaint (E_sem + E_photo)</strong><span data-expa-stat class="am-badge-ok">MAE 14.03 · Drift 2.53 px</span></div>
+    </div>
+    <div class="am-card">
+      <div class="am-slot" data-expa-right>
+        <img class="shown" data-key="sun" src="media/sun_orig.webp" data-stat="Lum [94.3, 110.9, 126.2]" alt="Original Monet Impression, Sunrise (1872)">
+        <img data-key="wl" src="media/wl_orig.webp" data-stat="Lum [83.2, 103.3, 127.9]" alt="Original Monet Water Lilies (1906)">
+      </div>
+      <div class="am-cap"><strong>True Monet Original (Held Out Eval Only)</strong><span data-expa-rstat class="am-badge-muted">Lum [94.3, 110.9, 126.2]</span></div>
+    </div>
+  </div>
+  <div class="am-note">The color bar shows the exact 6 swatch zero layout E_photo anchor. On Rouen Cathedral (Phase 0A), blind R1 already cut MAE from 47.48 to 28.87 (39.2% reduction) and boosted SSIM by +69.1%.</div>
+</div>
+
+<div class="chart" data-chart="chart_expa"></div></section><section id="cross-artist-temporal"><h2>4. Cross Artist Transfer &amp; Discovering Period Indexed Minds E(artist, t)<a class="heading-link" href="#cross-artist-temporal" aria-label="Link to section">#</a></h2><p>First, transferring Monet&#x27;s three scenes to Van Gogh via locked physical reality Ŝ* and paired delta Van Gogh operators (extracted from Starry Night Over the Rhône and Wheat Field with Cypresses) won 3 out of 3 over direct painting to painting transfer. On Sunrise, structural edge grounding against Ŝ* jumped 3.5× (0.088 to 0.306) while Monet layout leakage dropped 66.7% (0.691 to 0.230). On Rouen Cathedral, edge grounding jumped +77.6% (0.416 to 0.740) with authentic impasto energy (HF = 30.2).</p><p>Next, we ran a genuine historical blind reveal on summer 1869 La Grenouillère, where Monet and Renoir set up easels side by side. Holding out Renoir&#x27;s real 1869 painting completely (not even viewed by the orchestrator until reveal), C_agent transferred paired deltas from two later Renoir river works (The Skiff from 1875 and Oarsmen at Chatou from 1879). Unsealing the 1869 ground truth revealed a deeper insight: C_agent cleanly shed Monet&#x27;s dark horizontal slab leakage (0.889 to 0.657, a 26.1% drop), boosted physical edge grounding by +54.4% (0.343 to 0.530), and predicted Renoir&#x27;s warm individualized social figures and flickering broken water. Yet its global shadow floor (p10 = 87.0) faithfully matched 1875 to 1879 High Impressionist Renoir (p10 = 85.9) rather than 1869 Early Renoir (p10 = 38.5). Artistic mind is not a static artist ID, but a period indexed function E(artist, t).</p>
+<div class="am-fig am-m2vg">
+  <div class="am-bar">
+    <span class="am-bar-title">Figure 4A · Monet → Van Gogh: Direct Painting Transfer vs AtelierMind via Locked Reality Ŝ*</span>
+    <div class="am-pills">
+      <button class="am-pill active" data-m2vg="sun" data-stat="Sunrise: Edge vs Ŝ* 0.088 → 0.306 (3.5×) · Monet leakage down 66.7%">Sunrise</button>
+      <button class="am-pill" data-m2vg="rouen" data-stat="Rouen: Edge vs Ŝ* 0.416 → 0.740 (+77.6%) · Impasto HF 30.2">Rouen Cathedral</button>
+      <button class="am-pill" data-m2vg="wl" data-stat="Water Lilies: Layout vs Ŝ* 0.655 → 0.829 (+26.4%) · Leakage down 26.4%">Water Lilies</button>
+    </div>
+  </div>
+  <div class="am-grid-3">
+    <div class="am-card"><div class="am-slot">
+      <img class="shown" data-key="sun" src="media/sun_sa.webp" alt="Locked reality S_a Sunrise">
+      <img data-key="rouen" src="media/rouen_sa.webp" alt="Locked reality S_a Rouen">
+      <img data-key="wl" src="media/wl_sa.webp" alt="Locked reality S_a Water Lilies">
+    </div><div class="am-cap"><strong>Locked Reality Ŝ*</strong><span class="am-badge-muted">Shared scene</span></div></div>
+    <div class="am-card"><div class="am-slot">
+      <img class="shown" data-key="sun" src="media/sun_dir_vg.webp" alt="Direct Monet to Van Gogh baseline on Sunrise">
+      <img data-key="rouen" src="media/rouen_dir_vg.webp" alt="Direct Monet to Van Gogh baseline on Rouen">
+      <img data-key="wl" src="media/wl_dir_vg.webp" alt="Direct Monet to Van Gogh baseline on Water Lilies">
+    </div><div class="am-cap"><strong>Direct I_Monet → VG</strong><span class="am-badge-bad">Monet fog leakage</span></div></div>
+    <div class="am-card"><div class="am-slot">
+      <img class="shown" data-key="sun" src="media/sun_ag_vg.webp" alt="AtelierMind Van Gogh via locked S_a on Sunrise">
+      <img data-key="rouen" src="media/rouen_ag_vg.webp" alt="AtelierMind Van Gogh via locked S_a on Rouen">
+      <img data-key="wl" src="media/wl_ag_vg.webp" alt="AtelierMind Van Gogh via locked S_a on Water Lilies">
+    </div><div class="am-cap"><strong>AtelierMind (Ŝ* + Ê_VG)</strong><span class="am-badge-ok">Grounded impasto</span></div></div>
+  </div>
+  <div class="am-note" data-m2vg-stat>Sunrise: Edge vs Ŝ* 0.088 → 0.306 (3.5×) · Monet leakage down 66.7%</div>
+</div>
+
+<div class="am-fig" data-group="gren">
+  <div class="am-bar">
+    <span class="am-bar-title">Figure 4B · 1869 La Grenouillère Blind Reveal (Monet → Renoir) & Period Drift E(artist, t)</span>
+    <div class="am-pills">
+      <button class="am-pill active" data-choice="c69" data-label="C_agent (1867 to 1870 Early Renoir Refs)" data-stat="Hist 0.33 · p10=40.4 · Leak 0.818" data-cls="am-badge-ok">C_agent (1867 to 1870)</button>
+      <button class="am-pill " data-choice="c75" data-label="C_agent (1875 to 1879 High Impressionist Refs)" data-stat="Leak 0.657 (26% down) · p10=87.0" data-cls="am-badge-ok">C_agent (1875 to 1879)</button>
+      <button class="am-pill" data-choice="a" data-label="A_direct_no_S (Direct from Monet)" data-stat="Leak 0.889 · Edge 0.343" data-cls="am-badge-bad">A_direct</button>
+      <button class="am-pill" data-choice="s" data-label="Inverse Reality Ŝ (1869 Seine)" data-stat="Layout NCC 0.863" data-cls="am-badge-muted">Locked Ŝ</button>
+      <button class="am-pill" data-choice="m" data-label="Source: Monet La Grenouillère (1869, Met)" data-stat="Lum 107.4 · p10=48.9" data-cls="am-badge-muted">1869 Monet</button>
+    </div>
+  </div>
+  <div class="am-grid-2">
+    <div class="am-card">
+      <div class="am-slot" data-switch="1">
+        <img class="shown" data-key="c69" src="media/gren_c1869.webp" alt="C_agent with period aligned 1867 to 1870 Early Renoir references">
+        <img class="" data-key="c75" src="media/gren_c.webp" alt="C_agent blind prediction using 1875 to 1879 Renoir references (dissolves Monet slabs, warm figures, p10=87.0)">
+        <img data-key="a" src="media/gren_a.webp" alt="A_direct painting to painting baseline (retains 88.9% Monet slab layout and dark silhouettes)">
+        <img data-key="s" src="media/gren_s.webp" alt="Inverse reconstructed 1869 Seine bathing scene photograph S_gren_monet">
+        <img data-key="m" src="media/gren_monet.webp" alt="Claude Monet, Bain a la Grenouillere (1869, Met Museum)">
+      </div>
+      <div class="am-cap"><strong data-switch-label>C_agent (1867 to 1870 Early Renoir Refs)</strong><span data-switch-stat class="am-badge-ok">Hist 0.33 · p10=40.4 · Leak 0.818</span></div>
+    </div>
+    <div class="am-card">
+      <div class="am-slot"><img class="shown" src="media/gren_gt.webp" alt="Real 1869 Auguste Renoir, La Grenouillere (Nationalmuseum Stockholm), strictly held out until reveal"></div>
+      <div class="am-cap"><strong>Real 1869 Renoir GT (Unsealed)</strong><span class="am-badge-muted">Lum 109.0 · p10=38.5</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="chart" data-chart="chart_cross_temporal"></div><aside class="callout"><p>Temporal control confirmed. Swapping only the two references from 1875 to 1879 to 1867 to 1870 Early Renoir (zero La Grenouillère overlap) shifted shadow floor p10 from 87.0 to 40.4 (1869 GT is 38.5), reduced color histogram L1 against real 1869 Renoir from 0.479 to 0.33 (beating A_direct at 0.337), and preserved strong physical edge alignment (0.759) with low Monet leakage (0.818).</p></aside></section><section id="composable-genre"><h2>5. Composable New Art Genres via Selective Scene Routing<a class="heading-link" href="#composable-genre" aria-label="Link to section">#</a></h2><p>Because extracted operators are explicitly structured as (IF scene_region THEN visual_operator), we can compose novel hybrid artistic minds without retraining or muddled global prompt blending. Combining E_new = E_Monet(Water / Optical Light) ⊕ E_VanGogh(Sky / Architecture) using purely visual operator definitions (zero artist names in the prompt) across three unseen real photographs validates selective triggering.</p><p>On Scene 1 (Alpine lake and sky, no buildings), water renders in soft optical dabs (HF = 7.93) beneath swirling cobalt impasto clouds (HF = 10.26) with zero invented architecture. On Scene 2 (hilltop church and brick hall, zero water), Monet&#x27;s water operator remains completely silent, producing pure sculpted impasto (HF = 20.60, +61% over photo) with zero hallucinated puddles or ripples. On Scene 3 (Belcastel stone castle, arch bridge, river, and blue sky), dark contoured impasto stonework (HF = 18.95) and turbulent cobalt sky (HF = 14.91) fuse seamlessly with soft luminous optical reflections in the river below (HF = 14.46, edge NCC = 0.643).</p>
+<div class="am-fig am-p04">
+  <div class="am-bar">
+    <span class="am-bar-title">Figure 5 · Composable New Art Genre: E_Monet(Water/Light) ⊕ E_VanGogh(Sky/Arch)</span>
+    <div class="am-pills">
+      <button class="am-pill active" data-p04="out">Composed Painting</button>
+      <button class="am-pill" data-p04="in">Unseen Input Photo</button>
+    </div>
+  </div>
+  <div class="am-grid-3">
+    <div class="am-card"><div class="am-slot">
+      <img class="shown" data-key="out" src="media/p04_s1_out.webp" alt="Scene 1 (Water and Sky, no Arch): Monet optical lake and Van Gogh swirling sky, zero invented buildings">
+      <img data-key="in" src="media/p04_s1_in.webp" alt="Scene 1 input photo: Altausseer See Alpine lake">
+    </div><div class="am-cap"><strong>S1 · Water + Sky</strong><span class="am-badge-muted">No Arch · HF 10.3/7.9</span></div></div>
+    <div class="am-card"><div class="am-slot">
+      <img class="shown" data-key="out" src="media/p04_s2_out.webp" alt="Scene 2 (Arch and Sky, zero water): pure sculpted Van Gogh impasto, zero hallucinated water">
+      <img data-key="in" src="media/p04_s2_in.webp" alt="Scene 2 input photo: Montgomery NY church and brick hall">
+    </div><div class="am-cap"><strong>S2 · Arch + Sky</strong><span class="am-badge-ok">Zero water trigger</span></div></div>
+    <div class="am-card"><div class="am-slot">
+      <img class="shown" data-key="out" src="media/p04_s3_out.webp" alt="Scene 3 (Belcastel composite): Van Gogh stone castle and swirling sky seamlessly fused with Monet optical river reflections">
+      <img data-key="in" src="media/p04_s3_in.webp" alt="Scene 3 input photo: Belcastel castle, bridge, and river">
+    </div><div class="am-cap"><strong>S3 · Composite</strong><span class="am-badge-ok">Arch 18.9 / Water 14.5</span></div></div>
+  </div>
+</div>
+
+<div class="chart" data-chart="chart_p04"></div></section><section id="roadmap"><h2>6. Next Steps: Open Weight Backbones &amp; Full Paper Benchmark<a class="heading-link" href="#roadmap" aria-label="Link to section">#</a></h2><p>Phase 0A and 0B verified all core mechanisms on a frozen closed source editor. Phase 1 now packages AtelierMind as an editor agnostic Python Agent library and tests cross backbone generality on open weight GPU editors (Qwen Image Edit and FLUX.1 Kontext), scaling to ZeroMem 5 (5 unseen synthetic artists across 25 held out tests), BlindCycle 30 (30 museum paintings across 6 masters), and historical cross period trajectories E(artist, t).</p><div class="code-wrap"><button class="copy-button">Copy</button><pre><code># AtelierMind Core Loop (Editor Agnostic)
+S_hat, U_mask = m1_inverse_reality(I_art, K=3, cv_anchor_lock=True)
+E_sem, E_photo = m2_extract_mind(S_hat, I_art, valid_mask=(U_mask &lt; tau))
+I_cycle = m2_blind_self_cycle(S_hat, E_sem, E_photo, select=&#x27;zero_leakage_verifier&#x27;)
+I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_vg[&#x27;sky_arch&#x27;]])</code></pre></div></section><h2>References</h2><ol class="notes"><li><a class="" href="https://openaccess.thecvf.com/">What Was Monet Seeing While Painting? (ECCVW 2018)</a></li><li><a class="" href="https://openaccess.thecvf.com/">Art2Real: Unfolding the Reality of Artworks via Semantically Aware Image Translation (CVPR 2019)</a></li><li><a class="" href="https://www.metmuseum.org/art/collection/search/437135">Metropolitan Museum of Art Open Access: Claude Monet, La Grenouillère (1869)</a></li><li><a class="" href="https://collection.nationalmuseum.se/">Nationalmuseum Stockholm: Auguste Renoir, La Grenouillère (1869)</a></li></ol><h2>Citation</h2><div class="code-wrap"><button class="copy-button">Copy</button><pre><code>@misc{huang2026ateliermind,
+  title={AtelierMind: Counterfactual Inverse Decoupling of Artistic Minds via Scene Conditioned Decision Operators},
+  author={Huang, Jinfa},
+  year={2026},
+  note={Research Preview, University of Rochester}
+}</code></pre></div></div></main><footer class="footer"><div class="wrap"><div>AtelierMind<br><small>Jinfa Huang · Research Preview (Phase 0A and 0B Verified). All metrics are computed by deterministic Python CV scripts, and all museum scans are public domain.</small></div><div><div class="language" aria-label="Language"><a href="index.html" aria-current="true">EN</a><a href="zh/index.html" aria-current="false">中文</a></div><a class="" href="https://wenhaochai.com/">Design reference</a></div></div></footer><script>
+(function(){
+  document.querySelectorAll('.am-fig[data-group]').forEach(fig => {
+    const pills = fig.querySelectorAll('.am-pill[data-choice]');
+    const slot = fig.querySelector('.am-slot[data-switch]');
+    const labelEl = fig.querySelector('[data-switch-label]');
+    const statEl = fig.querySelector('[data-switch-stat]');
+    pills.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.choice;
+        pills.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (slot) {
+          slot.querySelectorAll('img').forEach(img => img.classList.toggle('shown', img.dataset.key === key));
+        }
+        if (labelEl && btn.dataset.label) labelEl.textContent = btn.dataset.label;
+        if (statEl && btn.dataset.stat) {
+          statEl.textContent = btn.dataset.stat;
+          statEl.className = btn.dataset.cls || 'am-badge-muted';
+        }
+      });
+    });
+  });
+
+  document.querySelectorAll('.am-expa').forEach(fig => {
+    let scene = 'sun', stage = 'r15';
+    const leftSlot = fig.querySelector('[data-expa-left]');
+    const rightSlot = fig.querySelector('[data-expa-right]');
+    const labelEl = fig.querySelector('[data-expa-label]');
+    const statEl = fig.querySelector('[data-expa-stat]');
+    const rightStat = fig.querySelector('[data-expa-rstat]');
+    const swSun = fig.querySelector('[data-sw="sun"]');
+    const swWl = fig.querySelector('[data-sw="wl"]');
+    function sync() {
+      const k = scene + '_' + stage;
+      leftSlot.querySelectorAll('img').forEach(i => i.classList.toggle('shown', i.dataset.key === k));
+      rightSlot.querySelectorAll('img').forEach(i => i.classList.toggle('shown', i.dataset.key === scene));
+      if (swSun && swWl) {
+        swSun.style.display = scene === 'sun' ? 'flex' : 'none';
+        swWl.style.display = scene === 'wl' ? 'flex' : 'none';
+      }
+      const activeImg = leftSlot.querySelector('img.shown');
+      if (activeImg) {
+        labelEl.textContent = activeImg.dataset.label || '';
+        statEl.textContent = activeImg.dataset.stat || '';
+        statEl.className = activeImg.dataset.cls || 'am-badge-muted';
+      }
+      const activeR = rightSlot.querySelector('img.shown');
+      if (activeR && rightStat) rightStat.textContent = activeR.dataset.stat || '';
+    }
+    fig.querySelectorAll('[data-scene]').forEach(b => b.addEventListener('click', () => {
+      scene = b.dataset.scene;
+      fig.querySelectorAll('[data-scene]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      sync();
+    }));
+    fig.querySelectorAll('[data-stage]').forEach(b => b.addEventListener('click', () => {
+      stage = b.dataset.stage;
+      fig.querySelectorAll('[data-stage]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      sync();
+    }));
+  });
+
+  document.querySelectorAll('.am-p04').forEach(fig => {
+    fig.querySelectorAll('[data-p04]').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.p04;
+      fig.querySelectorAll('[data-p04]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      fig.querySelectorAll('.am-slot img').forEach(i => i.classList.toggle('shown', i.dataset.key === k));
+    }));
+  });
+
+  document.querySelectorAll('.am-m2vg').forEach(fig => {
+    fig.querySelectorAll('[data-m2vg]').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.m2vg;
+      fig.querySelectorAll('[data-m2vg]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      fig.querySelectorAll('.am-slot').forEach(slot => {
+        slot.querySelectorAll('img').forEach(i => i.classList.toggle('shown', i.dataset.key === k));
+      });
+      const stat = fig.querySelector('[data-m2vg-stat]');
+      if (stat && b.dataset.stat) stat.textContent = b.dataset.stat;
+    }));
+  });
+
+  let dlg = document.querySelector('dialog.lightbox');
+  if (!dlg) {
+    dlg = document.createElement('dialog');
+    dlg.className = 'lightbox';
+    dlg.innerHTML = '<img alt=""><div class="lightbox-controls"><span class="lightbox-caption"></span><button type="button" data-close>Close</button></div>';
+    document.body.appendChild(dlg);
+    dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  }
+  document.querySelectorAll('.am-slot').forEach(slot => {
+    slot.addEventListener('click', () => {
+      const img = slot.querySelector('img.shown');
+      if (!img) return;
+      dlg.querySelector('img').src = img.src;
+      dlg.querySelector('img').alt = img.alt;
+      dlg.querySelector('.lightbox-caption').textContent = img.alt;
+      dlg.showModal();
+    });
+  });
+})();
+</script></body></html>

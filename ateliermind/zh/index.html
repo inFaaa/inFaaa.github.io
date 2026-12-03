@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>艺术家到底舍弃了什么？基于反事实逆向解耦的创作心境解读与重组 · AtelierMind</title><meta name="description" content="让更多人品鉴到艺术如何从现实与作者心境中诞生。"><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/data.js"></script><script defer src="../assets/site.js"></script><script defer src="../assets/motion.js"></script><style>
+.am-fig{margin:34px 0 40px;border:1px solid var(--faint);border-radius:8px;background:var(--paper);overflow:hidden}
+.am-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:var(--soft);border-bottom:1px solid var(--faint)}
+.am-bar-title{font-size:14px;font-weight:600;color:var(--ink)}
+.am-pills{display:flex;flex-wrap:wrap;gap:6px}
+.am-pill{border:1px solid var(--rule);background:var(--paper);color:var(--muted);border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:500;transition:background .15s,color .15s,border-color .15s}
+.am-pill:hover{color:var(--ink);border-color:var(--blue)}
+.am-pill.active{background:var(--pill);color:var(--navy);border-color:var(--pill);font-weight:600}
+.am-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px}
+.am-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px}
+.am-card{border:1px solid var(--faint);border-radius:6px;overflow:hidden;background:var(--soft);display:flex;flex-direction:column}
+.am-slot{position:relative;background:#111214;cursor:zoom-in}
+.am-slot img{display:none;width:100%;height:auto}
+.am-slot img.shown{display:block}
+.am-grid-3 .am-slot img{aspect-ratio:4/3;object-fit:cover}
+.am-cap{padding:8px 10px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid var(--faint);background:var(--paper);margin-top:auto}
+.am-cap strong{color:var(--ink);font-weight:600}
+.am-badge-ok{color:#137333;font-family:var(--mono);font-size:11.5px;font-weight:600}
+.am-badge-bad{color:#c5221f;font-family:var(--mono);font-size:11.5px;font-weight:600}
+.am-badge-muted{color:var(--muted);font-family:var(--mono);font-size:11.5px}
+.am-note{padding:0 16px 14px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.am-swatches{display:flex;height:14px;border-radius:4px;overflow:hidden;border:1px solid var(--faint);margin:10px 14px 0}
+.am-kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 32px}
+.am-kpi{border:1px solid var(--faint);border-radius:8px;padding:12px 14px;background:var(--soft)}
+.am-kpi-k{font-size:12px;color:var(--muted);margin-bottom:4px}
+.am-kpi-v{font-size:22px;font-weight:600;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.am-kpi-s{font-size:12px;color:var(--muted);margin-top:4px}
+.am-formula{margin:24px 0;padding:16px 18px;border:1px solid var(--faint);border-radius:8px;background:var(--soft);font-family:var(--mono);font-size:13.5px;color:var(--ink);text-align:center;letter-spacing:-.01em;white-space:nowrap;overflow-x:auto}
+@media(max-width:700px){.am-grid-2,.am-grid-3{grid-template-columns:1fr}.am-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body class=""><a class="skip" href="#main">跳到正文</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6l9 6 9-6v12l-9-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>AtelierMind</a><button class="menu-button" aria-expanded="false" aria-controls="navigation">菜单</button><nav id="navigation" class="nav" aria-label="主导航"><a href="index.html">主页</a></nav></div></header><main id="main" class="article"><div class="crumb"><a class="" href="index.html">主页</a> / 文章</div><header class="article-head"><div class="meta">2026-12-03</div><h1>艺术家到底舍弃了什么？基于反事实逆向解耦的创作心境解读与重组</h1><p class="lede">绝大多数人走进美术馆时，只能看到墙上的成品画，却看不到画家动笔前眼前真实的海港、河面与光线。这项研究的出发点，是让更多人能够真正品鉴到艺术，直观看见一幅作品如何从平凡现实中诞生，又如何与作者当时的心境、时代交织在一起。通过先逆向重建结构守恒的反事实原景 Ŝ，再读取双边差分 (Ŝ → I)，AtelierMind 让艺术家的每一次保留、扭曲与舍弃变得肉眼可见、可验证且可组合。</p><div class="byline"><span class="byline-avatar">JH</span><span>Jinfa Huang · University of Rochester</span><div class="language" aria-label="Language"><a href="../index.html" aria-current="false">EN</a><a href="../zh/index.html" aria-current="true">中文</a></div></div></header><nav class="toc" aria-label="目录"><div class="toc-inner"><a class="" href="#research-problem">0. 研究动机与核心问题：让更多人看见艺术是如何诞生的</a><a class="" href="#problem">1. 结构守恒与脑补不确定性隔离（H1）</a><a class="" href="#counterfactual-artistx">2. 零记忆杀手锏：在虚拟新画家 Artist X 上证明「反事实抹除」</a><a class="" href="#blind-cycle">3. 双通道心智压缩：用 21 个无布局标量修复盲重绘过冲</a><a class="" href="#cross-artist-temporal">4. 跨画家迁移与意外发现：心智随创作时期演化 E(artist, t)</a><a class="" href="#composable-genre">5. 可组合新艺术流派：按物理语义动态路由，拒绝全局盲混</a><a class="" href="#roadmap">6. 下一步：开源底座跨模型验证与完整论文基准</a></div></nav><div class="article-body"><div class="film" data-film="ateliermind-story"></div>
+
+<div class="am-kpi-strip">
+  <div class="am-kpi"><div class="am-kpi-k">Artist X 全盲 C_agent</div><div class="am-kpi-v">19.75 MAE</div><div class="am-kpi-s">较 A_only_I 降 30.1% · 天空 99.96%</div></div>
+  <div class="am-kpi"><div class="am-kpi-k">莫奈盲重绘闭环 (3/3 胜)</div><div class="am-kpi-v">33.1% Drop</div><div class="am-kpi-s">日出 14.03 · 往返漂移 2.53 px</div></div>
+  <div class="am-kpi"><div class="am-kpi-k">莫奈 → 梵高实景路由</div><div class="am-kpi-v">3.5× Edge</div><div class="am-kpi-s">莫奈原画布局泄露降 66.7%</div></div>
+  <div class="am-kpi"><div class="am-kpi-k">可组合新流派路由</div><div class="am-kpi-v">3 / 3 Clean</div><div class="am-kpi-s">无水场景 S2 零水波误触发</div></div>
+</div>
+<div class="am-formula">I = S × E(artist, t) &nbsp;⟶&nbsp; [ Ŝ*, U(Ŝ*), E_sem, E_photo ] &nbsp;⟶&nbsp; I' = S × E'(artist', t')</div>
+<section id="research-problem"><h2>0. 研究动机与核心问题：让更多人看见艺术是如何诞生的<a class="heading-link" href="#research-problem" aria-label="章节链接">#</a></h2><p>研究动机：真正品鉴一幅艺术作品，不只是记住画家的名字或墙上的标签，而是理解「艺术是怎么产生的」，也就是普通人眼前平凡的风景，如何结合创作者当下的心境、目光与时代，一步步跃迁成画布上的艺术。但对于历史上绝大多数作品，我们看不到画家面前的原始现实 S，这道最迷人的创作鸿沟也就被隐藏了起来。如果我们能把反事实原景 Ŝ 与成品画 I 并排呈现出来，任何人都能直观「看见」莫奈如何把喧嚣港口的轮廓消融进晨雾，也能看懂 1869 年并肩站在塞纳河畔的莫奈与雷诺阿，为什么把同一片河水画成了两种截然不同的心境。</p><p>形式化研究问题（无原图反事实创作决策解耦）：为了把这份「品鉴心境」的直觉做成严谨可证伪的科学，我们将核心问题定义为：仅给定少量成品艺术作品 {I_i}（完全没有真实原景底图 {S_i}），如何解耦并反推出一个显式、可验证、按物理场景条件触发且可组合的艺术家创作决策算子 E(artist, t)，从而把任意真实世界或另一幅画的底层现实 S 重新映射为 I&#x27; = S × E&#x27;？</p><p>这既不是简单的「画转照片」，也不是传统的「风格迁移」，而是需要同时攻克三个环环相扣的科学难点。第一是反事实抹除的不可辨识性（Counterfactual Omission Gap）：画作 I = S × E 是有损投影，只看成品画分不清「天空没云」是画家主动抹掉了云还是写生当天恰好无云，必须先反推合理原景 Ŝ 再读有向差分 Ŝ → I。第二是病态逆向的归因污染（Ill Posed Inverse Attribution）：单步逆向存在 20 至 60 px 的结构漂移且会在浓雾或强光处自由脑补，必须结合几何守恒锁定与多假设不确定性掩码 U(Ŝ)，防止把编辑器幻觉误读为画家意图。第三是心境表征的可证伪性、时期演化性与可组合性：通过严禁看原画的双通道（E_sem 与 E_photo）盲重绘闭环验证因果充分性，刻画同一画家随年份演化的决策函数 E(artist, t)，并支持跨画家按场景语义无误触发地动态拼装新流派。</p>
+<div class="am-grid-3" style="padding:0;margin:22px 0 26px;">
+  <div class="am-kpi"><div class="am-kpi-k">难点 1 · 反事实不可辨识性</div><div style="font-weight:600;font-size:15px;color:var(--ink);margin-bottom:6px;">减法型「抹除决策」不可见</div><div class="am-kpi-s" style="line-height:1.5;">只看成品画 {I} 分不清「没云」是晴天还是画家把云擦了。必须先反推原景 Ŝ，把隐形舍弃显性化为 Ŝ → I 差分。</div></div>
+  <div class="am-kpi"><div class="am-kpi-k">难点 2 · 病态逆向归因污染</div><div style="font-weight:600;font-size:15px;color:var(--ink);margin-bottom:6px;">漂移与脑补不能归因给画家</div><div class="am-kpi-s" style="line-height:1.5;">单步编辑漂移 20 至 60 px 且在雾区自由脑补。靠几何锚点锁定与多假设掩码 U(Ŝ) 隔离脑补高风险区。</div></div>
+  <div class="am-kpi"><div class="am-kpi-k">难点 3 · 心境表征的可证伪性</div><div style="font-weight:600;font-size:15px;color:var(--ink);margin-bottom:6px;">可盲测、分时期、可组合</div><div class="am-kpi-s" style="line-height:1.5;">用无原画双通道盲重绘自证 E，刻画时期演化 E(artist, t)，并按物理区域零串扰组合新艺术流派。</div></div>
+</div>
+
+<aside class="callout"><p>一句话总结：人文上，我们希望让更多人直观品鉴到艺术如何从现实与作者心境中诞生。科学上，我们通过反事实原景 Ŝ → 成品画 I 的闭环解耦，把这种创作心境转化为可盲测证伪、随时期演化、可跨画家组合的场景条件视觉程序。</p></aside></section><section id="problem"><h2>1. 结构守恒与脑补不确定性隔离（H1）<a class="heading-link" href="#problem" aria-label="章节链接">#</a></h2><p>每一幅艺术作品 I 都是两股因子的纠缠乘积：客观物理场景 S（几何结构、物体布局与自然光照），以及艺术家在特定创作时期的心境与视觉决策算子 E(artist, t)。但在艺术史上，我们几乎永远只有成品画 I，没有画家面前的原始场景底图 S。</p><p>当传统风格迁移只看成品画 {I} 时，会遇到根本的不可辨识缺口：如果两幅画里的天空都没有云，究竟是画家刻意把云层抹平了，还是写生那天恰好无云？没有反事实原景 Ŝ，哪怕最强的图像编辑模型也会猜错。另一方面，单步画转照片在弱边界上存在 21 至 61 px 的严重结构漂移，直接拿来归因会把编辑器的脑补错当成画家的意图。</p>
+<div class="am-fig">
+  <div class="am-bar">
+    <span class="am-bar-title">图 1 · 从画作 I 到结构锁定实景 Ŝ* 与认知不确定性掩码 U(Ŝ*)</span>
+    <span class="am-badge-muted">点击任意图片可放大</span>
+  </div>
+  <div class="am-grid-3">
+    <div class="am-card"><div class="am-slot"><img class="shown" src="../media/sun_orig.webp" alt="莫奈《印象·日出》(1872) 原画"></div><div class="am-cap"><strong>观测原画 I</strong><span class="am-badge-muted">1872</span></div></div>
+    <div class="am-card"><div class="am-slot"><img class="shown" src="../media/sun_sa.webp" alt="结构锁定逆向实景 Ŝ_a（3 锚点漂移 3.8 px，较单步 18.7 px 降 79.7%）"></div><div class="am-cap"><strong>锁定实景 Ŝ*</strong><span class="am-badge-ok">3.8 px (79.7% down)</span></div></div>
+    <div class="am-card"><div class="am-slot"><img class="shown" src="../media/sun_u.webp" alt="多假设分歧掩码 U(Ŝ)：精准标出远岸雾遮脑补高风险区（1.4%）"></div><div class="am-cap"><strong>不确定性掩码 U(Ŝ*)</strong><span class="am-badge-muted">1.4% high U</span></div></div>
+  </div>
+  <div class="am-note">对同一画作独立采样多个逆向假设，可自动隔离强光或浓雾遮挡造成的编辑器脑补区（鲁昂大教堂 30.4%、睡莲 5.3%、日出 1.4%），防止把编辑器脑补误归因为画家取舍。</div>
+</div>
+
+<div class="chart" data-chart="chart_drift"></div><aside class="callout"><p>核心建模：I = S × E(artist, t) → 逆向锁定 (Ŝ*, U(Ŝ*)) → 双边差分心境 E = (E_sem, E_photo) → 反事实重组 I&#x27; = S × E&#x27;。我们将「心境」严格操作化为可验证、可盲重绘的场景条件视觉决策算子，而非不可证伪的文学赏析。</p></aside></section><section id="counterfactual-artistx"><h2>2. 零记忆杀手锏：在虚拟新画家 Artist X 上证明「反事实抹除」<a class="heading-link" href="#counterfactual-artistx" aria-label="章节链接">#</a></h2><p>在莫奈或梵高上做实验，审稿人最容易质疑模型背过名画。为彻底杜绝预训练记忆泄露，我们在普通未见真实照片上构造了一位历史上从未存在过的合成画家 Artist X，遵循四条严格区域条件规则：第一，天空与云层压平为灰青色水平阶梯带。第二，水面与倒影替换为赭金与墨黑木刻横条。第三，建筑以朱红细线描边并剥离墙体原色为灰白排线。第四，植被与地面压暗为低饱和橄榄灰。</p><p>在同一冻结图像编辑器、四个严格隔离防串音的盲测组中（测试照为带大片白云的湖畔城堡），仅看成品画的 A_only_I 与错位配对的 B_shuffle 犯了完全相同的错：都在天空里幻觉出了朱红描边的米白浮云（天空规则合规仅 89.1% 与 86.3%）。相反，全盲自主的 C_agent 严禁读取真训练照、严禁读取规则文本、严禁查看测试真值，它先将两张训练画逆向重建为含蓝天白云与河面倒影的真实照片 Ŝ₁ 与 Ŝ₂，通过对比 (Ŝ → I) 自主归纳出 9 条区域规则（精准点出「云层与渐变被彻底抹平」），在未见测试照上取得 19.75 RGB MAE（较 A_only_I 降低 30.1%）、0.6397 SSIM（+23.9%）、0.9453 Layout NCC 与 99.96% 天空合规率（与真值 99.97% 及上界 D_oracle 99.97% 持平）。</p>
+<div class="am-fig" data-group="ax">
+  <div class="am-bar">
+    <span class="am-bar-title">图 2 · 零记忆新画家 Artist X 四路盲消融（未见带云湖畔城堡照）</span>
+    <div class="am-pills">
+      <button class="am-pill active" data-choice="c" data-label="C_agent（全盲自主逆向 Ŝ + 归纳 Ê_X）" data-stat="MAE 19.75 · Sky 99.96%" data-cls="am-badge-ok">C_agent (全盲)</button>
+      <button class="am-pill" data-choice="a" data-label="A_only_I（仅看成品画直迁，无 Ŝ）" data-stat="MAE 28.24 · 错留红边云" data-cls="am-badge-bad">A_only_I</button>
+      <button class="am-pill" data-choice="b" data-label="B_shuffle（错位配对对照）" data-stat="MAE 24.78 · 错留红边云" data-cls="am-badge-bad">B_shuffle</button>
+      <button class="am-pill" data-choice="d" data-label="D_oracle（真配对 + 显式规则上界）" data-stat="MAE 24.86 · Sky 99.97%" data-cls="am-badge-ok">D_oracle</button>
+      <button class="am-pill" data-choice="photo" data-label="原始未见测试照（西庸城堡）" data-stat="天空灰青占比 40.4%" data-cls="am-badge-muted">原始测试照</button>
+    </div>
+  </div>
+  <div class="am-grid-2">
+    <div class="am-card">
+      <div class="am-slot" data-switch="1">
+        <img class="shown" data-key="c" src="../media/ax_c.webp" alt="C_agent 全盲输出：准确抹平白云为灰青阶梯带（MAE 19.75，天空合规 99.96%）">
+        <img data-key="a" src="../media/ax_a.webp" alt="A_only_I 基线：因未见 Ŝ→I 差分而在天空错画大片朱红描边浮云（MAE 28.24）">
+        <img data-key="b" src="../media/ax_b.webp" alt="B_shuffle 错位配对对照：依然在天空错留红边浮云（MAE 24.78）">
+        <img data-key="d" src="../media/ax_d.webp" alt="D_oracle 显式规则上界（MAE 24.86，天空合规 99.97%）">
+        <img data-key="photo" src="../media/ax_photo.webp" alt="带有大片明亮白云的未见真实测试照">
+      </div>
+      <div class="am-cap"><strong data-switch-label>C_agent（全盲自主逆向 Ŝ + 归纳 Ê_X）</strong><span data-switch-stat class="am-badge-ok">MAE 19.75 · Sky 99.96%</span></div>
+    </div>
+    <div class="am-card">
+      <div class="am-slot"><img class="shown" src="../media/ax_gt.webp" alt="Artist X 未见测试照真值（天空合规 99.97%，水纹合规 94.9%）"></div>
+      <div class="am-cap"><strong>Artist X 真值 (GT)</strong><span class="am-badge-muted">Sky 99.97% · Water 94.9%</span></div>
+    </div>
+  </div>
+  <div class="am-note">点击上方按钮在 A_only_I、B_shuffle 与 C_agent 之间切换，注意天空区域。仅看画作的基线全部错画了红边白云，而全盲 C_agent 通过先逆向重建两张训练画（见下图）自主发现了「抹云」规则。</div>
+</div>
+
+<div class="am-fig">
+  <div class="am-bar">
+    <span class="am-bar-title">图 2B · 反事实推理现场：全盲 C_agent 仅从无云无倒影的训练画 I₂ 还原出蓝天白云与倒影 Ŝ₂</span>
+  </div>
+  <div class="am-grid-2">
+    <div class="am-card"><div class="am-slot"><img class="shown" src="../media/ax_t2_i.webp" alt="C_agent 唯一拿到的训练画 I₂（平涂天空，无云无倒影）"></div><div class="am-cap"><strong>盲测输入：成品画 I₂</strong><span class="am-badge-muted">无云 · 无倒影</span></div></div>
+    <div class="am-card"><div class="am-slot"><img class="shown" src="../media/ax_t2_shat.webp" alt="全盲 C_agent 自主逆向重建的真实照片 Ŝ₂，自然还原出白云与河面倒影"></div><div class="am-cap"><strong>自主逆向实景 Ŝ₂</strong><span class="am-badge-ok">还原白云与倒影 → 对比即识抹除</span></div></div>
+  </div>
+</div>
+
+<div class="chart" data-chart="chart_artistx"></div><div class="trace" data-trace="c-agent-trace"></div></section><section id="blind-cycle"><h2>3. 双通道心智压缩：用 21 个无布局标量修复盲重绘过冲<a class="heading-link" href="#blind-cycle" aria-label="章节链接">#</a></h2><p>如何证明提炼出的「心境 E」真能解释这幅画？我们引入严苛的无泄露盲重绘自闭环检验：彻底藏起原画 I、剥离一切画家名与作品名，仅凭锁定的真实照片 Ŝ* 与心智卡 E 让冻结编辑器盲画。Phase 0A 实测显示，纯文字残差反馈（R1）在《鲁昂大教堂》上表现惊艳（RGB MAE 由实景 47.48 降至 28.87，SSIM 提升 69.1%），但在《日出》与《睡莲》上暴露了典型的控制论过冲：诸如「更暗、更沉郁」的形容词导致明度一脚踩进黑夜，MAE 反退至 36.29 与 59.21。</p><p>将心智表征拆为双通道 E = (E_sem, E_photo)，其中 E_photo 仅补充 21 个全局标量（6 色主色板与亮度分位 p10、p50、p90，零空间布局泄露），再配合零泄露 Verifier Best of K 选优（只核对 E_photo 与 Ŝ*，绝不碰原画 I），彻底根治了过冲。莫奈全部 3 幅作品在严格盲重绘下相对实景照片基线均实现 30.0% 至 39.2% 的 RGB MAE 下降与 41.9% 至 45.6% 的色彩直方图距离下降。《印象·日出》往返三锚点漂移锁在 2.53 px，零泄露 Verifier 2 次全部精准命中真实误差更低的候选。</p>
+<div class="am-fig am-expa">
+  <div class="am-bar">
+    <span class="am-bar-title">图 3 · 无原画与无画家名盲重绘自闭环：纯文本过冲 vs 双通道 E_sem + E_photo 修复</span>
+    <div class="am-pills">
+      <button class="am-pill active" data-scene="sun">印象·日出</button>
+      <button class="am-pill" data-scene="wl">睡莲 (1906)</button>
+    </div>
+  </div>
+  <div style="padding:10px 14px 0;display:flex;flex-wrap:wrap;gap:6px;">
+    <button class="am-pill active" data-stage="r15">R1.5 色板校准</button>
+    <button class="am-pill" data-stage="r1">R1 文本过冲</button>
+    <button class="am-pill" data-stage="r0">R0 初版文本</button>
+    <button class="am-pill" data-stage="sa">输入照片 Ŝ_a</button>
+  </div>
+  <div class="am-swatches" data-sw="sun" title="Sunrise 6 color E_photo swatches">
+    <div style="width:21.1%;background:#54645A"></div><div style="width:19.9%;background:#687269"></div><div style="width:17.2%;background:#6D796C"></div><div style="width:16.6%;background:#756A5A"></div><div style="width:14.9%;background:#827666"></div><div style="width:10.3%;background:#878371"></div>
+  </div>
+  <div class="am-swatches" data-sw="wl" style="display:none" title="Water Lilies 6 color E_photo swatches">
+    <div style="width:23.2%;background:#506675"></div><div style="width:22.0%;background:#355F6C"></div><div style="width:16.4%;background:#5B8191"></div><div style="width:14.3%;background:#5C7682"></div><div style="width:13.8%;background:#487483"></div><div style="width:10.2%;background:#759094"></div>
+  </div>
+  <div class="am-grid-2">
+    <div class="am-card">
+      <div class="am-slot" data-expa-left>
+        <img class="shown" data-key="sun_r15" src="../media/sun_r15.webp" data-label="日出 · R1.5 盲重绘（双通道校准）" data-stat="MAE 14.03 · Drift 2.53 px" data-cls="am-badge-ok" alt="Sunrise R1.5 blind self cycle (MAE 14.03)">
+        <img data-key="sun_r1" src="../media/sun_r1.webp" data-label="日出 · R1 纯文本反馈（过暗过冲）" data-stat="MAE 36.29 · Lum 75.3" data-cls="am-badge-bad" alt="Sunrise R1 text only dark overshoot">
+        <img data-key="sun_r0" src="../media/sun_r0.webp" data-label="日出 · R0 初版文本（偏亮粉）" data-stat="MAE 24.29 · Lum 130.8" data-cls="am-badge-muted" alt="Sunrise R0 initial text repaint">
+        <img data-key="sun_sa" src="../media/sun_sa.webp" data-label="日出 · 输入锁定真照 Ŝ_a" data-stat="MAE 20.96 · Hist 0.700" data-cls="am-badge-muted" alt="Sunrise locked inverse photo S_a">
+        <img data-key="wl_r15" src="../media/wl_r15.webp" data-label="睡莲 · R1.5 盲重绘（双通道校准）" data-stat="MAE 22.05 · Hist 0.474" data-cls="am-badge-ok" alt="Water Lilies R1.5 blind self cycle (MAE 22.05)">
+        <img data-key="wl_r1" src="../media/wl_r1.webp" data-label="睡莲 · R1 纯文本反馈（黑夜过冲）" data-stat="MAE 59.21 · Lum 42.6" data-cls="am-badge-bad" alt="Water Lilies R1 midnight dark overshoot">
+        <img data-key="wl_r0" src="../media/wl_r0.webp" data-label="睡莲 · R0 初版文本（过亮粉白）" data-stat="MAE 35.62 · Lum 134.4" data-cls="am-badge-muted" alt="Water Lilies R0 initial text repaint">
+        <img data-key="wl_sa" src="../media/wl_sa.webp" data-label="睡莲 · 输入锁定真照 Ŝ_a" data-stat="MAE 31.52 · Hist 0.870" data-cls="am-badge-muted" alt="Water Lilies locked inverse photo S_a">
+      </div>
+      <div class="am-cap"><strong data-expa-label>日出 · R1.5 盲重绘（双通道校准）</strong><span data-expa-stat class="am-badge-ok">MAE 14.03 · Drift 2.53 px</span></div>
+    </div>
+    <div class="am-card">
+      <div class="am-slot" data-expa-right>
+        <img class="shown" data-key="sun" src="../media/sun_orig.webp" data-stat="Lum [94.3, 110.9, 126.2]" alt="Original Monet Impression, Sunrise (1872)">
+        <img data-key="wl" src="../media/wl_orig.webp" data-stat="Lum [83.2, 103.3, 127.9]" alt="Original Monet Water Lilies (1906)">
+      </div>
+      <div class="am-cap"><strong>莫奈真迹原画（仅用于盲后评测）</strong><span data-expa-rstat class="am-badge-muted">Lum [94.3, 110.9, 126.2]</span></div>
+    </div>
+  </div>
+  <div class="am-note">上方色条为仅含 6 色的无布局 E_photo 色板锚点。另一幅《鲁昂大教堂》在 Phase 0A R1 已将盲闭环 MAE 从 47.48 降至 28.87（降幅 39.2%，SSIM 提升 69.1%）。</div>
+</div>
+
+<div class="chart" data-chart="chart_expa"></div></section><section id="cross-artist-temporal"><h2>4. 跨画家迁移与意外发现：心智随创作时期演化 E(artist, t)<a class="heading-link" href="#cross-artist-temporal" aria-label="章节链接">#</a></h2><p>首先，在「莫奈 → 梵高」跨画家迁移上，经由锁定实景 Ŝ* 与梵高双边差分算子（从《罗讷河上的星夜》与《麦田里的丝柏》提取）生成的作品 3 幅全部完胜直接画转画基线。《日出》对实景的边缘对齐提升 3.5 倍（0.088 升至 0.306），同时莫奈原画布局泄露大降 66.7%（0.691 降至 0.230）。《鲁昂大教堂》实景边对齐提升 77.6%（0.416 升至 0.740），厚涂笔触能量达到 30.2。</p><p>接着，我们在 1869 年夏天莫奈与雷诺阿塞纳河畔并肩写生的《青蛙塘》上做了完全拆盲测试（在预测完成前连主控编排器都未查看 1869 雷诺阿真迹）。C_agent 从雷诺阿两张后期河景（1875《小舟》与 1879《沙图划船者》）提取双边差分并注入 Ŝ。拆盲后出现了极富洞察的科学发现：C_agent 干净剥离了 26.1% 的莫奈横条泄露（0.889 降至 0.657），物理边对齐大涨 54.4%（0.343 升至 0.530），并准确预测了雷诺阿温暖生动的人物社交与轻盈碎光。同时，它的暗部抬升（p10 = 87.0）忠实复现的是 1875 至 1879 盛期雷诺阿（p10 = 85.9），而 1869 早期雷诺阿真迹仍带有巴比松式的深暗影（p10 = 38.5）。这直接说明艺术家心境并非静态身份标签，而是随创作时期演化的函数 E(artist, t)。</p>
+<div class="am-fig am-m2vg">
+  <div class="am-bar">
+    <span class="am-bar-title">图 4A · 莫奈 → 梵高跨画家迁移：画转画直迁 vs 经由锁定实景 Ŝ* 路由</span>
+    <div class="am-pills">
+      <button class="am-pill active" data-m2vg="sun" data-stat="日出：实景边对齐 0.088 → 0.306（3.5×）· 莫奈泄露降 66.7%">印象·日出</button>
+      <button class="am-pill" data-m2vg="rouen" data-stat="鲁昂：实景边对齐 0.416 → 0.740（+77.6%）· 厚涂 HF 30.2">鲁昂大教堂</button>
+      <button class="am-pill" data-m2vg="wl" data-stat="睡莲：实景布局对齐 0.655 → 0.829（+26.4%）· 泄露降 26.4%">睡莲 1906</button>
+    </div>
+  </div>
+  <div class="am-grid-3">
+    <div class="am-card"><div class="am-slot">
+      <img class="shown" data-key="sun" src="../media/sun_sa.webp" alt="Locked reality S_a Sunrise">
+      <img data-key="rouen" src="../media/rouen_sa.webp" alt="Locked reality S_a Rouen">
+      <img data-key="wl" src="../media/wl_sa.webp" alt="Locked reality S_a Water Lilies">
+    </div><div class="am-cap"><strong>锁定实景 Ŝ*</strong><span class="am-badge-muted">共享物理场景</span></div></div>
+    <div class="am-card"><div class="am-slot">
+      <img class="shown" data-key="sun" src="../media/sun_dir_vg.webp" alt="Direct Monet to Van Gogh baseline on Sunrise">
+      <img data-key="rouen" src="../media/rouen_dir_vg.webp" alt="Direct Monet to Van Gogh baseline on Rouen">
+      <img data-key="wl" src="../media/wl_dir_vg.webp" alt="Direct Monet to Van Gogh baseline on Water Lilies">
+    </div><div class="am-cap"><strong>直接画转画基线</strong><span class="am-badge-bad">残留莫奈雾气与粉彩</span></div></div>
+    <div class="am-card"><div class="am-slot">
+      <img class="shown" data-key="sun" src="../media/sun_ag_vg.webp" alt="AtelierMind Van Gogh via locked S_a on Sunrise">
+      <img data-key="rouen" src="../media/rouen_ag_vg.webp" alt="AtelierMind Van Gogh via locked S_a on Rouen">
+      <img data-key="wl" src="../media/wl_ag_vg.webp" alt="AtelierMind Van Gogh via locked S_a on Water Lilies">
+    </div><div class="am-cap"><strong>AtelierMind (Ŝ* + Ê_VG)</strong><span class="am-badge-ok">实景接地 + 厚涂</span></div></div>
+  </div>
+  <div class="am-note" data-m2vg-stat>日出：实景边对齐 0.088 → 0.306（3.5×）· 莫奈泄露降 66.7%</div>
+</div>
+
+<div class="am-fig" data-group="gren">
+  <div class="am-bar">
+    <span class="am-bar-title">图 4B · 1869《青蛙塘》历史真值拆盲与时期心智 E(artist, t) 验证</span>
+    <div class="am-pills">
+      <button class="am-pill active" data-choice="c69" data-label="C_agent（1867 至 1870 早期雷诺阿参考）" data-stat="Hist 0.33 · p10=40.4 · Leak 0.818" data-cls="am-badge-ok">C_agent (1867 to 1870)</button>
+      <button class="am-pill " data-choice="c75" data-label="C_agent（1875 至 1879 盛期雷诺阿参考）" data-stat="Leak 0.657 (26% down) · p10=87.0" data-cls="am-badge-ok">C_agent (1875 to 1879)</button>
+      <button class="am-pill" data-choice="a" data-label="A_direct（直接从莫奈画迁移）" data-stat="Leak 0.889 · Edge 0.343" data-cls="am-badge-bad">A_direct</button>
+      <button class="am-pill" data-choice="s" data-label="逆向 1869 塞纳河实景照片 Ŝ" data-stat="Layout NCC 0.863" data-cls="am-badge-muted">逆向实景 Ŝ</button>
+      <button class="am-pill" data-choice="m" data-label="源画：1869 莫奈《青蛙塘》（大都会）" data-stat="Lum 107.4 · p10=48.9" data-cls="am-badge-muted">1869 Monet</button>
+    </div>
+  </div>
+  <div class="am-grid-2">
+    <div class="am-card">
+      <div class="am-slot" data-switch="1">
+        <img class="shown" data-key="c69" src="../media/gren_c1869.webp" alt="使用 1867 至 1870 同期早期雷诺阿参考的 C_agent 盲预测">
+        <img class="" data-key="c75" src="../media/gren_c.webp" alt="C_agent blind prediction using 1875 to 1879 Renoir references (dissolves Monet slabs, warm figures, p10=87.0)">
+        <img data-key="a" src="../media/gren_a.webp" alt="A_direct painting to painting baseline (retains 88.9% Monet slab layout and dark silhouettes)">
+        <img data-key="s" src="../media/gren_s.webp" alt="Inverse reconstructed 1869 Seine bathing scene photograph S_gren_monet">
+        <img data-key="m" src="../media/gren_monet.webp" alt="Claude Monet, Bain a la Grenouillere (1869, Met Museum)">
+      </div>
+      <div class="am-cap"><strong data-switch-label>C_agent（1867 至 1870 早期雷诺阿参考）</strong><span data-switch-stat class="am-badge-ok">Hist 0.33 · p10=40.4 · Leak 0.818</span></div>
+    </div>
+    <div class="am-card">
+      <div class="am-slot"><img class="shown" src="../media/gren_gt.webp" alt="Real 1869 Auguste Renoir, La Grenouillere (Nationalmuseum Stockholm), strictly held out until reveal"></div>
+      <div class="am-cap"><strong>真实 1869 雷诺阿真迹（拆盲 GT）</strong><span class="am-badge-muted">Lum 109.0 · p10=38.5</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="chart" data-chart="chart_cross_temporal"></div><aside class="callout"><p>时间轴对照验证成立：仅将两张参考画从 1875 至 1879 盛期替换为 1867 至 1870 早期雷诺阿（零同景重叠），暗部基准 p10 从 87.0 回落至 40.4（1869 真迹为 38.5），相对 1869 真迹的色彩直方图距离从 0.479 降至 0.33（反超 A_direct 的 0.337），同时保持了低莫奈泄露（0.818）与高物理边对齐（0.759）。</p></aside></section><section id="composable-genre"><h2>5. 可组合新艺术流派：按物理语义动态路由，拒绝全局盲混<a class="heading-link" href="#composable-genre" aria-label="章节链接">#</a></h2><p>由于提炼出的心智算子天然具有 (IF 物理区域 THEN 视觉决策) 的模块化结构，我们无需训练，也无需模糊的「50% A + 50% B」全局混合，即可直接拼装出全新的艺术流派。仅用 Phase 0A 提取的纯视觉算子定义（全程不含画家名），将 E_new = E_Monet(水面/光学倒影) ⊕ E_VanGogh(天空/建筑雕塑感) 路由到三张未见实景照片上，完整验证了选择性触发机制。</p><p>在场景 1（阿尔卑斯湖泊与蓝天，无建筑）中，湖面激活柔和莫奈光学碎笔（HF = 7.93），天空激活旋涡钴蓝厚涂（HF = 10.26），无任何虚构建筑。在场景 2（山顶教堂与砖楼，完全无水）中，莫奈水面算子严格静默，全画面保持雕塑感厚涂（HF = 20.60，较原照提升 61%），零水洼或水波误触发。在场景 3（贝尔卡斯泰勒古堡、石拱桥、河水与蓝天）中，粗轮廓厚涂石雕建筑（HF = 18.95）与旋涡天空（HF = 14.91）和下方柔和浮光河面（HF = 14.46，边缘对齐 0.643）有机融为一幅统一的新流派油画。</p>
+<div class="am-fig am-p04">
+  <div class="am-bar">
+    <span class="am-bar-title">图 5 · 可组合新艺术流派：E_Monet(水/光) ⊕ E_VanGogh(天/建筑) 三场景路由验证</span>
+    <div class="am-pills">
+      <button class="am-pill active" data-p04="out">新流派成画</button>
+      <button class="am-pill" data-p04="in">未见原始照片</button>
+    </div>
+  </div>
+  <div class="am-grid-3">
+    <div class="am-card"><div class="am-slot">
+      <img class="shown" data-key="out" src="../media/p04_s1_out.webp" alt="Scene 1 (Water and Sky, no Arch): Monet optical lake and Van Gogh swirling sky, zero invented buildings">
+      <img data-key="in" src="../media/p04_s1_in.webp" alt="Scene 1 input photo: Altausseer See Alpine lake">
+    </div><div class="am-cap"><strong>S1 · 仅水 + 天</strong><span class="am-badge-muted">无建筑 · 天10.3/水7.9</span></div></div>
+    <div class="am-card"><div class="am-slot">
+      <img class="shown" data-key="out" src="../media/p04_s2_out.webp" alt="Scene 2 (Arch and Sky, zero water): pure sculpted Van Gogh impasto, zero hallucinated water">
+      <img data-key="in" src="../media/p04_s2_in.webp" alt="Scene 2 input photo: Montgomery NY church and brick hall">
+    </div><div class="am-cap"><strong>S2 · 仅建筑 + 天</strong><span class="am-badge-ok">零水波误触发</span></div></div>
+    <div class="am-card"><div class="am-slot">
+      <img class="shown" data-key="out" src="../media/p04_s3_out.webp" alt="Scene 3 (Belcastel composite): Van Gogh stone castle and swirling sky seamlessly fused with Monet optical river reflections">
+      <img data-key="in" src="../media/p04_s3_in.webp" alt="Scene 3 input photo: Belcastel castle, bridge, and river">
+    </div><div class="am-cap"><strong>S3 · 复合全要素</strong><span class="am-badge-ok">古堡18.9 / 河面14.5</span></div></div>
+  </div>
+</div>
+
+<div class="chart" data-chart="chart_p04"></div></section><section id="roadmap"><h2>6. 下一步：开源底座跨模型验证与完整论文基准<a class="heading-link" href="#roadmap" aria-label="章节链接">#</a></h2><p>Phase 0A 与 0B 已在冻结闭源编辑器上跑通全部核心机制。下一阶段（Phase 1）将把 AtelierMind 封装为底座无关的开源 Python Agent 框架，在远端 GPU 开源编辑模型（Qwen Image Edit 与 FLUX.1 Kontext）上验证跨底座普适性，并扩展至 ZeroMem 5（5 位零记忆合成画家共 25 张盲测）、BlindCycle 30（6 位大师 30 幅馆藏作品）与历史跨时期心智演化轨迹 E(artist, t)。</p><div class="code-wrap"><button class="copy-button">复制</button><pre><code># AtelierMind Core Loop (Editor Agnostic)
+S_hat, U_mask = m1_inverse_reality(I_art, K=3, cv_anchor_lock=True)
+E_sem, E_photo = m2_extract_mind(S_hat, I_art, valid_mask=(U_mask &lt; tau))
+I_cycle = m2_blind_self_cycle(S_hat, E_sem, E_photo, select=&#x27;zero_leakage_verifier&#x27;)
+I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_vg[&#x27;sky_arch&#x27;]])</code></pre></div></section><h2>参考资料</h2><ol class="notes"><li><a class="" href="https://openaccess.thecvf.com/">What Was Monet Seeing While Painting? (ECCVW 2018)</a></li><li><a class="" href="https://openaccess.thecvf.com/">Art2Real: Unfolding the Reality of Artworks via Semantically Aware Image Translation (CVPR 2019)</a></li><li><a class="" href="https://www.metmuseum.org/art/collection/search/437135">Metropolitan Museum of Art Open Access: Claude Monet, La Grenouillère (1869)</a></li><li><a class="" href="https://collection.nationalmuseum.se/">Nationalmuseum Stockholm: Auguste Renoir, La Grenouillère (1869)</a></li></ol><h2>引用</h2><div class="code-wrap"><button class="copy-button">复制</button><pre><code>@misc{huang2026ateliermind,
+  title={AtelierMind: Counterfactual Inverse Decoupling of Artistic Minds via Scene Conditioned Decision Operators},
+  author={Huang, Jinfa},
+  year={2026},
+  note={Research Preview, University of Rochester}
+}</code></pre></div></div></main><footer class="footer"><div class="wrap"><div>AtelierMind<br><small>Jinfa Huang · 研究展示页（Phase 0A 与 0B 全实测数据）。全部指标由确定性 Python CV 脚本复算，馆藏名画均为公有领域扫描。</small></div><div><div class="language" aria-label="Language"><a href="../index.html" aria-current="false">EN</a><a href="../zh/index.html" aria-current="true">中文</a></div><a class="" href="https://wenhaochai.com/">设计参考</a></div></div></footer><script>
+(function(){
+  document.querySelectorAll('.am-fig[data-group]').forEach(fig => {
+    const pills = fig.querySelectorAll('.am-pill[data-choice]');
+    const slot = fig.querySelector('.am-slot[data-switch]');
+    const labelEl = fig.querySelector('[data-switch-label]');
+    const statEl = fig.querySelector('[data-switch-stat]');
+    pills.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.choice;
+        pills.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (slot) {
+          slot.querySelectorAll('img').forEach(img => img.classList.toggle('shown', img.dataset.key === key));
+        }
+        if (labelEl && btn.dataset.label) labelEl.textContent = btn.dataset.label;
+        if (statEl && btn.dataset.stat) {
+          statEl.textContent = btn.dataset.stat;
+          statEl.className = btn.dataset.cls || 'am-badge-muted';
+        }
+      });
+    });
+  });
+
+  document.querySelectorAll('.am-expa').forEach(fig => {
+    let scene = 'sun', stage = 'r15';
+    const leftSlot = fig.querySelector('[data-expa-left]');
+    const rightSlot = fig.querySelector('[data-expa-right]');
+    const labelEl = fig.querySelector('[data-expa-label]');
+    const statEl = fig.querySelector('[data-expa-stat]');
+    const rightStat = fig.querySelector('[data-expa-rstat]');
+    const swSun = fig.querySelector('[data-sw="sun"]');
+    const swWl = fig.querySelector('[data-sw="wl"]');
+    function sync() {
+      const k = scene + '_' + stage;
+      leftSlot.querySelectorAll('img').forEach(i => i.classList.toggle('shown', i.dataset.key === k));
+      rightSlot.querySelectorAll('img').forEach(i => i.classList.toggle('shown', i.dataset.key === scene));
+      if (swSun && swWl) {
+        swSun.style.display = scene === 'sun' ? 'flex' : 'none';
+        swWl.style.display = scene === 'wl' ? 'flex' : 'none';
+      }
+      const activeImg = leftSlot.querySelector('img.shown');
+      if (activeImg) {
+        labelEl.textContent = activeImg.dataset.label || '';
+        statEl.textContent = activeImg.dataset.stat || '';
+        statEl.className = activeImg.dataset.cls || 'am-badge-muted';
+      }
+      const activeR = rightSlot.querySelector('img.shown');
+      if (activeR && rightStat) rightStat.textContent = activeR.dataset.stat || '';
+    }
+    fig.querySelectorAll('[data-scene]').forEach(b => b.addEventListener('click', () => {
+      scene = b.dataset.scene;
+      fig.querySelectorAll('[data-scene]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      sync();
+    }));
+    fig.querySelectorAll('[data-stage]').forEach(b => b.addEventListener('click', () => {
+      stage = b.dataset.stage;
+      fig.querySelectorAll('[data-stage]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      sync();
+    }));
+  });
+
+  document.querySelectorAll('.am-p04').forEach(fig => {
+    fig.querySelectorAll('[data-p04]').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.p04;
+      fig.querySelectorAll('[data-p04]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      fig.querySelectorAll('.am-slot img').forEach(i => i.classList.toggle('shown', i.dataset.key === k));
+    }));
+  });
+
+  document.querySelectorAll('.am-m2vg').forEach(fig => {
+    fig.querySelectorAll('[data-m2vg]').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.m2vg;
+      fig.querySelectorAll('[data-m2vg]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      fig.querySelectorAll('.am-slot').forEach(slot => {
+        slot.querySelectorAll('img').forEach(i => i.classList.toggle('shown', i.dataset.key === k));
+      });
+      const stat = fig.querySelector('[data-m2vg-stat]');
+      if (stat && b.dataset.stat) stat.textContent = b.dataset.stat;
+    }));
+  });
+
+  let dlg = document.querySelector('dialog.lightbox');
+  if (!dlg) {
+    dlg = document.createElement('dialog');
+    dlg.className = 'lightbox';
+    dlg.innerHTML = '<img alt=""><div class="lightbox-controls"><span class="lightbox-caption"></span><button type="button" data-close>Close</button></div>';
+    document.body.appendChild(dlg);
+    dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  }
+  document.querySelectorAll('.am-slot').forEach(slot => {
+    slot.addEventListener('click', () => {
+      const img = slot.querySelector('img.shown');
+      if (!img) return;
+      dlg.querySelector('img').src = img.src;
+      dlg.querySelector('img').alt = img.alt;
+      dlg.querySelector('.lightbox-caption').textContent = img.alt;
+      dlg.showModal();
+    });
+  });
+})();
+</script></body></html>

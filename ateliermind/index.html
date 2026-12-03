@@ -624,8 +624,7 @@ I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_v
     }
     if (dlBtn) {
       dlBtn.addEventListener('click', () => {
-        const blob = new Blob([jsonEl.textContent + '
-'], { type: 'application/json' });
+        const blob = new Blob([jsonEl.textContent + '\n'], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
         a.download = 'ateliermind_' + curKey + '_mind_card.json';

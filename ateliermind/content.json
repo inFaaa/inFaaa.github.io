@@ -25,8 +25,8 @@
         "zh": "艺术家到底舍弃了什么？基于反事实逆向解耦的创作心境解读与重组"
       },
       "summary": {
-        "en": "Most people visiting a museum only see the finished painting on the wall, never the real harbor, river, or light the artist stood before. Our motivation is to help more people truly appreciate art by revealing how a painting comes into being from ordinary reality and how it intertwines with the artist's mind and era. By reconstructing a structurally locked counterfactual scene Ŝ and reading the paired delta (Ŝ → I), AtelierMind makes an artist's creative choices visible, falsifiable, and composable.",
-        "zh": "绝大多数人走进美术馆时，只能看到墙上的成品画，却看不到画家动笔前眼前真实的海港、河面与光线。这项研究的出发点，是让更多人能够真正品鉴到艺术，直观看见一幅作品如何从平凡现实中诞生，又如何与作者当时的心境、时代交织在一起。通过先逆向重建结构守恒的反事实原景 Ŝ，再读取双边差分 (Ŝ → I)，AtelierMind 让艺术家的每一次保留、扭曲与舍弃变得肉眼可见、可验证且可组合。"
+        "en": "Most people visiting a museum only see the finished painting on the wall, never the real harbor, river, or light the artist stood before. Our motivation is to help more people truly appreciate art by revealing how a painting comes into being from ordinary reality and how it intertwines with the artist's mind and era. By reconstructing a structurally locked counterfactual scene Ŝ and reading the paired delta (Ŝ → I), AtelierMind inverts each artist and career stage into a plug and play mind operator E(artist, t) that is readable, verifiable, and composable across scenes and subjects.",
+        "zh": "绝大多数人走进美术馆时，只能看到墙上的成品画，却看不到画家动笔前眼前真实的海港、河面与光线。这项研究的出发点，是让更多人能够真正品鉴到艺术，直观看见一幅作品如何从平凡现实中诞生，又如何与作者当时的心境、时代交织在一起。通过先逆向重建结构守恒的反事实原景 Ŝ，再读取双边差分 (Ŝ → I)，AtelierMind 把每位画家在每个创作时期的画法逆向解耦为即插即用的双通道心境算子 E(artist, t)，让艺术决策变得肉眼可见、可验证、可跨题材复用与组合。"
       },
       "date": "2026-12-03",
       "film": "ateliermind-story",

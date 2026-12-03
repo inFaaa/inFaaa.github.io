@@ -83,7 +83,38 @@
 .am-evo-thumb span{padding:5px 6px;font-size:11px;font-weight:600;color:var(--ink);text-align:center;line-height:1.3;background:var(--paper);border-top:1px solid var(--faint)}
 @media(max-width:720px){.am-grid-2,.am-grid-3,.am-guide-grid,.am-mc-body{grid-template-columns:1fr}.am-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.am-evo-strip,.am-evo-strip.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
-<body class=""><a class="skip" href="#main">跳到正文</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6l9 6 9-6v12l-9-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>AtelierMind</a><button class="menu-button" aria-expanded="false" aria-controls="navigation">菜单</button><nav id="navigation" class="nav" aria-label="主导航"><a href="index.html">主页</a></nav></div></header><main id="main" class="article"><div class="crumb"><a class="" href="index.html">主页</a> / 文章</div><header class="article-head"><div class="meta">2026-12-03</div><h1>艺术家到底舍弃了什么？基于反事实逆向解耦的创作心境解读与重组</h1><p class="lede">绝大多数人走进美术馆时，只能看到墙上的成品画，却看不到画家动笔前眼前真实的海港、河面与光线。这项研究的出发点，是让更多人能够真正品鉴到艺术，直观看见一幅作品如何从平凡现实中诞生，又如何与作者当时的心境、时代交织在一起。通过先逆向重建结构守恒的反事实原景 Ŝ，再读取双边差分 (Ŝ → I)，AtelierMind 让艺术家的每一次保留、扭曲与舍弃变得肉眼可见、可验证且可组合。</p><div class="byline"><span class="byline-avatar">JH</span><span>Jinfa Huang · University of Rochester</span><div class="language" aria-label="Language"><a href="../index.html" aria-current="false">EN</a><a href="../zh/index.html" aria-current="true">中文</a></div></div></header><nav class="toc" aria-label="目录"><div class="toc-inner"><a class="" href="#research-problem">0. 研究动机与核心问题：让更多人看见艺术是如何诞生的</a><a class="" href="#problem">1. 结构守恒与脑补不确定性隔离（H1）</a><a class="" href="#counterfactual-artistx">2. 零记忆杀手锏：在虚拟新画家 Artist X 上证明「反事实抹除」</a><a class="" href="#blind-cycle">3. 双通道心智压缩：用 21 个无布局标量修复盲重绘过冲</a><a class="" href="#cross-artist-temporal">4. 跨画家迁移与意外发现：心智随创作时期演化 E(artist, t)</a><a class="" href="#composable-genre">5. 可组合新艺术流派：按物理语义动态路由，拒绝全局盲混</a><a class="" href="#roadmap">6. 下一步：开源底座跨模型验证与完整论文基准</a></div></nav><div class="article-body"><div class="film" data-film="ateliermind-story"></div>
+<body class=""><a class="skip" href="#main">跳到正文</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6l9 6 9-6v12l-9-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>AtelierMind</a><button class="menu-button" aria-expanded="false" aria-controls="navigation">菜单</button><nav id="navigation" class="nav" aria-label="主导航"><a href="index.html">主页</a></nav></div></header><main id="main" class="article"><div class="crumb"><a class="" href="index.html">主页</a> / 文章</div><header class="article-head"><div class="meta">2026-12-03</div><h1>艺术家到底舍弃了什么？基于反事实逆向解耦的创作心境解读与重组</h1><p class="lede">绝大多数人走进美术馆时，只能看到墙上的成品画，却看不到画家动笔前眼前真实的海港、河面与光线。这项研究的出发点，是让更多人能够真正品鉴到艺术，直观看见一幅作品如何从平凡现实中诞生，又如何与作者当时的心境、时代交织在一起。通过先逆向重建结构守恒的反事实原景 Ŝ，再读取双边差分 (Ŝ → I)，AtelierMind 把每位画家在每个创作时期的画法逆向解耦为即插即用的双通道心境算子 E(artist, t)，让艺术决策变得肉眼可见、可验证、可跨题材复用与组合。</p><div class="byline"><span class="byline-avatar">JH</span><span>Jinfa Huang · University of Rochester</span><div class="language" aria-label="Language"><a href="../index.html" aria-current="false">EN</a><a href="../zh/index.html" aria-current="true">中文</a></div></div></header><nav class="toc" aria-label="目录"><div class="toc-inner"><a class="" href="#research-problem">0. 研究动机与核心问题：让更多人看见艺术是如何诞生的</a><a class="" href="#problem">1. 结构守恒与脑补不确定性隔离（H1）</a><a class="" href="#counterfactual-artistx">2. 零记忆杀手锏：在虚拟新画家 Artist X 上证明「反事实抹除」</a><a class="" href="#blind-cycle">3. 双通道心智压缩：用 21 个无布局标量修复盲重绘过冲</a><a class="" href="#cross-artist-temporal">4. 跨画家迁移与意外发现：心智随创作时期演化 E(artist, t)</a><a class="" href="#composable-genre">5. 可组合新艺术流派：按物理语义动态路由，拒绝全局盲混</a><a class="" href="#roadmap">6. 下一步：开源底座跨模型验证与完整论文基准</a></div></nav><div class="article-body">
+<div class="am-fig am-evo" id="monet-evolution-video" style="margin-top:20px;">
+  <div class="am-bar">
+    <span class="am-bar-title">开篇实演 · 把每个时期逆向成即插即用心境算子 E(Monet, t)（莫奈 55 年演进视频）</span>
+    <div class="am-pills">
+      <button class="am-pill active" data-evo="sun" data-note="即插即用的时期心境算子 E(Monet, t)：我们把莫奈 1867、1872、1894、1922 四个时期分别逆向成独立算子，并依次插回同一片锁定的 1872 勒阿弗尔晨港实景 Ŝ*，直观呈现从早期写实、真实《印象·日出》到盛期光色与晚年白内障表现的 55 年连续演化。">① 莫奈《日出》55 年演化</button>
+      <button class="am-pill" data-evo="vg" data-note="跨题材即插即用实测：先将 1889 梵高《自画像》逆向还原为无漩涡的 1889 真实肖像照 Ŝ*，再把刚才从风景画提取出的同一组莫奈 1867、1872、1894、1922 四个时期算子零训练直接插到梵高肖像上，且暗部 p10 与笔触 HF 复现完全一致的时期曲线。">② 莫奈 4 个时期画梵高自画像</button>
+    </div>
+  </div>
+  <div class="am-evo-stage">
+    <video class="am-evo-video shown" data-key="sun" src="../media/monet_sunrise_evolution.mp4" controls autoplay loop muted playsinline></video>
+    <video class="am-evo-video" data-key="vg" src="../media/vg_monet_eras.mp4" controls loop muted playsinline></video>
+    <div class="am-evo-strip" data-key="sun">
+      <div class="am-evo-thumb"><img src="../media/evo_sun_s0.webp" alt="锁定勒阿弗尔晨港实景照片 Ŝ*"><span>0 · 实景照片 Ŝ*</span></div>
+      <div class="am-evo-thumb"><img src="../media/evo_sun_1867.webp" alt="1867 早期写实莫奈（基于圣阿德雷斯海滩差分）"><span>1 · 早期 1867</span></div>
+      <div class="am-evo-thumb"><img src="../media/evo_sun_1872.webp" alt="1872 真实历史名画《印象·日出》"><span>2 · 1872 真迹</span></div>
+      <div class="am-evo-thumb"><img src="../media/evo_sun_1894.webp" alt="1894 盛期光色拆解莫奈（基于鲁昂大教堂差分）"><span>3 · 中期 1894</span></div>
+      <div class="am-evo-thumb"><img src="../media/evo_sun_1922.webp" alt="1922 晚年吉维尼白内障时期莫奈（基于 MoMA 日本桥差分）"><span>4 · 晚期 1922</span></div>
+    </div>
+    <div class="am-evo-strip six" data-key="vg" style="display:none">
+      <div class="am-evo-thumb portrait"><img src="../media/evo_vg_orig.webp" alt="1889 梵高《自画像》原画（奥赛博物馆）"><span>1889 梵高原画</span></div>
+      <div class="am-evo-thumb portrait"><img src="../media/evo_vg_s0.webp" alt="逆向重建 1889 真实肖像照 Ŝ*（剥离梵高漩涡）"><span>逆向实景照 Ŝ*</span></div>
+      <div class="am-evo-thumb portrait"><img src="../media/evo_vg_1867.webp" alt="1867 早期写实莫奈笔下的梵高"><span>莫奈 1867</span></div>
+      <div class="am-evo-thumb portrait"><img src="../media/evo_vg_1872.webp" alt="1872 印象派莫奈笔下的梵高"><span>莫奈 1872</span></div>
+      <div class="am-evo-thumb portrait"><img src="../media/evo_vg_1894.webp" alt="1894 盛期光色莫奈笔下的梵高"><span>莫奈 1894</span></div>
+      <div class="am-evo-thumb portrait"><img src="../media/evo_vg_1922.webp" alt="1922 晚年白内障时期莫奈笔下的梵高"><span>莫奈 1922</span></div>
+    </div>
+  </div>
+  <div class="am-note" data-evo-note>即插即用的时期心境算子 E(Monet, t)：我们把莫奈 1867、1872、1894、1922 四个时期分别逆向成独立算子，并依次插回同一片锁定的 1872 勒阿弗尔晨港实景 Ŝ*，直观呈现从早期写实、真实《印象·日出》到盛期光色与晚年白内障表现的 55 年连续演化。</div>
+</div>
+
+<div class="film" data-film="ateliermind-story"></div>
 
 <div class="am-kpi-strip">
   <div class="am-kpi"><div class="am-kpi-k">Artist X 全盲 C_agent</div><div class="am-kpi-v">19.75 MAE</div><div class="am-kpi-s">较 A_only_I 降 30.1% · 天空 99.96%</div></div>
@@ -301,37 +332,6 @@
 </div>
 
 <div class="chart" data-chart="chart_expa"></div></section><section id="cross-artist-temporal"><h2>4. 跨画家迁移与意外发现：心智随创作时期演化 E(artist, t)<a class="heading-link" href="#cross-artist-temporal" aria-label="章节链接">#</a></h2><p>首先，在「莫奈 → 梵高」跨画家迁移上，经由锁定实景 Ŝ* 与梵高双边差分算子（从《罗讷河上的星夜》与《麦田里的丝柏》提取）生成的作品 3 幅全部完胜直接画转画基线。《日出》对实景的边缘对齐提升 3.5 倍（0.088 升至 0.306），同时莫奈原画布局泄露大降 66.7%（0.691 降至 0.230）。《鲁昂大教堂》实景边对齐提升 77.6%（0.416 升至 0.740），厚涂笔触能量达到 30.2。</p><p>接着，我们在 1869 年夏天莫奈与雷诺阿塞纳河畔并肩写生的《青蛙塘》上做了完全拆盲测试（在预测完成前连主控编排器都未查看 1869 雷诺阿真迹）。C_agent 从雷诺阿两张后期河景（1875《小舟》与 1879《沙图划船者》）提取双边差分并注入 Ŝ。拆盲后出现了极富洞察的科学发现：C_agent 干净剥离了 26.1% 的莫奈横条泄露（0.889 降至 0.657），物理边对齐大涨 54.4%（0.343 升至 0.530），并准确预测了雷诺阿温暖生动的人物社交与轻盈碎光。同时，它的暗部抬升（p10 = 87.0）忠实复现的是 1875 至 1879 盛期雷诺阿（p10 = 85.9），而 1869 早期雷诺阿真迹仍带有巴比松式的深暗影（p10 = 38.5）。这直接说明艺术家心境并非静态身份标签，而是随创作时期演化的函数 E(artist, t)。</p>
-<div class="am-fig am-evo" id="monet-evolution-video">
-  <div class="am-bar">
-    <span class="am-bar-title">视频演示 · 莫奈 55 年心境演进 E(Monet, t)：同一海港日出与梵高自画像的跨时期重绘</span>
-    <div class="am-pills">
-      <button class="am-pill active" data-evo="sun" data-note="锁定同一片 1872 年勒阿弗尔晨港实景 Ŝ*，看莫奈跨越 55 年的心境与视觉演化：从 1867 早期写实海港，经由真实的 1872《印象·日出》，一路演进至 1894 盛期光色拆解与 1922 晚年白内障时期的炽热抽象表现。">莫奈《日出》55 年演化</button>
-      <button class="am-pill" data-evo="vg" data-note="跨画家时代迁移实验：先将 1889 年梵高《自画像》逆向还原为无漩涡笔触的真实 1889 肖像照片 Ŝ*，再把莫奈 1867、1872、1894、1922 四个时期的心境算子依次施加到同一张锁定肖像上。">莫奈 4 个时期画梵高自画像</button>
-    </div>
-  </div>
-  <div class="am-evo-stage">
-    <video class="am-evo-video shown" data-key="sun" src="../media/monet_sunrise_evolution.mp4" controls autoplay loop muted playsinline></video>
-    <video class="am-evo-video" data-key="vg" src="../media/vg_monet_eras.mp4" controls loop muted playsinline></video>
-    <div class="am-evo-strip" data-key="sun">
-      <div class="am-evo-thumb"><img src="../media/evo_sun_s0.webp" alt="锁定勒阿弗尔晨港实景照片 Ŝ*"><span>0 · 实景照片 Ŝ*</span></div>
-      <div class="am-evo-thumb"><img src="../media/evo_sun_1867.webp" alt="1867 早期写实莫奈（基于圣阿德雷斯海滩差分）"><span>1 · 早期 1867</span></div>
-      <div class="am-evo-thumb"><img src="../media/evo_sun_1872.webp" alt="1872 真实历史名画《印象·日出》"><span>2 · 1872 真迹</span></div>
-      <div class="am-evo-thumb"><img src="../media/evo_sun_1894.webp" alt="1894 盛期光色拆解莫奈（基于鲁昂大教堂差分）"><span>3 · 中期 1894</span></div>
-      <div class="am-evo-thumb"><img src="../media/evo_sun_1922.webp" alt="1922 晚年吉维尼白内障时期莫奈（基于 MoMA 日本桥差分）"><span>4 · 晚期 1922</span></div>
-    </div>
-    <div class="am-evo-strip six" data-key="vg" style="display:none">
-      <div class="am-evo-thumb portrait"><img src="../media/evo_vg_orig.webp" alt="1889 梵高《自画像》原画（奥赛博物馆）"><span>1889 梵高原画</span></div>
-      <div class="am-evo-thumb portrait"><img src="../media/evo_vg_s0.webp" alt="逆向重建 1889 真实肖像照 Ŝ*（剥离梵高漩涡）"><span>逆向实景照 Ŝ*</span></div>
-      <div class="am-evo-thumb portrait"><img src="../media/evo_vg_1867.webp" alt="1867 早期写实莫奈笔下的梵高"><span>莫奈 1867</span></div>
-      <div class="am-evo-thumb portrait"><img src="../media/evo_vg_1872.webp" alt="1872 印象派莫奈笔下的梵高"><span>莫奈 1872</span></div>
-      <div class="am-evo-thumb portrait"><img src="../media/evo_vg_1894.webp" alt="1894 盛期光色莫奈笔下的梵高"><span>莫奈 1894</span></div>
-      <div class="am-evo-thumb portrait"><img src="../media/evo_vg_1922.webp" alt="1922 晚年白内障时期莫奈笔下的梵高"><span>莫奈 1922</span></div>
-    </div>
-  </div>
-  <div class="am-note" data-evo-note>锁定同一片 1872 年勒阿弗尔晨港实景 Ŝ*，看莫奈跨越 55 年的心境与视觉演化：从 1867 早期写实海港，经由真实的 1872《印象·日出》，一路演进至 1894 盛期光色拆解与 1922 晚年白内障时期的炽热抽象表现。</div>
-</div>
-
-
 <div class="am-fig am-m2vg">
   <div class="am-bar">
     <span class="am-bar-title">图 4A · 莫奈 → 梵高跨画家迁移：画转画直迁 vs 经由锁定实景 Ŝ* 路由</span>

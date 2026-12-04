@@ -54,12 +54,12 @@
     <section class="hero" aria-labelledby="title">
       <div>
         <h1 id="title" data-zh="下一站，1997">Next stop, 1997</h1>
-        <p class="hero-lede" data-zh="给一篇论文画张地铁图。几条研究路线为什么偏偏在那一年交会？今天从这里出发，还能去哪儿？">Turn a paper into a subway map. Why did these lines of research meet when they did? Where can we take them today?</p>
+        <p class="hero-lede" data-zh="读 2017 年的 Transformer，我顺着引用翻到了 1997 年的 LSTM。给 AhaMetro 一篇论文，沿着它画的地铁图，看看几条线为什么偏偏在那一年交会，今天又能从哪儿换乘。">I followed the references from the 2017 Transformer paper back to LSTM in 1997. Give AhaMetro a paper and explore its subway map. Why did those ideas meet when they did? Where can we take them today?</p>
         <a class="text-link station-call" href="#origins"><span data-zh="为什么从 LSTM 出发？">Why start with LSTM?</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
 
       <figure class="hero-figure">
-        <a href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en" class="route-peek t-route" data-paper-link="transformer" aria-label="View the full Transformer route" data-aria-zh="看 Transformer 全线">
+        <a href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&amp;view=atlas" class="route-peek t-route" data-paper-link="transformer" data-route="&amp;view=atlas" aria-label="View the full Transformer route" data-aria-zh="看 Transformer 全线">
           <div class="peek-head"><h2>Transformer <small>NeurIPS 2017</small></h2><span class="peek-open"><span data-zh="看全线">View full route</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></div>
           <svg class="mini-route" viewBox="0 0 385 53" aria-hidden="true">
             <path d="M19 25h86q5 0 9-4l9-9q4-4 10-4h98q5 0 9 4l10 10q4 4 10 4h105"/>
@@ -69,7 +69,7 @@
             <text x="365" y="47" text-anchor="end" data-zh="自注意力">Self-attention</text>
           </svg>
         </a>
-        <a href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en" class="route-peek r-route" data-paper-link="resnet" aria-label="View the full ResNet route" data-aria-zh="看 ResNet 全线">
+        <a href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en&amp;view=atlas" class="route-peek r-route" data-paper-link="resnet" data-route="&amp;view=atlas" aria-label="View the full ResNet route" data-aria-zh="看 ResNet 全线">
           <div class="peek-head"><h2>ResNet <small>arXiv 2015 · CVPR 2016</small></h2><span class="peek-open"><span data-zh="看全线">View full route</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></div>
           <svg class="mini-route" viewBox="0 0 385 53" aria-hidden="true">
             <path d="M19 10h88q5 0 9 4l10 10q4 4 10 4h98q5 0 9-4l10-10q4-4 10-4h102"/>
@@ -86,7 +86,7 @@
     <section id="try" class="band" tabindex="-1" aria-labelledby="try-title">
       <div class="section-head" id="ride" tabindex="-1">
         <h2 id="try-title" data-zh="选一篇试读">Pick a paper</h2>
-        <p data-zh="先选一个老问题，点换乘站看同一篇研究还解决了什么。">Choose a lasting question. Select a transfer to see what else the same method addressed.</p>
+        <p data-zh="两篇论文，两张图。选一篇上车，点一站就能翻到当时的原文。">Two papers, two maps. Pick a paper and tap a stop to read the original passage.</p>
       </div>
       <div>
         <div class="paper-tabs" role="tablist" aria-label="Choose a paper" data-aria-zh="选择论文">
@@ -102,7 +102,7 @@
           <h3 data-zh="翻译模型训练时，为什么不必逐词传递状态？">How can a translation model train without recurrence?</h3>
           <p class="description" data-zh="自注意力让编码器能在一层里同时处理各个词。把一句话换成一份长文档，又有了一个问题。注意力矩阵还能放进显存吗？">Self-attention lets an encoder process words in parallel within a layer. Trade the sentence for a long document and another question comes up. Will the attention matrix fit in GPU memory?</p>
           <div class="panel-links">
-            <a class="action primary" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en" data-paper-link="transformer"><span data-zh="试走 Transformer 地图">Explore the Transformer map</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="action primary" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&amp;view=atlas" data-paper-link="transformer" data-route="&amp;view=atlas"><span data-zh="打开 Transformer 地图">Open the Transformer map</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="text-link" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&amp;question=memory&amp;change=2026-12-04~cuda&amp;by=method" data-paper-link="transformer" data-route="&amp;question=memory&amp;change=2026-12-04~cuda&amp;by=method"><span data-zh="试试一个关于显存的设想">A proposed GPU memory experiment</span></a>
           </div>
         </article>
@@ -111,21 +111,10 @@
           <h3 data-zh="为什么网络更深，训练误差却更高？">Why did adding layers raise the training error?</h3>
           <p class="description" data-zh="捷径把输入直接送到块的另一端。后来的随机深度网络在训练时随机跳过一些残差分支，这对没见过的图像有用吗？">A shortcut carries the input around a block. Stochastic depth later used that path to skip some residual branches during training. Did it help on images the network had never seen?</p>
           <div class="panel-links">
-            <a class="action primary" href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en" data-paper-link="resnet"><span data-zh="试走 ResNet 地图">Explore the ResNet map</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="action primary" href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en&amp;view=atlas" data-paper-link="resnet" data-route="&amp;view=atlas"><span data-zh="打开 ResNet 地图">Open the ResNet map</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="text-link" href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en&amp;question=generalize&amp;change=2016-03-30~stoch&amp;by=method" data-paper-link="resnet" data-route="&amp;question=generalize&amp;change=2016-03-30~stoch&amp;by=method"><span data-zh="看看随机深度的实验结果">Follow the stochastic depth result</span></a>
           </div>
         </article>
-        <details class="questions route-details">
-          <summary id="question-title" data-zh="读 Transformer 的五个问题">Five questions about Transformer</summary>
-          <ol aria-labelledby="question-title">
-            <li><a href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en#story=1" data-story="1"><span class="stop" aria-hidden="true">1</span><span data-zh="它怎样演变而来？">How did the idea evolve?</span></a></li>
-            <li><a href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en#story=2" data-story="2"><span class="stop" aria-hidden="true">2</span><span data-zh="作者怎样想到它？">How did the authors arrive at it?</span></a></li>
-            <li><a href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en#story=3" data-story="3"><span class="stop" aria-hidden="true">3</span><span data-zh="当年什么条件让它做得成？">What made it feasible then?</span></a></li>
-            <li><a href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en#story=4" data-story="4"><span class="stop" aria-hidden="true">4</span><span data-zh="站在发表当年，下一步能做什么？">What was a plausible next step at publication?</span></a></li>
-            <li><a href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en#story=5" data-story="5"><span class="stop" aria-hidden="true">5</span><span data-zh="有了后来的证据，今天能借鉴什么？">What does later evidence teach us today?</span></a></li>
-          </ol>
-          <a class="source" id="technical-atlas" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&amp;view=history"><span data-zh="打开完整技术线路图">Open the full technical atlas</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-        </details>
         <details id="time" class="route-details">
           <summary data-zh="把同一个问题放回当年，再看今天">At publication and today</summary>
           <div id="time-transformer" class="time-readout">
@@ -156,8 +145,8 @@
         </figure>
       </div>
       <div class="field-note">
-        <p data-zh="我翻 Transformer 时，想弄明白它为什么要把子层的输入加回来。第 3.1 节把我带到了 ResNet。何恺明他们发现，在 CIFAR-10 上，56 层普通网络连训练集都比 20 层拟合得差。一条为了认图想出来的捷径，后来搭上了做翻译的车。">I opened the Transformer paper to find out why a sublayer adds its input back in. Section 3.1 sent me to ResNet. Its authors had found that a 56-layer plain network fit the CIFAR-10 training data worse than a 20-layer one. A shortcut from an image classifier had caught the train to machine translation.</p>
-        <p data-zh="去 1997 年得换条线。Cho 等人在早期翻译模型里用门控决定哪些信息要传给下一个词。他们说这个设计受了 LSTM 启发，我就顺着这句话又往前翻了一站。">A different line took me to 1997. Cho and colleagues used gates to decide what an early translation model should carry from one word to the next. They credit LSTM with inspiring the design, so I went back one more stop.</p>
+        <p data-zh="我看 Transformer 架构图时，卡在一个加号上。注意力刚算出一个词的新表示，怎么又把旧的加回来了？我顺着第 3.1 节翻到 ResNet。图 1 里，56 层的普通网络居然在 CIFAR-10 的训练集上就输给了 20 层的。再看那个加号，倒过来想就通了。如果这一层原本就没什么要改，它只要把改动学到接近零，就能把输入传下去。">I got stuck on a plus sign in the Transformer diagram. Attention had just computed a new representation for a word. Why add the old one back? I followed the citation to Figure 1 of ResNet. The 56-layer plain network did worse than the 20-layer one even on the CIFAR-10 training set. That made the shortcut click for me. If a layer has little to change, it can pass its input along by learning a correction close to zero.</p>
+        <p data-zh="回到图上，我能顺着加号看一个词怎么往上传了。可如果句首是 Alice，句尾是 she，模型又怎么回头找到那个名字？Transformer 的注意力可以直接回看句首。以前的翻译模型一次只读一个词，怎么办？我翻到 Cho 他们 2014 年的论文，看到每一步都有一道门，决定上一步的状态要留下多少。作者在第 2.3 节说，这个设计受 LSTM 启发。我本来只想看懂一个加号，读到这里，手上已经是一篇 1997 年的论文了。">Back in the diagram, I could follow a word up through the layers. But say a sentence starts with “Alice” and ends with “she.” How does the model get back to that name? Attention can look straight back. I wondered how earlier translation models did it when they read one word at a time. In Cho and colleagues’ 2014 encoder, a gate decided how much of the previous state to keep at each word. Section 2.3 credits LSTM for that idea. I had set out to understand a plus sign. Now I was reading a paper from 1997.</p>
         <a class="text-link" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&amp;view=history#edge=lstm-cho" data-paper-link="transformer" data-route="&amp;view=history#edge=lstm-cho"><span data-zh="沿门控这条线回到 LSTM">Follow the gates back to LSTM</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         <details class="route-details passage">
           <summary data-zh="翻开原文，看看那个加号">Read the passage about the shortcut</summary>
@@ -166,6 +155,7 @@
           <div class="panel-links">
             <a class="source" href="https://arxiv.org/pdf/1706.03762v7#page=3"><span data-zh="Transformer 第 3.1 节">Transformer, §3.1</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
             <a class="source" href="https://arxiv.org/pdf/1512.03385v1#page=1"><span data-zh="ResNet 图 1">ResNet, Figure 1</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="source" href="https://arxiv.org/pdf/1406.1078v3#page=3"><span data-zh="Cho 等人，第 2.3 节">Cho et al., §2.3</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </div>
         </details>
       </div>
@@ -268,7 +258,6 @@
       const languages = all("[data-language]");
       const choices = all("[data-choose]");
       const mapLinks = all("[data-paper-link]");
-      const stories = all("[data-story]");
       const modes = all('input[name="mode"]');
       const navLinks = all(".nav a");
       let state;
@@ -315,8 +304,6 @@
         for (const link of mapLinks) {
           link.setAttribute("href", mapUrl(link.dataset.paperLink) + (link.dataset.route || ""));
         }
-        for (const link of stories) link.href = mapUrl(state.paper) + "#story=" + link.dataset.story;
-        byId("technical-atlas").href = mapUrl(state.paper) + "&view=history";
         if (location.hash === "#time") byId("time").open = true;
         const activeSection = ["#ride", "#time"].includes(location.hash) ? "#try" : location.hash;
         for (const link of navLinks) {
@@ -363,7 +350,6 @@
         for (const item of labels) item.element.setAttribute("aria-label", item[state.language]);
         for (const item of imageDescriptions) item.element.alt = item[state.language];
         const paper = papers[state.paper];
-        byId("question-title").textContent = english ? "Five questions about " + paper.name : "读 " + paper.name + " 的五个问题";
         byId("prompt-title").textContent = english ? "Try it with " + paper.name : "用 " + paper.name + " 试一句";
         let prompt = (english ? "Use $aha-metro to read " : "用 $aha-metro 读 ") + paper.url;
         if (state.mode === "discussion") prompt += english

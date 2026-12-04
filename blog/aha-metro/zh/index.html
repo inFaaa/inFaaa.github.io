@@ -214,11 +214,12 @@
         <h2 id="watch-title" data-zh="沿一条线读到原文" data-en="Follow a line to the original paper">沿一条线读到原文</h2>
         <p data-case="transformer" data-zh="沿紫线点到 FlashAttention 的图 1，看看作者怎样把分块搬进片上 SRAM。实录可切换中英文字幕。" data-en="Follow the violet line to Figure 1 of FlashAttention. The recording shows the attention tiles being copied into on-chip SRAM. English and Chinese captions are available.">沿紫线点到 FlashAttention 的图 1，看看作者怎样把分块搬进片上 SRAM。实录可切换中英文字幕。</p>
         <p data-case="resnet" data-zh="沿玫红色的小卷积支线，点开 ResNet 作者说明基线设计来自 VGG 的那段话。实录可切换中英文字幕。" hidden data-en="Follow the rose line to the passage where the ResNet authors credit VGG for their plain baseline. English and Chinese captions are available.">沿玫红色的小卷积支线，点开 ResNet 作者说明基线设计来自 VGG 的那段话。实录可切换中英文字幕。</p>
-        <p data-case="bvsr" data-zh="打开下面两步，对照同一篇预印本里提案和筛选各用了哪些信息。" hidden data-en="Open each step to see what information BVSR used for proposing ideas and for selecting them.">打开下面两步，对照同一篇预印本里提案和筛选各用了哪些信息。</p>
+        <p data-case="bvsr" data-zh="从 Campbell 的思想点到 BVSR，再打开论文图 3，看看筛掉一半提案后留下了哪些好点子。实录可切换中英文字幕。" hidden data-en="Follow Campbell’s idea into BVSR, then open Figure 3 to see what survived when the authors set aside half the proposals. Choose English or Chinese captions.">从 Campbell 的思想点到 BVSR，再打开论文图 3，看看筛掉一半提案后留下了哪些好点子。实录可切换中英文字幕。</p>
         <label class="film-choice"><span data-zh="选择演示论文" data-en="Choose a demo">选择演示论文</span>
           <select id="film-choice"><option value="transformer">Transformer</option><option value="resnet">ResNet</option><option value="bvsr">BVSR</option></select>
         </label>
       </div>
+      <div>
       <figure class="film" id="film-player">
         <video id="walkthrough" controls playsinline preload="none" poster="https://infaaa.github.io/AhaMetro/media/transformer-poster.jpg?v=2" aria-labelledby="film-caption" data-current="transformer" data-film-revision="2">
           <source src="https://infaaa.github.io/AhaMetro/media/transformer.mp4?v=2" type="video/mp4">
@@ -231,7 +232,9 @@
           <a id="film-download" href="https://infaaa.github.io/AhaMetro/media/transformer.mp4?v=2" download class="source"><span data-zh="下载 MP4" data-en="Download MP4">下载 MP4</span><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
         </figcaption>
       </figure>
-      <article class="demo-guide" id="bvsr-guide" aria-labelledby="bvsr-guide-title" data-case="bvsr" hidden>
+      <details class="route-details" id="bvsr-guide" data-case="bvsr" hidden>
+        <summary data-zh="跟着图表读这两步" data-en="Read the two experiments">跟着图表读这两步</summary>
+        <article class="demo-guide" aria-labelledby="bvsr-guide-title">
         <p class="paper-author" data-zh="BVSR · 互动导读" data-en="BVSR · Interactive guide">BVSR · 互动导读</p>
         <h3 id="bvsr-guide-title" data-zh="哪些信息应该在哪一步给？" data-en="Who gets to see what?">哪些信息应该在哪一步给？</h3>
         <details class="route-details">
@@ -247,7 +250,9 @@
           <a class="text-link" href="https://infaaa.github.io/AhaMetro/maps/bvsr.html?lang=zh&amp;view=history#node=bvsr" data-paper-link="bvsr" data-route="&amp;view=history#node=bvsr"><span data-zh="打开 BVSR 证据卡" data-en="Open the BVSR evidence card">打开 BVSR 证据卡</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           <a class="source" href="https://arxiv.org/html/2611.12184v1#S4.F3"><span data-zh="核对原文图 3" data-en="Check Figure 3 in the paper">核对原文图 3</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
         </div>
-      </article>
+        </article>
+      </details>
+      </div>
     </section>
 
     <section id="install" class="band" tabindex="-1" aria-labelledby="install-title">
@@ -286,15 +291,17 @@
     </div>
   </footer>
 
-  <!-- Generated from media/{transformer,resnet}-{zh,en}.vtt. Keep each complete file as the JSON value for its filename stem. -->
+  <!-- Generated from the English and Chinese VTT files in media/. Keep each complete file as the JSON value for its filename stem. -->
   <script type="application/json" id="offline-vtt">
 {
-  "transformer-en": "WEBVTT\n\n00:00:00.000 --> 00:00:03.232\nTwo branches leave Transformer. Green goes to Longformer.\n\n00:00:03.232 --> 00:00:06.951\nFollow the purple line to FlashAttention.\n\n00:00:06.951 --> 00:00:11.092\nThis branch keeps attention exact and changes how it accesses memory.\n\n00:00:11.092 --> 00:00:13.754\nOpen Figure 1 in the original paper.\n\n00:00:13.754 --> 00:00:17.717\nFigure 1 shows the memory hierarchy and the attention tiles.\n\n00:00:17.717 --> 00:00:23.480\nBlocks move into fast on-chip SRAM. The full attention matrix stays out of GPU main memory.\n",
   "transformer-zh": "WEBVTT\n\n00:00:00.000 --> 00:00:03.232\nTransformer 分出两条支线。绿色通往 Longformer。\n\n00:00:03.232 --> 00:00:06.951\n沿紫色支线走到 FlashAttention。\n\n00:00:06.951 --> 00:00:11.092\n这条支线保持精确注意力，改变的是显存读写方式。\n\n00:00:11.092 --> 00:00:13.754\n打开原论文第 2 页的图 1。\n\n00:00:13.754 --> 00:00:17.717\n图 1 画出了 GPU 存储层次和注意力计算用的分块。\n\n00:00:17.717 --> 00:00:23.480\n分块搬入片上 SRAM 计算，无需把完整的注意力矩阵写回显存。\n",
+  "transformer-en": "WEBVTT\n\n00:00:00.000 --> 00:00:03.232\nTwo branches leave Transformer. Green goes to Longformer.\n\n00:00:03.232 --> 00:00:06.951\nFollow the purple line to FlashAttention.\n\n00:00:06.951 --> 00:00:11.092\nThis branch keeps attention exact and changes how it accesses memory.\n\n00:00:11.092 --> 00:00:13.754\nOpen Figure 1 in the original paper.\n\n00:00:13.754 --> 00:00:17.717\nFigure 1 shows the memory hierarchy and the attention tiles.\n\n00:00:17.717 --> 00:00:23.480\nBlocks move into fast on-chip SRAM. The full attention matrix stays out of GPU main memory.\n",
+  "resnet-zh": "WEBVTT\n\n00:00:00.000 --> 00:00:04.191\n先看总览，再打开 Methods（方法谱系）。\n\n00:00:04.191 --> 00:00:07.951\n选择玫红色支线「堆叠小卷积」。\n\n00:00:07.951 --> 00:00:12.719\n筛选后，高亮显示从 VGG 到 ResNet 的线路。\n\n00:00:12.719 --> 00:00:16.818\n点连线，看 ResNet 从 VGG 沿用了什么，再打开出处。\n\n00:00:16.818 --> 00:00:19.582\n这条链接指向 ResNet 原论文第 3.3 节。\n\n00:00:19.582 --> 00:00:23.539\n作者介绍普通网络基线时，明确说设计受 VGG 启发。\n\n00:00:23.539 --> 00:00:29.320\n大多数卷积层用 3 × 3 卷积核。这是比较捷径效果时的基线。\n",
   "resnet-en": "WEBVTT\n\n00:00:00.000 --> 00:00:04.191\nStart at the overview, then open Methods.\n\n00:00:04.191 --> 00:00:07.951\nSelect the magenta line, Stacks of small convolutions.\n\n00:00:07.951 --> 00:00:12.719\nThe filter highlights the route from VGG to ResNet.\n\n00:00:12.719 --> 00:00:16.818\nThe edge says what ResNet kept from VGG. Open its source.\n\n00:00:16.818 --> 00:00:19.582\nThe link goes to section 3.3 of the ResNet paper.\n\n00:00:19.582 --> 00:00:23.539\nThe authors credit VGG when describing their plain baseline.\n\n00:00:23.539 --> 00:00:29.320\nMost convolutional layers use 3 × 3 filters. This is the baseline for the shortcut comparison.\n",
-  "resnet-zh": "WEBVTT\n\n00:00:00.000 --> 00:00:04.191\n先看总览，再打开 Methods（方法谱系）。\n\n00:00:04.191 --> 00:00:07.951\n选择玫红色支线「堆叠小卷积」。\n\n00:00:07.951 --> 00:00:12.719\n筛选后，高亮显示从 VGG 到 ResNet 的线路。\n\n00:00:12.719 --> 00:00:16.818\n点连线，看 ResNet 从 VGG 沿用了什么，再打开出处。\n\n00:00:16.818 --> 00:00:19.582\n这条链接指向 ResNet 原论文第 3.3 节。\n\n00:00:19.582 --> 00:00:23.539\n作者介绍普通网络基线时，明确说设计受 VGG 启发。\n\n00:00:23.539 --> 00:00:29.320\n大多数卷积层用 3 × 3 卷积核。这是比较捷径效果时的基线。\n"
+  "bvsr-zh": "WEBVTT\n\n00:00:00.000 --> 00:00:02.320\n筛掉一半提案，还能留下多少好点子？\n\n00:00:02.320 --> 00:00:05.880\n沿 Campbell 到 BVSR 的实线走。\n\n00:00:05.880 --> 00:00:08.731\nCampbell 把产生变体和选择变体分开。\n\n00:00:08.731 --> 00:00:12.166\n打开原文第 1 节，看看作者怎样借用这个想法。\n\n00:00:12.166 --> 00:00:19.120\nBVSR 让提案少看信息，再用既往实测训练筛选器。\n\n00:00:19.120 --> 00:00:24.215\n图 3 检验高分提案有多少能通过筛选。\n\n00:00:24.215 --> 00:00:30.033\n筛掉一半后，实测效用前 5% 的提案有 82% 留下。\n\n00:00:30.033 --> 00:00:33.560\n换一个新任务还能筛准吗？本文未测。\n",
+  "bvsr-en": "WEBVTT\n\n00:00:00.000 --> 00:00:02.320\nIf you discard half the ideas, how many good ones survive?\n\n00:00:02.320 --> 00:00:05.880\nFollow the solid line from Campbell to BVSR.\n\n00:00:05.880 --> 00:00:08.731\nCampbell separated generating variations from selecting them.\n\n00:00:08.731 --> 00:00:12.166\nOpen the authors’ account in section 1.\n\n00:00:12.166 --> 00:00:19.120\nBVSR limits the proposal brief, then screens ideas using past results.\n\n00:00:19.120 --> 00:00:24.215\nFigure 3 measures which top proposals survive screening.\n\n00:00:24.215 --> 00:00:30.033\nAfter dropping half, 82% of the top 5% by measured utility remain.\n\n00:00:30.033 --> 00:00:33.560\nWould the screener still work on a new task? Untested here.\n"
 }
-  </script>
+</script>
   <script>
     (() => {
       "use strict";
@@ -404,14 +411,7 @@
       function selectRecording() {
         const paper = state.paper;
         const video = byId("walkthrough");
-        const player = byId("film-player");
         byId("film-choice").value = paper;
-        if (paper === "bvsr") {
-          if (!player.hidden) video.pause();
-          player.hidden = true;
-          return;
-        }
-        player.hidden = false;
         const prefix = asset("media/" + paper);
         const file = suffix => prefix + suffix + "?v=" + video.dataset.filmRevision;
         const switching = video.dataset.current !== paper;

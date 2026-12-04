@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="author" content="Jinfa Huang">
   <meta name="description" content="Follow the original papers on an interactive map. Explore Transformer and ResNet, then make a map of your own." data-content-zh="沿着论文原文走一张可点击的方法谱系图。试走 Transformer 和 ResNet，再为自己的论文画一张。">
-  <title data-zh="AhaMetro · 论文里的想法从哪里来？">AhaMetro · Where did this idea come from?</title>
+  <title data-zh="下一站，1997 · AhaMetro">Next stop, 1997 · AhaMetro</title>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Next stop, 1997 · AhaMetro" data-content-zh="下一站，1997 年 · AhaMetro">
+  <meta property="og:title" content="Next stop, 1997 · AhaMetro" data-content-zh="下一站，1997 · AhaMetro">
   <meta property="og:image" content="https://infaaa.github.io/blog/aha-metro/figs/interchange.png">
   <meta property="og:image:alt" content="Blue and copper tracks lead from old papers to a transfer station." data-content-zh="蓝铜两条轨道从旧论文中伸出，在一座换乘站交汇。">
   <meta name="twitter:card" content="summary_large_image">
@@ -53,9 +53,9 @@
   <main id="main" class="wrap" tabindex="-1">
     <section class="hero" aria-labelledby="title">
       <div>
-        <h1 id="title"><span data-zh="这个想法从哪来，">Where did this idea start?</span><br><span data-zh="下一站能去哪？">What can it lead to?</span></h1>
-        <p class="hero-lede" data-zh="给 AhaMetro 一篇论文。一张图看技术支线怎样汇合，一张图看一个老问题怎样有了新解。点到同一站，看看为什么恰好在那时做得成。">Give AhaMetro one paper. Trace a method on one map and a lasting question on the other. At their junction, see what made the idea possible then.</p>
-        <a class="text-link station-call" href="#origins"><span data-zh="下一站，1997 年。">Next stop, 1997.</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <h1 id="title" data-zh="下一站，1997">Next stop, 1997</h1>
+        <p class="hero-lede" data-zh="给一篇论文画张地铁图。几条研究路线为什么偏偏在那一年交会？今天从这里出发，还能去哪儿？">Turn a paper into a subway map. Why did these lines of research meet when they did? Where can we take them today?</p>
+        <a class="text-link station-call" href="#origins"><span data-zh="为什么从 LSTM 出发？">Why start with LSTM?</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
 
       <figure class="hero-figure">
@@ -354,8 +354,8 @@
         const english = state.language === "en";
         document.documentElement.lang = english ? "en" : "zh-CN";
         document.title = english
-          ? "AhaMetro · Where did this idea come from?"
-          : "AhaMetro · 论文里的想法从哪里来？";
+          ? "Next stop, 1997 · AhaMetro"
+          : "下一站，1997 · AhaMetro";
         document.querySelector('meta[name="description"]').content = english
           ? "Follow the original papers on an interactive map. Explore Transformer and ResNet, then make a map of your own."
           : "沿着论文原文走一张可点击的方法谱系图。试走 Transformer 和 ResNet，再为自己的论文画一张。";

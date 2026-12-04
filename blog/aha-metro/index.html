@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="author" content="Jinfa Huang">
-  <meta name="description" content="Give AhaMetro a paper. Trace the methods behind it, see why the idea made sense at the time, and find the evidence in the original papers." data-content-zh="给 AhaMetro 一篇论文。沿着地铁线回到原文，看作者遇到了什么问题，当时哪些方法已经成熟，他们又做了哪一步。">
+  <meta name="description" content="Start at one paper. Follow its sources back to an earlier idea, then take an open question forward to an experiment." data-content-zh="从一篇论文出发，沿原文往回找一个想法的来处，再从这篇论文留下的问题往前设计一个实验。">
   <title data-zh="把一篇论文画成地铁图 · AhaMetro">Turn a research paper into a metro map · AhaMetro</title>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Turn a research paper into a metro map · AhaMetro" data-content-zh="把一篇论文画成地铁图 · AhaMetro">
@@ -32,7 +32,7 @@
     </symbol>
   </svg>
   <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
-  <header id="top" class="site-head">
+  <header id="top" class="site-head" tabindex="-1">
     <div class="wrap head-row">
       <a class="brand" href="#top" aria-label="AhaMetro home" data-aria-zh="AhaMetro 首页">
         <svg aria-hidden="true"><use href="#brand-mark"/></svg>
@@ -52,89 +52,117 @@
 
   <main id="main" class="wrap" tabindex="-1">
     <section class="hero" aria-labelledby="title">
-      <div>
+      <div class="hero-intro">
         <h1 id="title" data-zh="把一篇论文画成地铁图">Turn a research paper into a metro map</h1>
         <figure class="opening-quote">
           <blockquote lang="en" cite="https://perceiving-systems.blog/en/post/novelty-in-science">“Imagine the darkness before the spark.”</blockquote>
           <figcaption>Michael J. Black, <a href="https://perceiving-systems.blog/en/post/novelty-in-science"><cite>Novelty in Science</cite></a> (2022)</figcaption>
         </figure>
-        <p class="hero-lede" data-zh="Transformer 为什么偏偏在 2017 年能去掉循环？当时的翻译模型已经会用注意力对齐两种语言里的词，GPU 又能一次给许多词对打分。我顺着引用往回找，想看看更早的模型靠什么记住句首。下一站，1997 年的 LSTM。">Why could Transformer drop recurrence in 2017? Translation models already used attention to align words across languages. GPUs could score many word pairs at once. I followed the citations back to see how earlier models remembered the start of a sentence. Next stop, LSTM in 1997.</p>
-        <a class="text-link station-call" href="#origins"><span data-zh="顺着引用翻回 LSTM">Follow the trail back to LSTM</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <p class="hero-lede" data-case="transformer" data-zh="读 2017 年的 Transformer 时，我顺着引用往回找，想看看更早的模型靠什么记住句首。下一站，1997 年的 LSTM。再从 Transformer 往前走，FlashAttention 用更少的显存读写算出了同样的注意力。今天让编程 Agent 来写这段计算，还能再省几趟吗？">I started with the 2017 Transformer paper. I followed the citations back to see how earlier models remembered the start of a sentence. Next stop, LSTM in 1997. Going forward from Transformer took me to FlashAttention. It computes the same attention with fewer trips to GPU memory. Could a coding agent save a few more trips today?</p>
+        <p class="hero-lede" data-case="resnet" hidden data-zh="读 ResNet 时，我想知道普通网络多加了 36 层，为什么连训练集都学得更差。我往回翻，看到了 VGG 的小卷积核。再从 ResNet 往前看，如果今天让 Agent 选哪些层加捷径，换一批图像，它选的位置还管用吗？">Reading ResNet, I wondered why a plain network fit its training data worse with 36 extra layers. Looking back took me to VGG’s small filters. Looking forward from ResNet, I have a question. If an agent picks which layers get shortcuts, will its choices work on a second set of images?</p>
+        <p class="hero-lede" data-case="bvsr" hidden data-zh="BVSR 让我翻到了 1960 年。Campbell 把想出点子和挑出好点子分开。到了 2026 年，BVSR 能让 Agent 把点子写成程序，再用实验结果学着挑。顺着 BVSR 往前看，我想试一道从没做过的题：手上还没有实验记录，它会先挑哪个点子？">BVSR took me back to 1960, when Campbell treated coming up with ideas and choosing among them as two different jobs. By 2026, agents could turn ideas into programs. BVSR learned which ones to try from past experiments. Looking ahead from BVSR, I wonder which idea it would pick on a task no one has tried yet.</p>
       </div>
 
-      <figure class="hero-figure">
-        <a href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&amp;overview=1" class="route-peek t-route" data-paper-link="transformer" data-route="&amp;overview=1" aria-label="View the full Transformer route" data-aria-zh="看 Transformer 全线">
-          <div class="peek-head"><h2>Transformer <small>NeurIPS 2017</small></h2><span class="peek-open"><span data-zh="看全线">View full route</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></div>
-          <svg class="mini-route" viewBox="0 0 385 53" aria-hidden="true">
-            <path d="M20 24h85"/>
-            <g style="--track:#126c58"><path d="M105 24c34 0 39-15 74-15h49"/><circle cx="228" cy="9" r="4.2"/></g>
-            <g style="--track:#66529d"><path d="M105 24c34 0 39 16 74 16h49"/><circle cx="228" cy="40" r="4.2"/></g>
-            <circle cx="105" cy="24" r="5.2"/>
-            <text x="19" y="47">Transformer</text>
-            <text x="240" y="14">Longformer</text>
-            <text x="240" y="45">FlashAttention</text>
-          </svg>
-        </a>
-        <a href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en&amp;overview=1" class="route-peek r-route" data-paper-link="resnet" data-route="&amp;overview=1" aria-label="View the full ResNet route" data-aria-zh="看 ResNet 全线">
-          <div class="peek-head"><h2>ResNet <small>CVPR 2016</small></h2><span class="peek-open"><span data-zh="看全线">View full route</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></div>
-          <svg class="mini-route" viewBox="0 0 385 53" aria-hidden="true">
-            <path d="M19 10h88q5 0 9 4l10 10q4 4 10 4h98q5 0 9-4l10-10q4-4 10-4h102"/>
-            <circle cx="26" cy="10" r="4.6"/><circle cx="184" cy="28" r="4.6"/><circle cx="358" cy="10" r="4.6"/>
-            <text x="19" y="36" data-zh="普通深层网络">Plain networks</text>
-            <text x="184" y="51" text-anchor="middle" data-zh="训练退化">Training error</text>
-            <text x="365" y="36" text-anchor="end" data-zh="恒等捷径">Identity shortcut</text>
-          </svg>
-        </a>
-        <figcaption class="map-caption" data-zh="打开全图，点一站读原文。">Open a map, then pick a stop to read the paper.</figcaption>
-      </figure>
-    </section>
-
-    <section id="try" class="band" tabindex="-1" aria-labelledby="try-title">
-      <div class="section-head" id="ride" tabindex="-1">
-        <h2 id="try-title" data-zh="选一篇论文试读">Pick a paper to explore</h2>
-        <p data-zh="选一篇，看它回答了什么问题。点一条线，就能翻到后作借用前人方法的那段原文。">Pick a paper to see what question it answered. Click a line to find what one paper borrowed from another.</p>
-      </div>
-      <div>
-        <div class="paper-tabs" role="tablist" aria-label="Choose a paper" data-aria-zh="选择论文">
-          <a id="tab-transformer" role="tab" aria-controls="panel-transformer" aria-selected="true" data-choose="transformer" href="?lang=en&amp;paper=transformer#try" style="--track: var(--blue-track)">
-            <i class="swatch" aria-hidden="true"></i>Transformer
+      <div class="hero-cases" id="try" tabindex="-1">
+        <h2 id="try-title" class="picker-title" data-zh="选一篇作为起点">Choose a starting paper</h2>
+        <div class="hero-figure paper-tabs" role="tablist" aria-labelledby="try-title">
+          <a id="tab-transformer" class="route-peek t-route" role="tab" aria-controls="panel-transformer" aria-selected="true" data-choose="transformer" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&amp;overview=1">
+            <span class="peek-head"><strong class="case-name">Transformer</strong><small data-zh="NeurIPS 2017">NeurIPS 2017</small></span>
+            <span class="ticket-rail" aria-hidden="true"><svg viewBox="0 0 80 16"><path d="M5 8h34"/><path d="M39 8h35" stroke-dasharray="3 4"/><circle cx="5" cy="8" r="3"/><circle class="seed-pin" cx="39" cy="8" r="4.5"/><path class="proposal-pin" d="M74 3.6 78.4 8 74 12.4 69.6 8Z"/></svg></span>
+            <span class="ticket-stops" aria-hidden="true"><span data-zh="LSTM 门控">LSTM gates</span><span data-zh="注意力内核">Attention kernels</span></span>
           </a>
-          <a id="tab-resnet" role="tab" aria-controls="panel-resnet" aria-selected="false" data-choose="resnet" href="?lang=en&amp;paper=resnet#try" style="--track: var(--orange)">
-            <i class="swatch" aria-hidden="true"></i>ResNet
+          <a id="tab-resnet" class="route-peek r-route" role="tab" aria-controls="panel-resnet" aria-selected="false" data-choose="resnet" href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en&amp;overview=1">
+            <span class="peek-head"><strong class="case-name">ResNet</strong><small data-zh="CVPR 2016">CVPR 2016</small></span>
+            <span class="ticket-rail" aria-hidden="true"><svg viewBox="0 0 80 16"><path d="M5 8h34M14 8V3h16v5"/><path d="M39 8h35" stroke-dasharray="3 4"/><circle cx="5" cy="8" r="3"/><circle class="seed-pin" cx="39" cy="8" r="4.5"/><path class="proposal-pin" d="M74 3.6 78.4 8 74 12.4 69.6 8Z"/></svg></span>
+            <span class="ticket-stops" aria-hidden="true"><span data-zh="VGG 小卷积">VGG filters</span><span data-zh="捷径布局">Shortcut layouts</span></span>
+          </a>
+          <a id="tab-bvsr" class="route-peek b-route" role="tab" aria-controls="panel-bvsr" aria-selected="false" data-choose="bvsr" href="https://infaaa.github.io/AhaMetro/maps/bvsr.html?lang=en&amp;overview=1">
+            <span class="peek-head"><strong class="case-name">BVSR</strong><small data-zh="2026 年预印本">2026 preprint</small></span>
+            <span class="ticket-rail" aria-hidden="true"><svg viewBox="0 0 80 16"><path d="M5 8h9q4 0 7-4h6q4 0 7 4h5M14 8q4 0 7 4h6q4 0 7-4"/><path d="M39 8h35" stroke-dasharray="3 4"/><circle cx="5" cy="8" r="3"/><circle class="seed-pin" cx="39" cy="8" r="4.5"/><path class="proposal-pin" d="M74 3.6 78.4 8 74 12.4 69.6 8Z"/></svg></span>
+            <span class="ticket-stops" aria-hidden="true"><span data-zh="创造力理论">Creativity theory</span><span data-zh="新任务">New tasks</span></span>
           </a>
         </div>
-        <article class="paper-panel" id="panel-transformer" role="tabpanel" aria-labelledby="tab-transformer" tabindex="0">
+        <div class="full-routes">
+          <a data-case="transformer" class="action primary" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&amp;overview=1" data-paper-link="transformer" data-route="&amp;overview=1"><span data-zh="打开 Transformer 地图">Open the Transformer map</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a data-case="resnet" hidden class="action primary" href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en&amp;overview=1" data-paper-link="resnet" data-route="&amp;overview=1"><span data-zh="打开 ResNet 地图">Open the ResNet map</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a data-case="bvsr" hidden class="action primary" href="https://infaaa.github.io/AhaMetro/maps/bvsr.html?lang=en&amp;overview=1" data-paper-link="bvsr" data-route="&amp;overview=1"><span data-zh="打开 BVSR 地图">Open the BVSR map</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+
+      <div class="hero-ride" id="ride" tabindex="-1">
+        <article class="case-intro t-route" id="panel-transformer" role="tabpanel" aria-labelledby="tab-transformer" tabindex="0" data-case="transformer">
+          <h2 class="case-subtitle" data-zh="下一站，1997 年。">Next stop, 1997.</h2>
+          <p class="case-story" data-zh="2017 年，翻译模型已经会用注意力对齐两种语言里的词，GPU 又能同时给许多词对打分。Transformer 用这些条件，把编码器里的逐词循环拿掉了。">By 2017, translation models could align words across languages, and GPUs could score many word pairs at once. Transformer put those pieces together and removed recurrence from its encoder.</p>
+          <div class="case-directions">
+            <a class="direction-link" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&amp;view=history#edge=lstm-cho" data-paper-link="transformer" data-route="&amp;view=history#edge=lstm-cho"><span class="direction-label" data-zh="往回看">Look back</span><span data-zh="顺着 Cho 的引用读 LSTM">Follow Cho’s citation to LSTM</span></a>
+            <a class="direction-link" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en#future=today&amp;branch=kernel" data-paper-link="transformer" data-route="#future=today&amp;branch=kernel"><span class="direction-label" data-zh="向前试 · 设想">Try next · Proposal</span><span data-zh="试写长文翻译的注意力内核">Test a kernel for long translations</span></a>
+          </div>
+        </article>
+        <article class="case-intro r-route" id="panel-resnet" role="tabpanel" aria-labelledby="tab-resnet" tabindex="0" data-case="resnet" hidden>
+          <h2 class="case-subtitle" data-zh="哪些层需要一条捷径？">Which layers need a shortcut?</h2>
+          <p class="case-story" data-zh="在 CIFAR-10 上，56 层普通网络的训练误差高于 20 层。ResNet 给输入留出一条可以直接穿过网络块的路，让新增的层只学需要改动的部分。">On CIFAR-10, a plain network with 56 layers had higher training error than one with 20. In ResNet, the input can pass straight through a block. Its layers learn the correction.</p>
+          <div class="case-directions">
+            <a class="direction-link" href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en&amp;view=history#edge=vgg-resnet" data-paper-link="resnet" data-route="&amp;view=history#edge=vgg-resnet"><span class="direction-label" data-zh="往回看">Look back</span><span data-zh="看 ResNet 怎样借用 VGG 的卷积核">See what ResNet borrowed from VGG</span></a>
+            <a class="direction-link" href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en#future=today&amp;branch=res-shortcut-transfer" data-paper-link="resnet" data-route="#future=today&amp;branch=res-shortcut-transfer"><span class="direction-label" data-zh="向前试 · 设想">Try next · Proposal</span><span data-zh="换个数据集试捷径布局">Test a shortcut layout on new images</span></a>
+          </div>
+        </article>
+        <article class="case-intro b-route" id="panel-bvsr" role="tabpanel" aria-labelledby="tab-bvsr" tabindex="0" data-case="bvsr" hidden>
+          <h2 class="case-subtitle" data-zh="如果一道题还没人试过呢？">What if no one has tried the task yet?</h2>
+          <p class="case-story" data-zh="图 3 里，筛选器只保留一半提案，仍找回了实测效用排在前 5% 的提案中的 82%。这些提案是新的，题目还是原来的 12 道。">When the selector kept half the proposals, it retained 82% of those in the top 5% by measured utility. Figure 3 used new proposals from the same 12 tasks.</p>
+          <div class="case-directions">
+            <a class="direction-link" href="https://infaaa.github.io/AhaMetro/maps/bvsr.html?lang=en&amp;view=history#edge=campbell-bvsr" data-paper-link="bvsr" data-route="&amp;view=history#edge=campbell-bvsr"><span class="direction-label" data-zh="往回看">Look back</span><span data-zh="读 Campbell 的盲变异与选择性保留">Trace blind variation back to Campbell</span></a>
+            <a class="direction-link" href="https://infaaa.github.io/AhaMetro/maps/bvsr.html?lang=en#future=today&amp;branch=new-task" data-paper-link="bvsr" data-route="#future=today&amp;branch=new-task"><span class="direction-label" data-zh="向前试 · 设想">Try next · Proposal</span><span data-zh="换一道没有实验记录的新题">Try a task with no history</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="inside-title">
+      <div class="section-head">
+        <h2 id="inside-title" data-zh="读这篇论文">Inside the paper</h2>
+        <p data-zh="打开整张图。点一条连线，找到论文里的依据。">Open the full map. Pick a connection to find the evidence in the original paper.</p>
+      </div>
+      <div>
+        <article id="detail-transformer" class="paper-panel" data-case="transformer">
           <p class="paper-author" data-zh="Vaswani 等 · NeurIPS 2017">Vaswani et al. · NeurIPS 2017</p>
-          <h3 data-zh="训练时一起处理原句里的词，还能译得好吗？">Can a model read the whole sentence in parallel and still translate it well?</h3>
-          <p class="description" data-zh="Transformer 用英德、英法翻译检验了这个想法。后来，模型要读一整篇文档。显存怎么装得下这么多词对？绿线上的 Longformer 只计算一部分词对。紫线上的 FlashAttention 保留精确的注意力计算，改用分块来减少显存读写。">Transformer tested this idea on English–German and English–French translation. What happens when the sentence grows into a document? The scores for all those word pairs can fill the GPU’s memory. Longformer takes the green line and computes attention for fewer pairs. FlashAttention takes the violet line and computes exact attention with fewer reads and writes to GPU memory.</p>
-          <div class="panel-links">
-            <a class="action primary" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&amp;overview=1" data-paper-link="transformer" data-route="&amp;overview=1"><span data-zh="打开 Transformer 地图">Open the Transformer map</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="text-link" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&amp;question=memory&amp;change=2026-12-04~cuda&amp;by=method" data-paper-link="transformer" data-route="&amp;question=memory&amp;change=2026-12-04~cuda&amp;by=method"><span data-zh="看一个关于显存的待验证设想">See a proposed memory experiment</span></a>
-          </div>
+          <h3 data-zh="训练时并行处理一句话里的词，还能译得好吗？">Can a model read a sentence in parallel and still translate it well?</h3>
+          <p class="description" data-zh="早期翻译模型用注意力对齐两种语言里的词。到了 2017 年，GPU 已能同时给许多词对打分。Transformer 在英德和英法翻译上检验了这个想法。输入长度翻倍，一层完整自注意力要计算的词对数就变成四倍。">Earlier translation models used attention to align words across languages. By 2017, GPUs could score many pairs at once. Transformer tested that idea on English–German and English–French translation. Double the input length and full self-attention scores four times as many pairs.</p>
+
         </article>
-        <article class="paper-panel" id="panel-resnet" role="tabpanel" aria-labelledby="tab-resnet" tabindex="0" hidden>
+        <article id="detail-resnet" class="paper-panel" data-case="resnet" hidden>
           <p class="paper-author" data-zh="He 等 · CVPR 2016">He et al. · CVPR 2016</p>
-          <h3 data-zh="在 CIFAR-10 上，56 层普通网络的训练误差为什么高于 20 层？">On CIFAR-10, why did a plain network with 56 layers have higher training error than one with 20?</h3>
-          <p class="description" data-zh="作者沿用了 VGG 的小卷积核。可是在普通网络里叠上更多层，连训练集都学得更差。他们给每组卷积加了一条捷径，让输入直接传过去，只学需要加上多少。沿线可以先看训练误差怎样变化，再看网络能不能认准新图像。">The authors kept VGG’s small convolutional filters in their plain network. Adding layers made even the training images harder to fit. A shortcut let each block pass its input straight through and learn how much to add. Follow the training curves, then see how the deeper network did on new images.</p>
-          <div class="panel-links">
-            <a class="action primary" href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en&amp;overview=1" data-paper-link="resnet" data-route="&amp;overview=1"><span data-zh="打开 ResNet 地图">Open the ResNet map</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="text-link" href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en&amp;question=generalize&amp;change=2016-03-30~stoch&amp;by=method" data-paper-link="resnet" data-route="&amp;question=generalize&amp;change=2016-03-30~stoch&amp;by=method"><span data-zh="看随机深度改变了什么">See what stochastic depth changed</span></a>
-          </div>
+          <h3 data-zh="为什么在 CIFAR-10 上，56 层普通网络比 20 层更难训练？">Why was a plain 56-layer network harder to train than a 20-layer one on CIFAR-10?</h3>
+          <p class="description" data-zh="ResNet 的普通网络沿用了 VGG 的小卷积核。加上捷径后，每个块可以把输入直接传到下一层，只学需要修正的部分。原论文把普通网络和残差网络放在一起比较训练误差。">ResNet kept VGG’s small filters in its plain baseline. With a shortcut, a block could pass its input through and learn a correction. The authors compared training errors with and without those shortcuts.</p>
+
         </article>
-        <details id="time" class="route-details">
+        <article id="detail-bvsr" class="paper-panel" data-case="bvsr" hidden>
+          <p class="paper-author" data-zh="Guowei Xu 等 · arXiv 预印本，2026 年 11 月 9 日">Guowei Xu et al. · arXiv preprint, November 9, 2026</p>
+          <h3 data-zh="提想法时少给一点信息，挑想法时又该看什么？">What should an agent know when it proposes ideas, and when it selects them?</h3>
+          <p class="description" data-zh="《Blind Variation, Selective Retention》把这两步分开。提案时，模型只看到一部分任务线索。筛选时，排序器用同一任务上以往提案的实测结果，挑出值得花预算验证的候选。">In Blind Variation, Selective Retention, the proposer sees limited task information. The ranker learns from earlier proposals tested on the same task and picks candidates for the next round of experiments.</p>
+
+        </article>
+        <details id="time" class="route-details" tabindex="-1">
           <summary data-zh="当年能试什么，今天又多了什么条件？">What was worth trying then? What about today?</summary>
-          <div id="time-transformer" class="time-readout">
+          <div id="time-transformer" class="time-readout" data-case="transformer">
             <p data-zh="2017 年，Transformer 展示了怎样并行训练一句话里的所有位置。放到今天，我想让编程 Agent 改写注意力内核，再测测算出同样的结果需要读写多少次显存。">In 2017, Transformer showed that an encoder could train across a sentence in parallel. Today I would ask a coding agent to rewrite an attention kernel, then measure whether it moves less data through GPU memory.</p>
             <div class="panel-links">
               <a class="text-link" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en#future=publication" data-paper-link="transformer" data-route="#future=publication"><span data-zh="回到 2017 年">Back to 2017</span></a>
-              <a class="text-link" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en#future=today" data-paper-link="transformer" data-route="#future=today"><span data-zh="今天可以试的实验">An experiment for today</span></a>
+              <a class="text-link" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en#future=today&amp;branch=kernel" data-paper-link="transformer" data-route="#future=today&amp;branch=kernel"><span data-zh="今天可以试的实验">An experiment for today</span></a>
             </div>
           </div>
-          <div id="time-resnet" class="time-readout" hidden>
+          <div id="time-resnet" class="time-readout" data-case="resnet" hidden>
             <p data-zh="2015 年，作者用实验检验恒等捷径能不能让深网更容易训练。今天我想先固定训练预算，让 Agent 试几种加捷径的位置，再换一个数据集，看它选中的布局还管不管用。">In 2015, the authors tested whether an identity shortcut made a deeper network easier to train. Today I would give an agent a fixed training budget to try different shortcut layouts, then test its choice on a second dataset.</p>
             <div class="panel-links">
               <a class="text-link" href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en#future=publication" data-paper-link="resnet" data-route="#future=publication"><span data-zh="回到 2015 年">Back to 2015</span></a>
-              <a class="text-link" href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en&amp;question=search&amp;change=2026-12-04~agentnas&amp;by=method" data-paper-link="resnet" data-route="&amp;question=search&amp;change=2026-12-04~agentnas&amp;by=method"><span data-zh="试一试新的捷径布局">Try a new shortcut layout</span></a>
+              <a class="text-link" href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en#future=today&amp;branch=res-shortcut-transfer" data-paper-link="resnet" data-route="#future=today&amp;branch=res-shortcut-transfer"><span data-zh="试一试新的捷径布局">Try a new shortcut layout</span></a>
+            </div>
+          </div>
+          <div id="time-bvsr" class="time-readout" data-case="bvsr" hidden>
+            <p data-zh="2026 年的预印本在同一批任务上用新提案检验了排序器。换一道从没做过的题，我想把前几次试验也算进总预算，看看排序器何时能选得比随机抽取好。另一个可做的对照，是给相同的简短任务描述加一个类比。">The 2026 preprint tested the ranker on new proposals for the same tasks. On a new task, I’d count the first few trials against the evaluation budget and ask when the ranker starts beating random selection. A second test adds an analogy to the same short task description.</p>
+            <div class="panel-links">
+              <a class="text-link" href="https://infaaa.github.io/AhaMetro/maps/bvsr.html?lang=en#story=3" data-paper-link="bvsr" data-route="#story=3"><span data-zh="看预印本发表时的条件">What made the 2026 study possible?</span></a>
+              <a class="text-link" href="https://infaaa.github.io/AhaMetro/maps/bvsr.html?lang=en#future=today&amp;branch=new-task" data-paper-link="bvsr" data-route="#future=today&amp;branch=new-task"><span data-zh="试验全新任务">Test a task with no history</span></a>
+              <a class="text-link" href="https://infaaa.github.io/AhaMetro/maps/bvsr.html?lang=en#future=today&amp;branch=analogy-audit" data-paper-link="bvsr" data-route="#future=today&amp;branch=analogy-audit"><span data-zh="在新数据上对照类比提示">Compare analogy prompts on new data</span></a>
             </div>
           </div>
         </details>
@@ -143,14 +171,16 @@
 
     <section id="origins" class="band origins" tabindex="-1" aria-labelledby="origins-title">
       <div class="section-head">
-        <h2 id="origins-title" data-zh="我怎么从 Transformer 翻到了 LSTM">How I got from Transformer to LSTM</h2>
+        <h2 id="origins-title" data-zh="我的读书笔记">From my notebook</h2>
         <p class="byline"><span data-zh="作者">By</span> <a href="https://infaaa.github.io/">Jinfa Huang</a></p>
         <figure class="interchange-art">
           <img src="https://infaaa.github.io/AhaMetro/media/interchange-600.webp" srcset="https://infaaa.github.io/AhaMetro/media/interchange-600.webp 600w, https://infaaa.github.io/AhaMetro/media/interchange-1200.webp 1200w" sizes="(max-width: 650px) 92vw, (max-width: 900px) 35vw, 390px" width="1200" height="547" loading="lazy" decoding="async" alt="Blue and copper tracks emerge from old papers and meet at a transfer station." data-alt-zh="蓝色和铜色轨道从旧论文里延伸出来，汇入一座换乘站。">
           <figcaption data-zh="插图使用 GPT Image 创作。">Illustration made with GPT Image.</figcaption>
         </figure>
       </div>
-      <div class="field-note">
+      <div>
+        <article class="field-note" data-case="transformer">
+        <h3 data-zh="从翻译模型里的一个名字说起">A name at the start of a sentence</h3>
         <p data-zh="假如一句话开头写的是 Alice，读到后面的 she，我还记得它指的是谁。早期的翻译模型逐词读入句子，靠什么把 Alice 一直记下来？我翻到 Cho 等人 2014 年的论文。模型每读一个词，都用一道门来决定前一步的信息要留下多少。第 2.3 节写明，这个设计受到了 LSTM 的启发。把我带回 1997 年的，就是这条引用。">Suppose a sentence starts with Alice. By the time I get to she, I still know who it refers to. How did an early translation model carry that name across the intervening words? In 2014, Cho and colleagues used gates to decide how much of the previous state to keep as they read each word. In section 2.3 they credit LSTM with inspiring that design. That was the citation that took me back to 1997.</p>
         <p data-zh="再看 Transformer 的架构图，我又卡在一个加号上。注意力刚算出一个词的新表示，为什么还要加回输入？第 3.1 节把我带到了 ResNet。图 1 里，56 层的普通网络连训练集都学得不如 20 层的。加一条捷径，输入就能直接往下传，每个块只需学该改多少。什么都不用改时，学一个零就行。回头看图，门控让我看懂信息怎样从一个词传到下一个词。那个加号解释了同一个词的信息怎样传到更深的层。">Back in the Transformer diagram, a small plus sign caught my eye. Attention had just updated a word’s representation. Why add its input back? Section 3.1 pointed me to ResNet. In Figure 1, a plain 56-layer image classifier fit its training data worse than a 20-layer one. A shortcut lets a block pass its input on and learn a correction. If nothing needs to change, that correction can be zero. The gates helped me understand how information moves from word to word. The plus sign showed me how it moves from layer to layer.</p>
         <a class="text-link" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&amp;view=history#edge=lstm-cho" data-paper-link="transformer" data-route="&amp;view=history#edge=lstm-cho"><span data-zh="沿门控线路回到 LSTM">Follow the gating line back to LSTM</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -164,18 +194,31 @@
             <a class="source" href="https://arxiv.org/pdf/1406.1078v3#page=3"><span data-zh="Cho 等人，第 2.3 节">Cho et al., §2.3</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </div>
         </details>
+        </article>
+        <article class="field-note" data-case="resnet" hidden>
+          <h3 data-zh="我在图 1 先看训练误差">I started with the training curves</h3>
+          <p data-zh="图 1 让我停了下来。56 层网络在训练集上比 20 层犯的错更多。第 3.3 节交代了这组比较的起点。作者先按 VGG 的思路搭普通网络，再把捷径加进去。我想保留这套比较的方法，让 Agent 只改捷径的位置。">Figure 1 stopped me. The 56-layer network made more errors on the training set than the 20-layer one. Section 3.3 gave me the starting point for that comparison. The authors first built a plain network along VGG’s lines, then added shortcuts. I’d keep that comparison and let an agent change just the shortcut positions.</p>
+          <a class="source" href="https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf#page=3"><span data-zh="读 ResNet 第 3.3 节">Read ResNet, §3.3</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        </article>
+        <article class="field-note" data-case="bvsr" hidden>
+          <h3 data-zh="同一道题，换一个提案">A new proposal for the same task</h3>
+          <p data-zh="我读到第 4.2 节才注意到这个细节：排序器见过同一批任务上其他提案的实验结果。这让筛选有了依据，也留下一个问题。如果连第一条实验记录都没有，Agent 该从哪儿开始？">A detail in section 4.2 caught my eye. The ranker had seen other proposals tested on the same tasks. That gave it a basis for choosing. I’d like to know how an agent would choose its first experiment on an entirely new task.</p>
+          <a class="source" href="https://arxiv.org/html/2611.12184v1#S4.SS2"><span data-zh="读 BVSR 第 4.2 节">Read BVSR, §4.2</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        </article>
       </div>
     </section>
 
     <section id="watch" class="band" tabindex="-1" aria-labelledby="watch-title">
       <div class="section-head">
-        <h2 id="watch-title" data-zh="跟着实录翻到原文">Follow a line to the original paper</h2>
-        <p data-zh="沿紫线看 FlashAttention 的图 1，或沿粉线读 ResNet 作者怎样解释 VGG 对基线设计的启发。两段实录都可切换中英文字幕。">Follow the violet line to Figure 1 of FlashAttention, or the rose line to the passage where the ResNet authors credit VGG. Each recording has English and Chinese captions.</p>
-        <label class="film-choice"><span data-zh="选一篇看实录">Choose a paper</span>
-          <select id="film-choice"><option value="transformer">Transformer</option><option value="resnet">ResNet</option></select>
+        <h2 id="watch-title" data-zh="沿一条线读到原文">Follow a line to the original paper</h2>
+        <p data-case="transformer" data-zh="沿紫线点到 FlashAttention 的图 1，看看作者怎样把分块搬进片上 SRAM。实录可切换中英文字幕。">Follow the violet line to Figure 1 of FlashAttention. The recording shows the attention tiles being copied into on-chip SRAM. English and Chinese captions are available.</p>
+        <p data-case="resnet" data-zh="沿玫红色的小卷积支线，点开 ResNet 作者说明基线设计来自 VGG 的那段话。实录可切换中英文字幕。" hidden>Follow the rose line to the passage where the ResNet authors credit VGG for their plain baseline. English and Chinese captions are available.</p>
+        <p data-case="bvsr" data-zh="打开下面两步，对照同一篇预印本里提案和筛选各用了哪些信息。" hidden>Open each step to see what information BVSR used for proposing ideas and for selecting them.</p>
+        <label class="film-choice"><span data-zh="选择演示论文">Choose a demo</span>
+          <select id="film-choice"><option value="transformer">Transformer</option><option value="resnet">ResNet</option><option value="bvsr">BVSR</option></select>
         </label>
       </div>
-      <figure class="film">
+      <figure class="film" id="film-player">
         <video id="walkthrough" controls playsinline preload="none" poster="https://infaaa.github.io/AhaMetro/media/transformer-poster.jpg?v=2" aria-labelledby="film-caption" data-current="transformer" data-film-revision="2">
           <source src="https://infaaa.github.io/AhaMetro/media/transformer.mp4?v=2" type="video/mp4">
           <track kind="captions" srclang="zh" label="简体中文" src="https://infaaa.github.io/AhaMetro/media/transformer-zh.vtt?v=2">
@@ -187,6 +230,23 @@
           <a id="film-download" href="https://infaaa.github.io/AhaMetro/media/transformer.mp4?v=2" download class="source"><span data-zh="下载 MP4">Download MP4</span><svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
         </figcaption>
       </figure>
+      <article class="demo-guide" id="bvsr-guide" aria-labelledby="bvsr-guide-title" data-case="bvsr" hidden>
+        <p class="paper-author" data-zh="BVSR · 互动导读">BVSR · Interactive guide</p>
+        <h3 id="bvsr-guide-title" data-zh="哪些信息应该在哪一步给？">Who gets to see what?</h3>
+        <details class="route-details">
+          <summary data-zh="查看提案模型得到的线索">See what the proposer gets</summary>
+          <p data-zh="模型拿到简短的任务描述，先提出一批想法。表 1 比较了同一提示下，任务线索给得少或给得全时，提案有何变化。">The model proposes ideas from a short task description. Table 1 compares proposals made with limited and full task details under the same prompting strategy.</p>
+          <a class="source" href="https://arxiv.org/html/2611.12184v1#S3.T1"><span data-zh="对照原文表 1">Compare Table 1</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        </details>
+        <details class="route-details">
+          <summary data-zh="揭开筛掉一半后的结果">Reveal what survived the cut</summary>
+          <p data-zh="排序器筛掉一半候选后，按实测效用排在原候选前 5% 的提案中，仍有 82% 留在保留的那一半。">The ranker set aside half the candidates. Of the proposals originally in the top 5% by tested utility, 82% remained in the retained half.</p>
+        </details>
+        <div class="panel-links">
+          <a class="text-link" href="https://infaaa.github.io/AhaMetro/maps/bvsr.html?lang=en&amp;view=history#node=bvsr" data-paper-link="bvsr" data-route="&amp;view=history#node=bvsr"><span data-zh="打开 BVSR 证据卡">Open the BVSR evidence card</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="source" href="https://arxiv.org/html/2611.12184v1#S4.F3"><span data-zh="核对原文图 3">Check Figure 3 in the paper</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </article>
     </section>
 
     <section id="install" class="band" tabindex="-1" aria-labelledby="install-title">
@@ -215,7 +275,7 @@
         </div>
       </div>
     </section>
-    <p class="signoff" data-zh="这个小项目是做着玩的。本来只想看懂一篇 2017 年的论文，读到最后，桌上多了一篇 1997 年的。我还挺喜欢这种感觉。">I built this for fun. I still like opening a paper from 2017 and ending up with one from 1997 on my desk.</p>
+    <p class="signoff" data-zh="这个小项目是做着玩的。我喜欢再翻回起点那篇论文时，手边多了一个想试的实验。">I built this for fun. I like coming back to the paper I started with and finding one more experiment I’d like to try.</p>
   </main>
   <footer class="footer">
     <div class="wrap">
@@ -262,32 +322,55 @@
       }));
       const papers = {
         transformer: { name: "Transformer", url: "https://arxiv.org/abs/1706.03762" },
-        resnet: { name: "ResNet", url: "https://arxiv.org/abs/1512.03385" }
+        resnet: { name: "ResNet", url: "https://arxiv.org/abs/1512.03385" },
+        bvsr: { name: "BVSR", url: "https://arxiv.org/abs/2611.12184" }
       };
       const languages = all("[data-language]");
       const choices = all("[data-choose]");
       const mapLinks = all("[data-paper-link]");
       const modes = all('input[name="mode"]');
       const navLinks = all(".nav a");
+      for (const link of navLinks) link.dataset.section = link.hash.slice(1);
+      const caseContent = all("[data-case]");
+      const localFile = location.protocol === "file:";
+      const sectionLinks = all("a[href^='#']").map(link => ({ link, section: link.getAttribute("href").slice(1) }));
+      const tabLayout = window.matchMedia("(min-width: 841px)");
+      function setTabOrientation() {
+        byId("try").querySelector("[role='tablist']").setAttribute("aria-orientation", tabLayout.matches ? "vertical" : "horizontal");
+      }
+      setTabOrientation();
+      tabLayout.addEventListener("change", setTabOrientation);
       let state;
 
       function readState() {
-        const parameters = new URLSearchParams(location.search);
-        const selectedLanguage = parameters.get("lang");
+        const url = new URL(location.href);
+        const hash = url.hash.slice(1);
+        const fields = hash.includes("=") ? new URLSearchParams(hash) : null;
+        const value = key => fields?.get(key) ?? url.searchParams.get(key);
+        const language = value("lang");
+        const paper = value("paper");
         return {
-          language: ["en", "zh"].includes(selectedLanguage) ? selectedLanguage : document.documentElement.dataset.defaultLang,
-          paper: parameters.get("paper") === "resnet" ? "resnet" : "transformer",
-          mode: parameters.get("mode") === "discussion" ? "discussion" : "solo"
+          language: ["en", "zh"].includes(language) ? language : document.documentElement.dataset.defaultLang,
+          paper: Object.hasOwn(papers, paper) ? paper : "transformer",
+          mode: value("mode") === "discussion" ? "discussion" : "solo",
+          section: fields ? fields.get("section") || "" : hash
         };
       }
 
-      function pageUrl(language, paper, hash, mode = state.mode) {
+      function pageUrl(language, paper, section, mode = state.mode) {
         const url = new URL(location.href);
-        url.searchParams.set("lang", language);
-        url.searchParams.set("paper", paper);
-        if (mode === "discussion") url.searchParams.set("mode", mode);
-        else url.searchParams.delete("mode");
-        url.hash = hash;
+        if (localFile) {
+          // A local document can update its fragment without reloading the player.
+          const fields = new URLSearchParams({lang: language, paper, mode});
+          if (section) fields.set("section", section);
+          url.hash = fields.toString();
+        } else {
+          url.searchParams.set("lang", language);
+          url.searchParams.set("paper", paper);
+          if (mode === "discussion") url.searchParams.set("mode", mode);
+          else url.searchParams.delete("mode");
+          url.hash = section;
+        }
         return url.href;
       }
 
@@ -297,34 +380,44 @@
 
       function updateNavigation() {
         for (const link of languages) {
-          link.href = pageUrl(link.dataset.language, state.paper, location.hash);
+          link.href = pageUrl(link.dataset.language, state.paper, state.section);
           if (link.dataset.language === state.language) link.setAttribute("aria-current", "true");
           else link.removeAttribute("aria-current");
         }
         for (const link of choices) {
           const paper = link.dataset.choose;
           const chosen = paper === state.paper;
-          link.href = pageUrl(state.language, paper, "#try");
+          link.href = pageUrl(state.language, paper, "try");
           link.setAttribute("aria-selected", String(chosen));
           link.tabIndex = chosen ? 0 : -1;
-          byId("panel-" + paper).hidden = !chosen;
-          byId("time-" + paper).hidden = !chosen;
+        }
+        for (const part of caseContent) part.hidden = part.dataset.case !== state.paper;
+        if (localFile) {
+          for (const {link, section} of sectionLinks) link.href = pageUrl(state.language, state.paper, section);
         }
         for (const link of mapLinks) {
           link.setAttribute("href", mapUrl(link.dataset.paperLink) + (link.dataset.route || ""));
         }
-        if (location.hash === "#time") byId("time").open = true;
-        const activeSection = ["#ride", "#time"].includes(location.hash) ? "#try" : location.hash;
+        if (state.section === "time") byId("time").open = true;
+        const activeSection = ["ride", "time"].includes(state.section) ? "try" : state.section;
         for (const link of navLinks) {
-          if (link.hash === activeSection) link.setAttribute("aria-current", "location");
+          if (link.dataset.section === activeSection) link.setAttribute("aria-current", "location");
           else link.removeAttribute("aria-current");
         }
       }
 
       function selectRecording() {
         const paper = state.paper;
-        const prefix = asset("media/" + paper);
         const video = byId("walkthrough");
+        const player = byId("film-player");
+        byId("film-choice").value = paper;
+        if (paper === "bvsr") {
+          if (!player.hidden) video.pause();
+          player.hidden = true;
+          return;
+        }
+        player.hidden = false;
+        const prefix = asset("media/" + paper);
         const file = suffix => prefix + suffix + "?v=" + video.dataset.filmRevision;
         const switching = video.dataset.current !== paper;
         if (switching) {
@@ -346,7 +439,6 @@
           }
           video.dataset.captionLanguage = state.language;
         }
-        byId("film-choice").value = paper;
         byId("film-fallback").href = file(".mp4");
         byId("film-download").href = file(".mp4");
         byId("film-caption").textContent = papers[paper].name +
@@ -354,6 +446,7 @@
       }
 
       function render() {
+        const previousFocus = document.activeElement;
         state = readState();
         const english = state.language === "en";
         document.documentElement.lang = english ? "en" : "zh-CN";
@@ -365,13 +458,19 @@
         byId("prompt-title").textContent = english ? "Try it with " + paper.name : "用 " + paper.name + " 试一句";
         let prompt = (english ? "Use $aha-metro to read " : "用 $aha-metro 读 ") + paper.url;
         if (state.mode === "discussion") prompt += english
-          ? "\nHave the available agents check the primary sources independently, reconcile their findings, and make one map together."
-          : "\n请让可用的 Agent 独立核查原文，对照各自的发现，再合成一张图。";
+          ? "\nHave the available agents independently check the earlier work and propose a test of an open question. Compare their evidence and draw one map."
+          : "\n请让可用的 Agent 各自查证前人的工作，并为一个开放问题设计实验。对照证据，再合成一张图。";
         byId("prompt-text").textContent = prompt;
         for (const mode of modes) mode.checked = mode.value === state.mode;
         byId("copy-status").textContent = "";
         selectRecording();
         updateNavigation();
+        if (previousFocus?.closest("[hidden]")) {
+          const target = previousFocus.closest("#watch") ? byId("film-choice") : byId("tab-" + state.paper);
+          target.focus({ preventScroll: true });
+        } else if (previousFocus?.dataset.language === state.language) {
+          languages.find(link => link.dataset.language !== state.language).focus({ preventScroll: true });
+        }
       }
 
       function ordinaryClick(event) {
@@ -382,12 +481,7 @@
         if (!ordinaryClick(event)) return;
         const destination = event.currentTarget.href;
         event.preventDefault();
-        const languageChange = event.currentTarget.hasAttribute("data-language");
         navigate(destination);
-        if (languageChange) {
-          const switchLink = languages.find(link => link.dataset.language !== state.language);
-          if (switchLink) switchLink.focus({ preventScroll: true });
-        }
       }
 
       function navigate(destination) {
@@ -401,12 +495,29 @@
         render();
       }
 
+      function scrollToSection(focus = false) {
+        const target = byId(state.section);
+        if (!target) return;
+        target.scrollIntoView({ block: "start" });
+        if (focus) target.focus({ preventScroll: true });
+      }
+
       for (const link of [...languages, ...choices]) link.addEventListener("click", changePage);
+      if (localFile) {
+        for (const {link} of sectionLinks) {
+          link.addEventListener("click", event => {
+            if (!ordinaryClick(event)) return;
+            event.preventDefault();
+            navigate(link.href);
+            scrollToSection(true);
+          });
+        }
+      }
       byId("film-choice").addEventListener("change", event => {
-        navigate(pageUrl(state.language, event.target.value, "#watch"));
+        navigate(pageUrl(state.language, event.target.value, "watch"));
       });
       for (const mode of modes) {
-        mode.addEventListener("change", () => navigate(pageUrl(state.language, state.paper, "#install", mode.value)));
+        mode.addEventListener("change", () => navigate(pageUrl(state.language, state.paper, "install", mode.value)));
       }
       for (const link of choices) {
         link.addEventListener("keydown", event => {
@@ -418,6 +529,8 @@
           const current = choices.indexOf(link);
           const destinations = {
             ArrowRight: (current + 1) % choices.length,
+            ArrowDown: (current + 1) % choices.length,
+            ArrowUp: (current + choices.length - 1) % choices.length,
             ArrowLeft: (current + choices.length - 1) % choices.length,
             Home: 0, End: choices.length - 1
           };
@@ -428,9 +541,13 @@
           next.click();
         });
       }
-      window.addEventListener("popstate", render);
-      window.addEventListener("hashchange", updateNavigation);
-      window.addEventListener("pageshow", render);
+      function restorePage() {
+        render();
+        if (localFile && location.hash.includes("=")) scrollToSection();
+      }
+      window.addEventListener("popstate", restorePage);
+      window.addEventListener("hashchange", restorePage);
+      window.addEventListener("pageshow", restorePage);
 
       function selectPrompt() {
         const prompt = byId("prompt-text");

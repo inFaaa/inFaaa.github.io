@@ -53,6 +53,10 @@
   <main id="main" class="wrap" tabindex="-1">
     <section class="hero" aria-labelledby="title">
       <div>
+        <figure class="opening-quote">
+          <blockquote lang="en" cite="https://perceiving-systems.blog/en/post/novelty-in-science">“Imagine the darkness before the spark.”</blockquote>
+          <figcaption>Michael J. Black, <a href="https://perceiving-systems.blog/en/post/novelty-in-science"><cite>Novelty in Science</cite></a> (2022)</figcaption>
+        </figure>
         <h1 id="title" data-zh="下一站，1997">Next stop, 1997</h1>
         <p class="hero-lede" data-zh="读 2017 年的 Transformer，我顺着引用翻到了 1997 年的 LSTM。给 AhaMetro 一篇论文，沿着它画的地铁图，看看几条线为什么偏偏在那一年交会，今天又能从哪儿换乘。">I followed the references from the 2017 Transformer paper back to LSTM in 1997. Give AhaMetro a paper and explore its subway map. Why did those ideas meet when they did? Where can we take them today?</p>
         <a class="text-link station-call" href="#origins"><span data-zh="为什么从 LSTM 出发？">Why start with LSTM?</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -72,7 +76,7 @@
           </svg>
         </a>
         <a href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en&amp;overview=1" class="route-peek r-route" data-paper-link="resnet" data-route="&amp;overview=1" aria-label="View the full ResNet route" data-aria-zh="看 ResNet 全线">
-          <div class="peek-head"><h2>ResNet <small>arXiv 2015 · CVPR 2016</small></h2><span class="peek-open"><span data-zh="看全线">View full route</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></div>
+          <div class="peek-head"><h2>ResNet <small>CVPR 2016</small></h2><span class="peek-open"><span data-zh="看全线">View full route</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></div>
           <svg class="mini-route" viewBox="0 0 385 53" aria-hidden="true">
             <path d="M19 10h88q5 0 9 4l10 10q4 4 10 4h98q5 0 9-4l10-10q4-4 10-4h102"/>
             <circle cx="26" cy="10" r="4.6"/><circle cx="184" cy="28" r="4.6"/><circle cx="358" cy="10" r="4.6"/>
@@ -109,7 +113,7 @@
           </div>
         </article>
         <article class="paper-panel" id="panel-resnet" role="tabpanel" aria-labelledby="tab-resnet" tabindex="0" hidden>
-          <p class="paper-author" data-zh="He 等 · 2015 年预印本，CVPR 2016">He et al. · 2015 preprint, CVPR 2016</p>
+          <p class="paper-author" data-zh="He 等 · CVPR 2016">He et al. · CVPR 2016</p>
           <h3 data-zh="同一批训练图像，为什么 56 层比 20 层错得更多？">Why did 56 layers make more mistakes than 20 on the same training images?</h3>
           <p class="description" data-zh="这是作者在 CIFAR-10 上发现的现象。ResNet 让输入可以走捷径，每组卷积只需学一个修正。先看训练误差能否降下来，再沿另一条问题线看它对新图像分得准不准。">The authors saw this happen on CIFAR-10. They gave the input a shortcut, so each block could learn a correction. Follow the training curves first. A second line asks how well the deeper network classifies new images.</p>
           <div class="panel-links">

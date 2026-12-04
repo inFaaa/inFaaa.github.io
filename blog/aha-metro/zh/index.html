@@ -59,17 +59,19 @@
       </div>
 
       <figure class="hero-figure">
-        <a href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=zh&amp;view=atlas" class="route-peek t-route" data-paper-link="transformer" data-route="&amp;view=atlas" aria-label="看 Transformer 全线" data-aria-zh="看 Transformer 全线" data-aria-en="View the full Transformer route">
+        <a href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=zh&amp;overview=1" class="route-peek t-route" data-paper-link="transformer" data-route="&amp;overview=1" aria-label="看 Transformer 全线" data-aria-zh="看 Transformer 全线" data-aria-en="View the full Transformer route">
           <div class="peek-head"><h2>Transformer <small>NeurIPS 2017</small></h2><span class="peek-open"><span data-zh="看全线" data-en="View full route">看全线</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></div>
           <svg class="mini-route" viewBox="0 0 385 53" aria-hidden="true">
-            <path d="M19 25h86q5 0 9-4l9-9q4-4 10-4h98q5 0 9 4l10 10q4 4 10 4h105"/>
-            <circle cx="26" cy="25" r="4.6"/><circle cx="184" cy="8" r="4.6"/><circle cx="358" cy="26" r="4.6"/>
-            <text x="19" y="47" data-zh="编码器与解码器" data-en="Encoder–decoder">编码器与解码器</text>
-            <text x="184" y="33" text-anchor="middle" data-zh="注意力对齐" data-en="Attention">注意力对齐</text>
-            <text x="365" y="47" text-anchor="end" data-zh="自注意力" data-en="Self-attention">自注意力</text>
+            <path d="M20 24h85"/>
+            <g style="--track:#126c58"><path d="M105 24c34 0 39-15 74-15h49"/><circle cx="228" cy="9" r="4.2"/></g>
+            <g style="--track:#66529d"><path d="M105 24c34 0 39 16 74 16h49"/><circle cx="228" cy="40" r="4.2"/></g>
+            <circle cx="105" cy="24" r="5.2"/>
+            <text x="19" y="47">Transformer</text>
+            <text x="240" y="14">Longformer</text>
+            <text x="240" y="45">FlashAttention</text>
           </svg>
         </a>
-        <a href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=zh&amp;view=atlas" class="route-peek r-route" data-paper-link="resnet" data-route="&amp;view=atlas" aria-label="看 ResNet 全线" data-aria-zh="看 ResNet 全线" data-aria-en="View the full ResNet route">
+        <a href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=zh&amp;overview=1" class="route-peek r-route" data-paper-link="resnet" data-route="&amp;overview=1" aria-label="看 ResNet 全线" data-aria-zh="看 ResNet 全线" data-aria-en="View the full ResNet route">
           <div class="peek-head"><h2>ResNet <small>arXiv 2015 · CVPR 2016</small></h2><span class="peek-open"><span data-zh="看全线" data-en="View full route">看全线</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span></div>
           <svg class="mini-route" viewBox="0 0 385 53" aria-hidden="true">
             <path d="M19 10h88q5 0 9 4l10 10q4 4 10 4h98q5 0 9-4l10-10q4-4 10-4h102"/>
@@ -99,19 +101,19 @@
         </div>
         <article class="paper-panel" id="panel-transformer" role="tabpanel" aria-labelledby="tab-transformer" tabindex="0">
           <p class="paper-author" data-zh="Vaswani 等 · 2017" data-en="Vaswani et al. · 2017">Vaswani 等 · 2017</p>
-          <h3 data-zh="翻译模型训练时，为什么不必逐词传递状态？" data-en="How can a translation model train without recurrence?">翻译模型训练时，为什么不必逐词传递状态？</h3>
-          <p class="description" data-zh="自注意力让编码器能在一层里同时处理各个词。把一句话换成一份长文档，又有了一个问题。注意力矩阵还能放进显存吗？" data-en="Self-attention lets an encoder process words in parallel within a layer. Trade the sentence for a long document and another question comes up. Will the attention matrix fit in GPU memory?">自注意力让编码器能在一层里同时处理各个词。把一句话换成一份长文档，又有了一个问题。注意力矩阵还能放进显存吗？</p>
+          <h3 data-zh="一句话里的词并行参与训练，还能译得好吗？" data-en="Can a model train on the words in parallel and still translate well?">一句话里的词并行参与训练，还能译得好吗？</h3>
+          <p class="description" data-zh="2017 年，作者在英德、英法翻译上检验了这个想法。后来有人想把整篇文档送进模型，注意力的显存开销就成了问题。沿绿线看 Longformer 怎样少算词对，沿紫线看 FlashAttention 怎样保留精确结果、少读写显存。" data-en="In 2017 the authors tested this idea on English-to-German and English-to-French translation. Later, fitting whole documents into GPU memory raised another question. The green line shows which word pairs Longformer skips. The violet line shows how FlashAttention keeps exact attention and moves less data.">2017 年，作者在英德、英法翻译上检验了这个想法。后来有人想把整篇文档送进模型，注意力的显存开销就成了问题。沿绿线看 Longformer 怎样少算词对，沿紫线看 FlashAttention 怎样保留精确结果、少读写显存。</p>
           <div class="panel-links">
-            <a class="action primary" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=zh&amp;view=atlas" data-paper-link="transformer" data-route="&amp;view=atlas"><span data-zh="打开 Transformer 地图" data-en="Open the Transformer map">打开 Transformer 地图</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="action primary" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=zh&amp;overview=1" data-paper-link="transformer" data-route="&amp;overview=1"><span data-zh="打开 Transformer 地图" data-en="Open the Transformer map">打开 Transformer 地图</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="text-link" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=zh&amp;question=memory&amp;change=2026-12-04~cuda&amp;by=method" data-paper-link="transformer" data-route="&amp;question=memory&amp;change=2026-12-04~cuda&amp;by=method"><span data-zh="试试一个关于显存的设想" data-en="A proposed GPU memory experiment">试试一个关于显存的设想</span></a>
           </div>
         </article>
         <article class="paper-panel" id="panel-resnet" role="tabpanel" aria-labelledby="tab-resnet" tabindex="0" hidden>
           <p class="paper-author" data-zh="He 等 · 2015 年预印本，CVPR 2016" data-en="He et al. · 2015 preprint, CVPR 2016">He 等 · 2015 年预印本，CVPR 2016</p>
-          <h3 data-zh="为什么网络更深，训练误差却更高？" data-en="Why did adding layers raise the training error?">为什么网络更深，训练误差却更高？</h3>
-          <p class="description" data-zh="捷径把输入直接送到块的另一端。后来的随机深度网络在训练时随机跳过一些残差分支，这对没见过的图像有用吗？" data-en="A shortcut carries the input around a block. Stochastic depth later used that path to skip some residual branches during training. Did it help on images the network had never seen?">捷径把输入直接送到块的另一端。后来的随机深度网络在训练时随机跳过一些残差分支，这对没见过的图像有用吗？</p>
+          <h3 data-zh="同一批训练图像，为什么 56 层比 20 层错得更多？" data-en="Why did 56 layers make more mistakes than 20 on the same training images?">同一批训练图像，为什么 56 层比 20 层错得更多？</h3>
+          <p class="description" data-zh="这是作者在 CIFAR-10 上发现的现象。ResNet 让输入可以走捷径，每组卷积只需学一个修正。先看训练误差能否降下来，再沿另一条问题线看它对新图像分得准不准。" data-en="The authors saw this happen on CIFAR-10. They gave the input a shortcut, so each block could learn a correction. Follow the training curves first. A second line asks how well the deeper network classifies new images.">这是作者在 CIFAR-10 上发现的现象。ResNet 让输入可以走捷径，每组卷积只需学一个修正。先看训练误差能否降下来，再沿另一条问题线看它对新图像分得准不准。</p>
           <div class="panel-links">
-            <a class="action primary" href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=zh&amp;view=atlas" data-paper-link="resnet" data-route="&amp;view=atlas"><span data-zh="打开 ResNet 地图" data-en="Open the ResNet map">打开 ResNet 地图</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="action primary" href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=zh&amp;overview=1" data-paper-link="resnet" data-route="&amp;overview=1"><span data-zh="打开 ResNet 地图" data-en="Open the ResNet map">打开 ResNet 地图</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="text-link" href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=zh&amp;question=generalize&amp;change=2016-03-30~stoch&amp;by=method" data-paper-link="resnet" data-route="&amp;question=generalize&amp;change=2016-03-30~stoch&amp;by=method"><span data-zh="看看随机深度的实验结果" data-en="Follow the stochastic depth result">看看随机深度的实验结果</span></a>
           </div>
         </article>

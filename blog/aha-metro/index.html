@@ -17,7 +17,13 @@
   <link rel="alternate" hreflang="zh-CN" href="https://infaaa.github.io/blog/aha-metro/zh/">
   <link rel="alternate" hreflang="x-default" href="https://infaaa.github.io/AhaMetro/">
   <link rel="icon" type="image/svg+xml" href="https://infaaa.github.io/AhaMetro/media/aha-metro.svg">
-  <link rel="stylesheet" href="https://infaaa.github.io/AhaMetro/showcase.css">
+  <link rel="stylesheet" href="https://infaaa.github.io/AhaMetro/showcase.css?v=ab24a02c0963">
+  <style>
+    /* Keep the choices in separate rows, including while an older site theme is cached. */
+    #paper-choices { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    #paper-choices > a { display: grid; grid-template-columns: minmax(0, 1fr) 64px; min-width: 0; }
+    #paper-choices .ticket-rail svg { width: 100%; height: auto; }
+  </style>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -58,28 +64,23 @@
           <blockquote lang="en" cite="https://perceiving-systems.blog/en/post/novelty-in-science">“Imagine the darkness before the spark.”</blockquote>
           <figcaption>Michael J. Black, <a href="https://perceiving-systems.blog/en/post/novelty-in-science"><cite>Novelty in Science</cite></a> (2022)</figcaption>
         </figure>
-        <p class="hero-lede" data-case="transformer" data-zh="读 2017 年的 Transformer 时，我顺着引用往回找，想看看更早的模型靠什么记住句首。下一站，1997 年的 LSTM。再从 Transformer 往前走，FlashAttention 用更少的显存读写算出了同样的注意力。今天让编程 Agent 来写这段计算，还能再省几趟吗？">I started with the 2017 Transformer paper. I followed the citations back to see how earlier models remembered the start of a sentence. Next stop, LSTM in 1997. Going forward from Transformer took me to FlashAttention. It computes the same attention with fewer trips to GPU memory. Could a coding agent save a few more trips today?</p>
-        <p class="hero-lede" data-case="resnet" hidden data-zh="读 ResNet 时，我想知道普通网络多加了 36 层，为什么连训练集都学得更差。我往回翻，看到了 VGG 的小卷积核。再从 ResNet 往前看，如果今天让 Agent 选哪些层加捷径，换一批图像，它选的位置还管用吗？">Reading ResNet, I wondered why a plain network fit its training data worse with 36 extra layers. Looking back took me to VGG’s small filters. Looking forward from ResNet, I have a question. If an agent picks which layers get shortcuts, will its choices work on a second set of images?</p>
-        <p class="hero-lede" data-case="bvsr" hidden data-zh="BVSR 让我翻到了 1960 年。Campbell 把想出点子和挑出好点子分开。到了 2026 年，BVSR 能让 Agent 把点子写成程序，再用实验结果学着挑。顺着 BVSR 往前看，我想试一道从没做过的题：手上还没有实验记录，它会先挑哪个点子？">BVSR took me back to 1960, when Campbell treated coming up with ideas and choosing among them as two different jobs. By 2026, agents could turn ideas into programs. BVSR learned which ones to try from past experiments. Looking ahead from BVSR, I wonder which idea it would pick on a task no one has tried yet.</p>
+        <p class="hero-lede" data-zh="读到一项有意思的工作，我总想翻翻旧论文。几十年前，会不会就有人想过类似的办法，只是当时还缺了什么，没能做成？我想知道作者是怎么想到这一步的，又有哪些条件恰好在那几年成熟。再往前看，这个想法能和哪条研究线接上，让机器做成一件今天还做不到的事？">When I read a paper that surprises me, I like to look through older work. Did someone have a similar idea decades ago? What was missing then? I want to know what led the authors to their idea and what finally made it possible. Then I look ahead. What could a machine learn to do if this idea met another line of research?</p>
       </div>
 
       <div class="hero-cases" id="try" tabindex="-1">
         <h2 id="try-title" class="picker-title" data-zh="选一篇作为起点">Choose a starting paper</h2>
-        <div class="hero-figure paper-tabs" role="tablist" aria-labelledby="try-title">
+        <div id="paper-choices" role="tablist" aria-orientation="vertical" aria-labelledby="try-title">
           <a id="tab-transformer" class="route-peek t-route" role="tab" aria-controls="panel-transformer" aria-selected="true" data-choose="transformer" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&amp;overview=1">
             <span class="peek-head"><strong class="case-name">Transformer</strong><small data-zh="NeurIPS 2017">NeurIPS 2017</small></span>
             <span class="ticket-rail" aria-hidden="true"><svg viewBox="0 0 80 16"><path d="M5 8h34"/><path d="M39 8h35" stroke-dasharray="3 4"/><circle cx="5" cy="8" r="3"/><circle class="seed-pin" cx="39" cy="8" r="4.5"/><path class="proposal-pin" d="M74 3.6 78.4 8 74 12.4 69.6 8Z"/></svg></span>
-            <span class="ticket-stops" aria-hidden="true"><span data-zh="LSTM 门控">LSTM gates</span><span data-zh="注意力内核">Attention kernels</span></span>
           </a>
           <a id="tab-resnet" class="route-peek r-route" role="tab" aria-controls="panel-resnet" aria-selected="false" data-choose="resnet" href="https://infaaa.github.io/AhaMetro/maps/resnet.html?lang=en&amp;overview=1">
             <span class="peek-head"><strong class="case-name">ResNet</strong><small data-zh="CVPR 2016">CVPR 2016</small></span>
             <span class="ticket-rail" aria-hidden="true"><svg viewBox="0 0 80 16"><path d="M5 8h34M14 8V3h16v5"/><path d="M39 8h35" stroke-dasharray="3 4"/><circle cx="5" cy="8" r="3"/><circle class="seed-pin" cx="39" cy="8" r="4.5"/><path class="proposal-pin" d="M74 3.6 78.4 8 74 12.4 69.6 8Z"/></svg></span>
-            <span class="ticket-stops" aria-hidden="true"><span data-zh="VGG 小卷积">VGG filters</span><span data-zh="捷径布局">Shortcut layouts</span></span>
           </a>
           <a id="tab-bvsr" class="route-peek b-route" role="tab" aria-controls="panel-bvsr" aria-selected="false" data-choose="bvsr" href="https://infaaa.github.io/AhaMetro/maps/bvsr.html?lang=en&amp;overview=1">
             <span class="peek-head"><strong class="case-name">BVSR</strong><small data-zh="2026 年预印本">2026 preprint</small></span>
             <span class="ticket-rail" aria-hidden="true"><svg viewBox="0 0 80 16"><path d="M5 8h9q4 0 7-4h6q4 0 7 4h5M14 8q4 0 7 4h6q4 0 7-4"/><path d="M39 8h35" stroke-dasharray="3 4"/><circle cx="5" cy="8" r="3"/><circle class="seed-pin" cx="39" cy="8" r="4.5"/><path class="proposal-pin" d="M74 3.6 78.4 8 74 12.4 69.6 8Z"/></svg></span>
-            <span class="ticket-stops" aria-hidden="true"><span data-zh="创造力理论">Creativity theory</span><span data-zh="新任务">New tasks</span></span>
           </a>
         </div>
         <div class="full-routes">
@@ -92,7 +93,7 @@
       <div class="hero-ride" id="ride" tabindex="-1">
         <article class="case-intro t-route" id="panel-transformer" role="tabpanel" aria-labelledby="tab-transformer" tabindex="0" data-case="transformer">
           <h2 class="case-subtitle" data-zh="下一站，1997 年。">Next stop, 1997.</h2>
-          <p class="case-story" data-zh="2017 年，翻译模型已经会用注意力对齐两种语言里的词，GPU 又能同时给许多词对打分。Transformer 用这些条件，把编码器里的逐词循环拿掉了。">By 2017, translation models could align words across languages, and GPUs could score many word pairs at once. Transformer put those pieces together and removed recurrence from its encoder.</p>
+          <p class="case-story" data-zh="我顺着 Transformer 的引用往回找，想看看更早的模型靠什么记住句首。这条线通到 LSTM。再从 Transformer 往前走，FlashAttention 用更少的显存读写算出了同样的注意力。今天让编程 Agent 来写这段计算，还能再省几趟吗？">I followed the citations back from Transformer to see how earlier models remembered the start of a sentence. That took me to LSTM. Going forward from Transformer took me to FlashAttention. It computes the same attention with fewer trips to GPU memory. Could a coding agent save a few more trips today?</p>
           <div class="case-directions">
             <a class="direction-link" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en&amp;view=history#edge=lstm-cho" data-paper-link="transformer" data-route="&amp;view=history#edge=lstm-cho"><span class="direction-label" data-zh="往回看">Look back</span><span data-zh="顺着 Cho 的引用读 LSTM">Follow Cho’s citation to LSTM</span></a>
             <a class="direction-link" href="https://infaaa.github.io/AhaMetro/maps/transformer.html?lang=en#future=today&amp;branch=kernel" data-paper-link="transformer" data-route="#future=today&amp;branch=kernel"><span class="direction-label" data-zh="向前试 · 设想">Try next · Proposal</span><span data-zh="试写长文翻译的注意力内核">Test a kernel for long translations</span></a>
@@ -334,12 +335,6 @@
       const caseContent = all("[data-case]");
       const localFile = location.protocol === "file:";
       const sectionLinks = all("a[href^='#']").map(link => ({ link, section: link.getAttribute("href").slice(1) }));
-      const tabLayout = window.matchMedia("(min-width: 841px)");
-      function setTabOrientation() {
-        byId("try").querySelector("[role='tablist']").setAttribute("aria-orientation", tabLayout.matches ? "vertical" : "horizontal");
-      }
-      setTabOrientation();
-      tabLayout.addEventListener("change", setTabOrientation);
       let state;
 
       function readState() {

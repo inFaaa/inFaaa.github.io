@@ -1,13 +1,14 @@
-/* AtelierMind WebGL2 Real-Time Multi-Style 3D Gaussian Splatting Engine (60 FPS, zero dependencies).
- * Binary .am3d format:
- *   [0..3]   magic "AM3D"
- *   [4..7]   uint32 header_json_len (padded to 4-byte boundary)
- *   [8..8+L] UTF-8 JSON header: { count, styles:[{id,label_zh,label_en}], focal_ratio, center:[x,y,z], dist, min_z, max_z, aspect }
- *   then Float32Array positions (count * 3) — right-handed Y-up (+X right, +Y up, -Z forward)
- *   then Float32Array covA      (count * 3) — (c00, c01, c02)
- *   then Float32Array covB      (count * 3) — (c11, c12, c22)
- *   then Uint8Array   opacity   (count)     — 0..255
- *   then for each style k: Uint8Array rgb_k (count * 3) — 0..255 sRGB
+/* AtelierMind WebGL2 Real-Time Multi-Style 3D Gaussian Splatting & 360° World Engine (60 FPS, zero dependencies).
+ * Supports:
+ *  - Binary .am3d multi-style 3DGS playback with 16-bit log-depth counting sort
+ *  - 3D Spatial Style Portal (world-anchored vertical split plane across 3D volume)
+ *  - 3D Depth-Split Genre Blending (near depth = Style A, far depth = Style B)
+ *  - 3D Exploded Depth Layers (projective-ray-invariant 4-strata diorama separation)
+ *  - Living 3D Canvas (water ripples & sky brushstroke breathing)
+ *  - One-Click Fly-Into-Painting Cinematic Tour
+ *  - Continuous Multi-Stop Timeline Scrubbing (24h sun progression)
+ *  - Smooth Camera Glide (Dual-Easel 3D walk between Monet and Renoir)
+ *  - AtelierPano360Viewer: True 360° seamless spherical panorama viewer with live style morph, portal split, living ripples & WebXR VR
  */
 (function (global) {
   'use strict';
@@ -30,12 +31,56 @@
   uniform float uMix;
   uniform float uScaleMul;
 
+  // Advanced 6-play uniforms
+  uniform int uBlendMode;       // 0 = smooth mix, 1 = 3D spatial portal, 2 = 3D depth split
+  uniform float uSplitPos;      // 0..1 portal horizontal cut or depth cut
+  uniform float uTanHalfX;      // tan(fovX / 2) for scale-invariant 3D ray portal
+  uniform vec2 uLogZRange;      // (logZ_p08, logZ_p92) for normalized depth 0..1
+  uniform float uExplode;       // 0..1 3D exploded depth strata
+  uniform float uLiving;        // 0..1 water ripples & sky brushstroke breathing
+  uniform float uTime;          // elapsed seconds
+
   out vec2 vLocal;
   out vec3 vColor;
   out float vAlpha;
 
   void main() {
-    vec4 cam = uView * vec4(aPos, 1.0);
+    float origDepth = max(0.12, -aPos.z);
+    float normD = clamp((log(origDepth) - uLogZRange.x) / max(0.08, uLogZRange.y - uLogZRange.x), 0.0, 1.0);
+    float rayX = aPos.x / origDepth;
+    float rayY = aPos.y / origDepth;
+
+    // 1. Projective-ray-invariant 3D Exploded Depth Strata (0 distortion head-on, jaw-dropping diorama when orbiting!)
+    float depthScale = 1.0;
+    if (uExplode > 0.001) {
+      float stratum = floor(min(3.999, normD * 4.0)) / 3.0;
+      float strataSmooth = mix(normD, stratum, 0.68);
+      depthScale = max(0.55, 1.0 + uExplode * (strataSmooth - 0.25) * 1.45);
+    }
+
+    vec3 wPos = aPos * depthScale;
+    float breathe = 1.0;
+
+    // 2. Living 3D Canvas: gentle water ripple below horizon + slow painterly sky swirl above horizon
+    if (uLiving > 0.001) {
+      float dCur = origDepth * depthScale;
+      float waterMask = smoothstep(0.04, -0.10, rayY);
+      float skyMask = smoothstep(-0.04, 0.14, rayY);
+
+      float wRipX = sin(rayX * 26.0 + uTime * 2.1 + normD * 14.0) * cos(rayY * 18.0 - uTime * 1.45);
+      float wRipY = cos(rayX * 19.0 - uTime * 1.65 + normD * 10.0);
+      wPos.x += uLiving * waterMask * wRipX * 0.0046 * dCur;
+      wPos.y += uLiving * waterMask * wRipY * 0.0020 * dCur;
+
+      float sSwirlX = cos(rayX * 7.5 + rayY * 5.0 + uTime * 0.85);
+      float sSwirlY = sin(rayY * 7.0 - rayX * 4.5 + uTime * 0.72);
+      wPos.x += uLiving * skyMask * sSwirlX * 0.0034 * dCur;
+      wPos.y += uLiving * skyMask * sSwirlY * 0.0028 * dCur;
+
+      breathe = 1.0 + uLiving * 0.055 * sin(uTime * 1.7 + rayX * 12.0 + rayY * 9.0 + normD * 6.0);
+    }
+
+    vec4 cam = uView * vec4(wPos, 1.0);
     if (cam.z > -0.08) {
       gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
       vAlpha = 0.0;
@@ -49,13 +94,14 @@
       return;
     }
     vec3 ndc = clip.xyz / clip.w;
-    if (abs(ndc.x) > 1.35 || abs(ndc.y) > 1.35 || ndc.z < -1.0 || ndc.z > 1.0) {
+    if (abs(ndc.x) > 1.38 || abs(ndc.y) > 1.38 || ndc.z < -1.0 || ndc.z > 1.0) {
       gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
       vAlpha = 0.0;
       return;
     }
 
-    float s2 = uScaleMul * uScaleMul;
+    float sc = uScaleMul * depthScale * breathe;
+    float s2 = sc * sc;
     mat3 Vrk = mat3(
       aCovA.x, aCovA.y, aCovA.z,
       aCovA.y, aCovB.x, aCovB.y,
@@ -63,8 +109,8 @@
     ) * s2;
 
     float d = -cam.z;
-    float limX = 1.3 * (0.5 * uViewport.x / uFocal.x);
-    float limY = 1.3 * (0.5 * uViewport.y / uFocal.y);
+    float limX = 1.32 * (0.5 * uViewport.x / uFocal.x);
+    float limY = 1.32 * (0.5 * uViewport.y / uFocal.y);
     float tx = clamp(cam.x / d, -limX, limX) * d;
     float ty = clamp(cam.y / d, -limY, limY) * d;
 
@@ -101,7 +147,28 @@
 
     gl_Position = vec4(ndc.xy + ndcOff, ndc.z, 1.0);
     vLocal = aQuad * 3.0;
-    vColor = mix(aColA, aColB, uMix);
+
+    // 3. Multi-Style Color Blend Modes
+    float m = uMix;
+    float rim = 0.0;
+    if (uBlendMode == 1) {
+      // 3D Spatial Portal slicing cleanly through world space
+      float splitRay = (uSplitPos * 2.0 - 1.0) * uTanHalfX * 0.90;
+      float soft = max(0.008, uTanHalfX * 0.015);
+      m = smoothstep(splitRay - soft, splitRay + soft, rayX);
+      rim = exp(-pow((rayX - splitRay) / (soft * 0.65), 2.0));
+    } else if (uBlendMode == 2) {
+      // 3D Depth-Split Genre Blend (foreground Style A -> background Style B)
+      float softD = 0.045;
+      m = smoothstep(uSplitPos - softD, uSplitPos + softD, normD);
+      rim = exp(-pow((normD - uSplitPos) / 0.020, 2.0));
+    }
+
+    vec3 col = mix(aColA, aColB, m);
+    if (rim > 0.03) {
+      col = mix(col, vec3(0.99, 0.91, 0.72), rim * 0.22);
+    }
+    vColor = col;
     vAlpha = aOpacity;
   }
   `;
@@ -124,6 +191,72 @@
   }
   `;
 
+  // Fullscreen Equirectangular 360° Spherical Shaders (zero pole-mesh seam artifacts!)
+  const PANO_VS = `#version 300 es
+  precision highp float;
+  out vec2 vNdc;
+  void main() {
+    vec2 p = vec2((gl_VertexID == 1) ? 3.0 : -1.0, (gl_VertexID == 2) ? 3.0 : -1.0);
+    vNdc = p;
+    gl_Position = vec4(p, 0.0, 1.0);
+  }
+  `;
+
+  const PANO_FS = `#version 300 es
+  precision highp float;
+
+  in vec2 vNdc;
+  uniform sampler2D uTexA;
+  uniform sampler2D uTexB;
+  uniform vec3 uCamRight;
+  uniform vec3 uCamUp;
+  uniform vec3 uCamFwd;
+  uniform float uTanX;
+  uniform float uTanY;
+  uniform float uMix;
+  uniform int uPortal;
+  uniform float uSplit;
+  uniform float uLiving;
+  uniform float uTime;
+
+  out vec4 outColor;
+
+  const float PI = 3.14159265359;
+
+  void main() {
+    vec3 dir = normalize(uCamRight * (vNdc.x * uTanX) + uCamUp * (vNdc.y * uTanY) + uCamFwd);
+    float lon = atan(dir.x, -dir.z);
+    float lat = asin(clamp(dir.y, -1.0, 1.0));
+    vec2 uv = vec2(lon / (2.0 * PI) + 0.5, 0.5 - lat / PI);
+
+    if (uLiving > 0.001) {
+      // Gentle living harbor ripples below horizon & subtle drifting atmospheric mist above
+      float waterMask = smoothstep(0.50, 0.56, uv.y) * smoothstep(0.96, 0.80, uv.y);
+      float skyMask = smoothstep(0.50, 0.40, uv.y) * smoothstep(0.04, 0.22, uv.y);
+      uv.x += uLiving * waterMask * 0.0022 * sin(uv.y * 140.0 + uTime * 2.4 + uv.x * 42.0);
+      uv.y += uLiving * waterMask * 0.0012 * cos(uv.x * 65.0 - uTime * 1.9);
+      uv.x += uLiving * skyMask * 0.0015 * sin(uv.y * 18.0 + uTime * 0.7);
+    }
+
+    vec3 cA = texture(uTexA, uv).rgb;
+    vec3 cB = texture(uTexB, uv).rgb;
+
+    float m = uMix;
+    float rim = 0.0;
+    if (uPortal == 1) {
+      float cut = uSplit * 2.0 - 1.0;
+      m = smoothstep(cut - 0.015, cut + 0.015, vNdc.x);
+      rim = exp(-pow((vNdc.x - cut) / 0.011, 2.0));
+    }
+
+    vec3 col = mix(cA, cB, m);
+    if (rim > 0.02) {
+      col = mix(col, vec3(0.99, 0.91, 0.72), rim * 0.45);
+    }
+    outColor = vec4(col, 1.0);
+  }
+  `;
+
   function compileShader(gl, type, src) {
     const s = gl.createShader(type);
     gl.shaderSource(s, src);
@@ -134,10 +267,10 @@
     return s;
   }
 
-  function createProgram(gl) {
+  function createProgram(gl, vsSrc, fsSrc) {
     const p = gl.createProgram();
-    gl.attachShader(p, compileShader(gl, gl.VERTEX_SHADER, VS_SRC));
-    gl.attachShader(p, compileShader(gl, gl.FRAGMENT_SHADER, FS_SRC));
+    gl.attachShader(p, compileShader(gl, gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(p, compileShader(gl, gl.FRAGMENT_SHADER, fsSrc));
     gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
       throw new Error('Program link error: ' + gl.getProgramInfoLog(p));
@@ -200,7 +333,24 @@
       styleColors.push(new Uint8Array(buf, off, n * 3));
       off += n * 3;
     }
-    return { meta, count: n, pos, covA, covB, opacity, styleColors };
+
+    // Compute robust log-depth quantiles (p08..p92) for scale-invariant depth split & exploded layers
+    const step = Math.max(1, Math.floor(n / 16000));
+    const sampleLogs = [];
+    for (let i = 0; i < n; i += step) {
+      const z = -pos[i * 3 + 2];
+      if (z > 0.12 && z < 800.0) sampleLogs.push(Math.log(z));
+    }
+    sampleLogs.sort((a, b) => a - b);
+    const m = sampleLogs.length || 1;
+    const logZMin = sampleLogs[Math.floor(m * 0.08)] ?? 0.0;
+    const logZMax = sampleLogs[Math.min(m - 1, Math.floor(m * 0.92))] ?? 2.5;
+
+    return { meta, count: n, pos, covA, covB, opacity, styleColors, logZMin, logZMax };
+  }
+
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   }
 
   class AtelierSplatViewer {
@@ -210,18 +360,24 @@
       const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
       if (!gl) throw new Error('WebGL2 is required for real-time 3D Gaussian Splatting');
       this.gl = gl;
-      this.prog = createProgram(gl);
+      this.prog = createProgram(gl, VS_SRC, FS_SRC);
       this.uView = gl.getUniformLocation(this.prog, 'uView');
       this.uProj = gl.getUniformLocation(this.prog, 'uProj');
       this.uViewport = gl.getUniformLocation(this.prog, 'uViewport');
       this.uFocal = gl.getUniformLocation(this.prog, 'uFocal');
       this.uMix = gl.getUniformLocation(this.prog, 'uMix');
       this.uScaleMul = gl.getUniformLocation(this.prog, 'uScaleMul');
+      this.uBlendMode = gl.getUniformLocation(this.prog, 'uBlendMode');
+      this.uSplitPos = gl.getUniformLocation(this.prog, 'uSplitPos');
+      this.uTanHalfX = gl.getUniformLocation(this.prog, 'uTanHalfX');
+      this.uLogZRange = gl.getUniformLocation(this.prog, 'uLogZRange');
+      this.uExplode = gl.getUniformLocation(this.prog, 'uExplode');
+      this.uLiving = gl.getUniformLocation(this.prog, 'uLiving');
+      this.uTime = gl.getUniformLocation(this.prog, 'uTime');
 
       this.vao = gl.createVertexArray();
       gl.bindVertexArray(this.vao);
 
-      // Quad corners (-1,-1), (1,-1), (-1,1), (1,1)
       this.quadBuf = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, this.quadBuf);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
@@ -249,22 +405,31 @@
       this.styleA = 0;
       this.styleB = 0;
       this.mix = 0.0;
-      this.targetStyle = 0;
       this.morphStart = 0;
       this.morphDur = 550;
+      this.morphActive = false;
       this.scaleMul = 1.0;
 
-      // Camera orbit state around scene focal target (default slight zoom-in keeps frustum edges solid!)
+      // 6-Play interactive shader state
+      this.blendMode = 0;     // 0=normal, 1=portal, 2=depth
+      this.splitPos = 0.5;
+      this.explode = 0.0;
+      this.living = 0.0;
+      this.paused = false;
+
+      // Camera state
       this.yaw = 0.0;
       this.pitch = 0.0;
-      this.zoom = 0.88;
+      this.zoom = 0.86;
       this.panX = 0.0;
       this.panY = 0.0;
       this.autoOrbit = true;
       this.time = 0.0;
       this.lastSortKey = '';
-      this.sortedIdx = null;
-      this.sortOrder = null;
+
+      // Smooth camera glide / Fly-Into-Painting tour state
+      this._camAnim = null;
+      this._tour = null;
 
       this._setupInput();
       this._raf = requestAnimationFrame(t => this._loop(t));
@@ -286,6 +451,8 @@
       c.addEventListener('pointerdown', e => {
         dragMode = (e.button === 2 || e.shiftKey) ? 'pan' : 'orbit';
         this.autoOrbit = false;
+        this._camAnim = null;
+        this.stopFlyTour();
         if (this.opts.onUserInteract) this.opts.onUserInteract();
         lx = e.clientX; ly = e.clientY;
         c.setPointerCapture && c.setPointerCapture(e.pointerId);
@@ -295,11 +462,11 @@
         const dx = e.clientX - lx, dy = e.clientY - ly;
         lx = e.clientX; ly = e.clientY;
         if (dragMode === 'orbit') {
-          this.yaw = Math.max(-0.34, Math.min(0.34, this.yaw - dx * 0.0036));
-          this.pitch = Math.max(-0.22, Math.min(0.22, this.pitch + dy * 0.0030));
+          this.yaw = Math.max(-0.42, Math.min(0.42, this.yaw - dx * 0.0036));
+          this.pitch = Math.max(-0.24, Math.min(0.24, this.pitch + dy * 0.0030));
         } else {
-          this.panX = Math.max(-0.45, Math.min(0.45, this.panX - dx * 0.0018));
-          this.panY = Math.max(-0.35, Math.min(0.35, this.panY + dy * 0.0018));
+          this.panX = Math.max(-0.50, Math.min(0.50, this.panX - dx * 0.0018));
+          this.panY = Math.max(-0.38, Math.min(0.38, this.panY + dy * 0.0018));
         }
       });
       const stop = () => { dragMode = null; };
@@ -309,12 +476,20 @@
       c.addEventListener('wheel', e => {
         e.preventDefault();
         this.autoOrbit = false;
+        this._camAnim = null;
+        this.stopFlyTour();
         if (this.opts.onUserInteract) this.opts.onUserInteract();
-        this.zoom = Math.max(0.38, Math.min(1.18, this.zoom * (1 + Math.sign(e.deltaY) * 0.06)));
+        this.zoom = Math.max(0.36, Math.min(1.22, this.zoom * (1 + Math.sign(e.deltaY) * 0.06)));
       }, { passive: false });
     }
 
+    setPaused(p) {
+      this.paused = !!p;
+    }
+
     resetCamera() {
+      this._camAnim = null;
+      this.stopFlyTour();
       this.yaw = 0.0;
       this.pitch = 0.0;
       const isPort = this.scene && this.scene.meta && this.scene.meta.aspect < 0.95;
@@ -324,6 +499,8 @@
     }
 
     async loadURL(url, initialStyleIdx) {
+      this.stopFlyTour();
+      this._camAnim = null;
       const resp = await fetch(url);
       if (!resp.ok) throw new Error('Failed to load 3D scene: ' + resp.status);
       const buf = await resp.arrayBuffer();
@@ -340,10 +517,14 @@
       this._order = new Int32Array(n);
 
       this.resetCamera();
+      this.blendMode = 0;
+      this.splitPos = 0.5;
+      this.explode = 0.0;
       const s0 = Math.max(0, Math.min(this.scene.styleColors.length - 1, initialStyleIdx || 0));
       this.styleA = s0;
       this.styleB = s0;
       this.mix = 0.0;
+      this.morphActive = false;
       this.lastSortKey = '';
       this._sortAndUpload(this._getViewMatrix());
       return this.scene.meta;
@@ -352,10 +533,14 @@
     setStyle(idx, instant) {
       if (!this.scene) return;
       idx = Math.max(0, Math.min(this.scene.styleColors.length - 1, idx));
+      if (this.blendMode !== 0) {
+        this.blendMode = 0;
+      }
       if (instant) {
         this.styleA = idx;
         this.styleB = idx;
         this.mix = 0.0;
+        this.morphActive = false;
         this._uploadStyleBuffers();
         return;
       }
@@ -363,20 +548,203 @@
       this.styleB = idx;
       this.mix = 0.0;
       this.morphStart = performance.now();
+      this.morphActive = true;
       this._uploadStyleBuffers();
+    }
+
+    // Dual-style mode for Portal (1) or Depth-Split (2)
+    setBlendMode(mode, idxA, idxB, splitVal) {
+      if (!this.scene) return;
+      const maxS = this.scene.styleColors.length - 1;
+      const mCode = mode === 'portal' ? 1 : (mode === 'depth' ? 2 : 0);
+      this.blendMode = mCode;
+      this.morphActive = false;
+      if (typeof splitVal === 'number') {
+        this.splitPos = Math.max(0.0, Math.min(1.0, splitVal));
+      }
+      if (mCode !== 0) {
+        const a = Math.max(0, Math.min(maxS, idxA ?? 0));
+        const b = Math.max(0, Math.min(maxS, idxB ?? Math.min(1, maxS)));
+        const changed = (a !== this.styleA || b !== this.styleB);
+        this.styleA = a;
+        this.styleB = b;
+        this.mix = 0.0;
+        if (changed) this._uploadStyleBuffers();
+      }
+    }
+
+    setSplitPos(v) {
+      this.splitPos = Math.max(0.0, Math.min(1.0, v));
+    }
+
+    setExplode(v) {
+      this.explode = Math.max(0.0, Math.min(1.0, v));
+    }
+
+    setLiving(on) {
+      this.living = on ? 1.0 : 0.0;
     }
 
     setScaleMul(v) {
       this.scaleMul = Math.max(0.4, Math.min(1.8, v));
     }
 
+    // Continuous multi-stop scrubbing (e.g., Rouen 6:00 -> 10:30 -> 13:00 -> 18:00 -> 22:00)
+    setContinuousMix(val) {
+      if (!this.scene) return;
+      const maxS = this.scene.styleColors.length - 1;
+      if (maxS <= 0) return;
+      const clamped = Math.max(0, Math.min(maxS, val));
+      const i0 = Math.min(maxS - 1, Math.floor(clamped));
+      const i1 = Math.min(maxS, i0 + 1);
+      const frac = clamped - i0;
+      this.blendMode = 0;
+      this.morphActive = false;
+      const changed = (this.styleA !== i0 || this.styleB !== i1);
+      this.styleA = i0;
+      this.styleB = i1;
+      this.mix = frac;
+      if (changed) this._uploadStyleBuffers();
+    }
+
+    // Smooth camera glide (e.g., 1869 La Grenouillere Monet <-> Renoir dual easel step!)
+    animateCameraTo(cfg) {
+      if (!this.scene) return;
+      this.autoOrbit = false;
+      this.stopFlyTour();
+      this._camAnim = {
+        start: performance.now(),
+        dur: cfg.durationMs || 1100,
+        from: { yaw: this.yaw, pitch: this.pitch, zoom: this.zoom, panX: this.panX, panY: this.panY },
+        to: {
+          yaw: cfg.yaw ?? this.yaw,
+          pitch: cfg.pitch ?? this.pitch,
+          zoom: cfg.zoom ?? this.zoom,
+          panX: cfg.panX ?? this.panX,
+          panY: cfg.panY ?? this.panY,
+        },
+      };
+      if (typeof cfg.styleIdx === 'number') {
+        this.morphDur = Math.max(600, cfg.durationMs || 1100);
+        this.setStyle(cfg.styleIdx, false);
+      }
+    }
+
+    // Play 2: Automated "Fly Into Painting" 13-second choreographed 3D showcase tour
+    startFlyTour(callbacks) {
+      if (!this.scene) return;
+      this.autoOrbit = false;
+      this._camAnim = null;
+      const nStyles = this.scene.styleColors.length;
+      const heroStyle = nStyles > 2 ? 2 : Math.min(1, nStyles - 1);
+      const endStyle = nStyles - 1;
+      const baseZoom = (this.scene.meta && this.scene.meta.aspect < 0.95) ? 0.78 : 0.86;
+      this._tour = {
+        start: performance.now(),
+        dur: 13500,
+        baseZoom,
+        heroStyle,
+        endStyle,
+        nStyles,
+        prevPhase: -1,
+        callbacks: callbacks || {},
+      };
+      this.living = 1.0;
+      if (this._tour.callbacks.onState) {
+        this._tour.callbacks.onState({ active: true, living: true });
+      }
+    }
+
+    stopFlyTour() {
+      if (!this._tour) return;
+      const cb = this._tour.callbacks;
+      this._tour = null;
+      if (cb && cb.onState) cb.onState({ active: false });
+    }
+
+    _updateTour(now) {
+      const tr = this._tour;
+      if (!tr || !this.scene) return;
+      const t = (now - tr.start) / 1000.0;
+      const dur = tr.dur / 1000.0;
+      if (t >= dur) {
+        this.explode = 0.0;
+        this.blendMode = 0;
+        this.yaw = 0.0;
+        this.pitch = 0.0;
+        this.zoom = tr.baseZoom;
+        this.panX = 0.0;
+        this.panY = 0.0;
+        this.setStyle(tr.heroStyle, true);
+        const cb = tr.callbacks;
+        this._tour = null;
+        if (cb && cb.onState) cb.onState({ active: false, phase: 'done', styleIdx: tr.heroStyle });
+        return;
+      }
+
+      if (t < 2.6) {
+        // Phase 0: Step forward into Real Reality S*
+        const u = easeInOutCubic(t / 2.6);
+        if (tr.prevPhase !== 0) {
+          tr.prevPhase = 0;
+          this.explode = 0.0;
+          this.setStyle(0, true);
+          if (tr.callbacks.onState) tr.callbacks.onState({ active: true, phase: 'step_in', styleIdx: 0 });
+        }
+        this.zoom = tr.baseZoom - u * 0.22;
+        this.yaw = -0.14 * u;
+        this.pitch = 0.03 * u;
+      } else if (t < 6.2) {
+        // Phase 1: Sweep 3D Spatial Style Portal across the scene (Real -> Masterpiece)
+        const u = easeInOutCubic((t - 2.6) / 3.6);
+        if (tr.prevPhase !== 1) {
+          tr.prevPhase = 1;
+          this.setBlendMode('portal', 0, tr.heroStyle, 0.98);
+          if (tr.callbacks.onState) tr.callbacks.onState({ active: true, phase: 'portal', styleIdx: tr.heroStyle });
+        }
+        this.splitPos = 0.98 - u * 0.96;
+        this.zoom = (tr.baseZoom - 0.22) - u * 0.10;
+        this.yaw = -0.14 + u * 0.28;
+        this.pitch = 0.03 - u * 0.05;
+      } else if (t < 9.8) {
+        // Phase 2: Morph smoothly across eras / Van Gogh inside the 3D world
+        const u = easeInOutCubic((t - 6.2) / 3.6);
+        if (tr.prevPhase !== 2) {
+          tr.prevPhase = 2;
+          if (tr.callbacks.onState) tr.callbacks.onState({ active: true, phase: 'morph', styleIdx: tr.endStyle });
+        }
+        if (tr.nStyles > 2) {
+          this.setContinuousMix(tr.heroStyle + u * (tr.endStyle - tr.heroStyle));
+        } else {
+          this.blendMode = 0;
+          this.setStyle(tr.endStyle, true);
+        }
+        this.yaw = 0.14 - u * 0.30;
+        this.pitch = -0.02 + u * 0.04;
+        this.zoom = (tr.baseZoom - 0.32) + u * 0.14;
+      } else {
+        // Phase 3: Exploded 3D Depth Diorama reveal, then settle cleanly back
+        const u = (t - 9.8) / (dur - 9.8);
+        if (tr.prevPhase !== 3) {
+          tr.prevPhase = 3;
+          if (tr.callbacks.onState) tr.callbacks.onState({ active: true, phase: 'explode', styleIdx: tr.endStyle });
+        }
+        this.explode = Math.sin(u * Math.PI) * 0.68;
+        this.yaw = -0.16 + easeInOutCubic(u) * 0.16;
+        this.pitch = 0.02 * (1 - u);
+        this.zoom = (tr.baseZoom - 0.18) + easeInOutCubic(u) * 0.18;
+      }
+    }
+
     _getViewMatrix() {
       const m = this.scene ? this.scene.meta : { center: [0, 0, -2.5], dist: 2.5 };
-      const cx = m.center[0] + this.panX * m.dist * 0.35;
-      const cy = m.center[1] + this.panY * m.dist * 0.35;
+      const cx = m.center[0] + this.panX * m.dist * 0.38;
+      const cy = m.center[1] + this.panY * m.dist * 0.38;
       const cz = m.center[2];
       const d = m.dist * this.zoom;
-      const yw = this.autoOrbit ? Math.sin(this.time * 0.65) * 0.075 : this.yaw;
+      // When exploded > 0 and autoOrbit is on, amplify orbit slightly so diorama strata shine!
+      const orbitAmp = 0.075 + this.explode * 0.11;
+      const yw = this.autoOrbit ? Math.sin(this.time * 0.65) * orbitAmp : this.yaw;
       const pt = this.autoOrbit ? Math.sin(this.time * 0.40) * 0.028 : this.pitch;
       const ex = cx + Math.sin(yw) * Math.cos(pt) * d;
       const ey = cy + Math.sin(pt) * d;
@@ -411,7 +779,6 @@
       const n = sc.count;
       const pos = sc.pos;
       const depths = this._depths;
-      // Camera forward z in OpenGL view space: cam.z = view[2]*x + view[6]*y + view[10]*z + view[14]
       const m2 = view[2], m6 = view[6], m10 = view[10], m14 = view[14];
       let minL = 1e9, maxL = -1e9;
       for (let i = 0; i < n; i++) {
@@ -426,7 +793,6 @@
       counts.fill(0);
       const span = Math.max(1e-5, maxL - minL);
       const invSpan = 65535.0 / span;
-      // Larger log(dist) = farther away -> bucket 0 drawn FIRST (back-to-front!)
       for (let i = 0; i < n; i++) {
         const b = 65535 - Math.max(0, Math.min(65535, ((depths[i] - minL) * invSpan) | 0));
         counts[b]++;
@@ -468,15 +834,30 @@
 
     _loop(now) {
       this._raf = requestAnimationFrame(t => this._loop(t));
-      if (!this.scene) return;
+      if (!this.scene || this.paused) return;
       this.time = now * 0.001;
 
-      if (this.styleA !== this.styleB) {
+      if (this._tour) {
+        this._updateTour(now);
+      } else if (this._camAnim) {
+        const a = this._camAnim;
+        const p = Math.min(1.0, (now - a.start) / a.dur);
+        const e = easeInOutCubic(p);
+        this.yaw = a.from.yaw + (a.to.yaw - a.from.yaw) * e;
+        this.pitch = a.from.pitch + (a.to.pitch - a.from.pitch) * e;
+        this.zoom = a.from.zoom + (a.to.zoom - a.from.zoom) * e;
+        this.panX = a.from.panX + (a.to.panX - a.from.panX) * e;
+        this.panY = a.from.panY + (a.to.panY - a.from.panY) * e;
+        if (p >= 1.0) this._camAnim = null;
+      }
+
+      if (this.morphActive && this.blendMode === 0 && this.styleA !== this.styleB) {
         const p = Math.min(1.0, (now - this.morphStart) / this.morphDur);
         this.mix = p * p * (3 - 2 * p);
         if (p >= 1.0) {
           this.styleA = this.styleB;
           this.mix = 0.0;
+          this.morphActive = false;
         }
       }
 
@@ -505,6 +886,7 @@
       const proj = makePerspective(fovY, aspect, 0.05, 50000.0);
       const fy = ch / (2.0 * Math.tan(fovY * 0.5));
       const fx = fy;
+      const tanHalfX = Math.tan(fovY * 0.5) * (this.scene.meta.aspect || aspect);
 
       gl.useProgram(this.prog);
       gl.bindVertexArray(this.vao);
@@ -518,11 +900,310 @@
       gl.uniform2f(this.uFocal, fx, fy);
       gl.uniform1f(this.uMix, this.mix);
       gl.uniform1f(this.uScaleMul, this.scaleMul);
+      gl.uniform1i(this.uBlendMode, this.blendMode);
+      gl.uniform1f(this.uSplitPos, this.splitPos);
+      gl.uniform1f(this.uTanHalfX, tanHalfX);
+      gl.uniform2f(this.uLogZRange, this.scene.logZMin, this.scene.logZMax);
+      gl.uniform1f(this.uExplode, this.explode);
+      gl.uniform1f(this.uLiving, this.living);
+      gl.uniform1f(this.uTime, this.time);
 
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.scene.count);
       gl.bindVertexArray(null);
     }
   }
 
+  /* =========================================================================
+   * Play 6: True 360° Equirectangular Spherical World Viewer + WebXR VR Mode
+   * ========================================================================= */
+  class AtelierPano360Viewer {
+    constructor(canvas, opts) {
+      this.canvas = canvas;
+      this.opts = opts || {};
+      const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, xrCompatible: true });
+      if (!gl) throw new Error('WebGL2 is required for 360° viewer');
+      this.gl = gl;
+      this.prog = createProgram(gl, PANO_VS, PANO_FS);
+      this.vao = gl.createVertexArray();
+
+      this.uTexA = gl.getUniformLocation(this.prog, 'uTexA');
+      this.uTexB = gl.getUniformLocation(this.prog, 'uTexB');
+      this.uCamRight = gl.getUniformLocation(this.prog, 'uCamRight');
+      this.uCamUp = gl.getUniformLocation(this.prog, 'uCamUp');
+      this.uCamFwd = gl.getUniformLocation(this.prog, 'uCamFwd');
+      this.uTanX = gl.getUniformLocation(this.prog, 'uTanX');
+      this.uTanY = gl.getUniformLocation(this.prog, 'uTanY');
+      this.uMix = gl.getUniformLocation(this.prog, 'uMix');
+      this.uPortal = gl.getUniformLocation(this.prog, 'uPortal');
+      this.uSplit = gl.getUniformLocation(this.prog, 'uSplit');
+      this.uLiving = gl.getUniformLocation(this.prog, 'uLiving');
+      this.uTime = gl.getUniformLocation(this.prog, 'uTime');
+
+      this.textures = [];
+      this.styleA = 0;
+      this.styleB = 0;
+      this.mix = 0.0;
+      this.morphStart = 0;
+      this.morphDur = 600;
+      this.morphActive = false;
+      this.portal = false;
+      this.split = 0.5;
+      this.living = 1.0;
+
+      this.yaw = 0.0;       // 0 = sunrise center, PI = Monet's easel directly behind!
+      this.pitch = 0.0;
+      this.fovDeg = 76.0;
+      this.autoPan = true;
+      this.paused = true;
+      this._camAnim = null;
+      this._xrSession = null;
+      this._xrRefSpace = null;
+
+      this._setupInput();
+      this._raf = requestAnimationFrame(t => this._loop(t));
+    }
+
+    _setupInput() {
+      const c = this.canvas;
+      let dragging = false, lx = 0, ly = 0;
+      c.addEventListener('pointerdown', e => {
+        dragging = true;
+        this.autoPan = false;
+        this._camAnim = null;
+        if (this.opts.onUserInteract) this.opts.onUserInteract();
+        lx = e.clientX; ly = e.clientY;
+        c.setPointerCapture && c.setPointerCapture(e.pointerId);
+      });
+      c.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - lx, dy = e.clientY - ly;
+        lx = e.clientX; ly = e.clientY;
+        this.yaw -= dx * 0.0046;
+        this.pitch = Math.max(-0.82, Math.min(0.95, this.pitch + dy * 0.0042));
+      });
+      const stop = () => { dragging = false; };
+      c.addEventListener('pointerup', stop);
+      c.addEventListener('pointercancel', stop);
+      c.addEventListener('wheel', e => {
+        e.preventDefault();
+        this.fovDeg = Math.max(42, Math.min(105, this.fovDeg + Math.sign(e.deltaY) * 4));
+      }, { passive: false });
+    }
+
+    setPaused(p) {
+      this.paused = !!p;
+    }
+
+    async loadPanoramas(urls) {
+      const gl = this.gl;
+      this.textures.forEach(t => gl.deleteTexture(t));
+      this.textures = [];
+      const loadImg = url => new Promise((res, rej) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => res(img);
+        img.onerror = () => rej(new Error('Failed to load 360° panorama: ' + url));
+        img.src = url;
+      });
+      const imgs = await Promise.all(urls.map(loadImg));
+      for (const img of imgs) {
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        // Linear filtering without mipmaps avoids the equirectangular atan(-pi..+pi) seam derivative line!
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        this.textures.push(tex);
+      }
+      this.styleA = 0;
+      this.styleB = 0;
+      this.mix = 0.0;
+      this.yaw = 0.0;
+      this.pitch = 0.0;
+      this.fovDeg = 76.0;
+    }
+
+    setStyle(idx, instant) {
+      if (!this.textures.length) return;
+      idx = Math.max(0, Math.min(this.textures.length - 1, idx));
+      this.portal = false;
+      if (instant) {
+        this.styleA = idx;
+        this.styleB = idx;
+        this.mix = 0.0;
+        this.morphActive = false;
+        return;
+      }
+      if (this.mix > 0.5) this.styleA = this.styleB;
+      this.styleB = idx;
+      this.mix = 0.0;
+      this.morphStart = performance.now();
+      this.morphActive = true;
+    }
+
+    setPortal(on, idxA, idxB, splitVal) {
+      this.portal = !!on;
+      this.morphActive = false;
+      if (typeof idxA === 'number') this.styleA = Math.max(0, Math.min(this.textures.length - 1, idxA));
+      if (typeof idxB === 'number') this.styleB = Math.max(0, Math.min(this.textures.length - 1, idxB));
+      if (typeof splitVal === 'number') this.split = Math.max(0, Math.min(1, splitVal));
+    }
+
+    setSplit(v) {
+      this.split = Math.max(0, Math.min(1, v));
+    }
+
+    setLiving(on) {
+      this.living = on ? 1.0 : 0.0;
+    }
+
+    lookAtYaw(targetYaw, targetPitch, durMs) {
+      this.autoPan = false;
+      // Take shortest angular arc
+      let diff = ((targetYaw - this.yaw + Math.PI) % (2 * Math.PI)) - Math.PI;
+      if (diff < -Math.PI) diff += 2 * Math.PI;
+      this._camAnim = {
+        start: performance.now(),
+        dur: durMs || 1200,
+        fromYaw: this.yaw,
+        toYaw: this.yaw + diff,
+        fromPitch: this.pitch,
+        toPitch: targetPitch ?? 0.0,
+      };
+    }
+
+    async isVRSupported() {
+      if (!navigator.xr) return false;
+      try {
+        return await navigator.xr.isSessionSupported('immersive-vr');
+      } catch {
+        return false;
+      }
+    }
+
+    async enterVR() {
+      if (!navigator.xr) return false;
+      if (this._xrSession) {
+        await this._xrSession.end();
+        return false;
+      }
+      const session = await navigator.xr.requestSession('immersive-vr');
+      this._xrSession = session;
+      const gl = this.gl;
+      await gl.makeXRCompatible();
+      session.updateRenderState({ baseLayer: new XRWebGLLayer(session, gl) });
+      this._xrRefSpace = await session.requestReferenceSpace('local');
+      session.addEventListener('end', () => {
+        this._xrSession = null;
+        this._xrRefSpace = null;
+      });
+      const onXRFrame = (t, frame) => {
+        if (!this._xrSession) return;
+        this._xrSession.requestAnimationFrame(onXRFrame);
+        const pose = frame.getViewerPose(this._xrRefSpace);
+        if (!pose) return;
+        const layer = this._xrSession.renderState.baseLayer;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, layer.framebuffer);
+        for (const view of pose.views) {
+          const vp = layer.getViewport(view);
+          gl.viewport(vp.x, vp.y, vp.width, vp.height);
+          const m = view.transform.matrix;
+          const right = [m[0], m[1], m[2]];
+          const up = [m[4], m[5], m[6]];
+          const fwd = [-m[8], -m[9], -m[10]];
+          const p = view.projectionMatrix;
+          const tanX = 1.0 / (p[0] || 1.0);
+          const tanY = 1.0 / (p[5] || 1.0);
+          this._drawFrame(t * 0.001, right, up, fwd, tanX, tanY);
+        }
+      };
+      session.requestAnimationFrame(onXRFrame);
+      return true;
+    }
+
+    _drawFrame(timeSec, right, up, fwd, tanX, tanY) {
+      const gl = this.gl;
+      gl.useProgram(this.prog);
+      gl.bindVertexArray(this.vao);
+      gl.disable(gl.DEPTH_TEST);
+      gl.disable(gl.BLEND);
+
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, this.textures[this.styleA]);
+      gl.uniform1i(this.uTexA, 0);
+
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, this.textures[this.styleB]);
+      gl.uniform1i(this.uTexB, 1);
+
+      gl.uniform3fv(this.uCamRight, right);
+      gl.uniform3fv(this.uCamUp, up);
+      gl.uniform3fv(this.uCamFwd, fwd);
+      gl.uniform1f(this.uTanX, tanX);
+      gl.uniform1f(this.uTanY, tanY);
+      gl.uniform1f(this.uMix, this.mix);
+      gl.uniform1i(this.uPortal, this.portal ? 1 : 0);
+      gl.uniform1f(this.uSplit, this.split);
+      gl.uniform1f(this.uLiving, this.living);
+      gl.uniform1f(this.uTime, timeSec);
+
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.bindVertexArray(null);
+    }
+
+    _loop(now) {
+      this._raf = requestAnimationFrame(t => this._loop(t));
+      if (this.paused || !this.textures.length || this._xrSession) return;
+      const timeSec = now * 0.001;
+
+      if (this._camAnim) {
+        const a = this._camAnim;
+        const p = Math.min(1.0, (now - a.start) / a.dur);
+        const e = easeInOutCubic(p);
+        this.yaw = a.fromYaw + (a.toYaw - a.fromYaw) * e;
+        this.pitch = a.fromPitch + (a.toPitch - a.fromPitch) * e;
+        if (p >= 1.0) this._camAnim = null;
+      } else if (this.autoPan) {
+        this.yaw += 0.0022;
+      }
+
+      if (this.morphActive && !this.portal && this.styleA !== this.styleB) {
+        const p = Math.min(1.0, (now - this.morphStart) / this.morphDur);
+        this.mix = p * p * (3 - 2 * p);
+        if (p >= 1.0) {
+          this.styleA = this.styleB;
+          this.mix = 0.0;
+          this.morphActive = false;
+        }
+      }
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = Math.max(2, Math.floor(this.canvas.clientWidth * dpr));
+      const ch = Math.max(2, Math.floor(this.canvas.clientHeight * dpr));
+      if (this.canvas.width !== cw || this.canvas.height !== ch) {
+        this.canvas.width = cw;
+        this.canvas.height = ch;
+      }
+
+      const gl = this.gl;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, cw, ch);
+
+      const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw);
+      const cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
+      const fwd = [sy * cp, sp, -cy * cp];
+      const right = [cy, 0, sy];
+      const up = [-sy * sp, cp, cy * sp];
+      const tanY = Math.tan((this.fovDeg * Math.PI / 180) * 0.5);
+      const tanX = tanY * (cw / ch);
+
+      this._drawFrame(timeSec, right, up, fwd, tanX, tanY);
+    }
+  }
+
   global.AtelierSplatViewer = AtelierSplatViewer;
+  global.AtelierPano360Viewer = AtelierPano360Viewer;
 })(window);

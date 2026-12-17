@@ -1,0 +1,12 @@
+{
+  "generator": "wenhao-research-web",
+  "mode": "article",
+  "languages": [
+    "en",
+    "zh"
+  ],
+  "pages": [
+    "index.html",
+    "zh/index.html"
+  ]
+}

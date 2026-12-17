@@ -104,49 +104,161 @@
 .am-3d-wrap{padding:14px;background:var(--paper)}
 .am-3d-stage{position:relative;width:100%;aspect-ratio:16/10;border-radius:8px;overflow:hidden;border:1px solid var(--faint);background:#141518;cursor:grab}
 .am-3d-stage:active{cursor:grabbing}
-.am-3d-canvas{display:block;width:100%;height:100%;touch-action:none}
-.am-3d-hud{position:absolute;left:12px;bottom:12px;right:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+.am-3d-canvas,.am-3d-pano{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}
+.am-3d-canvas.hidden,.am-3d-pano.hidden{display:none}
+.am-3d-hud{position:absolute;left:12px;bottom:12px;right:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;pointer-events:none;z-index:3}
 .am-3d-hint{padding:5px 10px;border-radius:99px;background:rgba(18,20,24,.72);color:#f3f4f6;font-size:11.5px;backdrop-filter:blur(6px)}
+.am-3d-tour-tag{padding:5px 11px;border-radius:99px;background:rgba(217,107,39,.92);color:#fff;font-size:11.5px;font-weight:600;display:none}
+.am-3d-tour-tag.shown{display:inline-block}
 .am-3d-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(18,20,24,.78);color:#fff;font-size:14px;font-weight:500;z-index:4;transition:opacity .25s}
 .am-3d-status.done{opacity:0;pointer-events:none}
-.am-3d-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px;border:1px solid var(--faint);border-radius:8px;background:var(--soft)}
-.am-3d-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
-.am-3d-tools input[type="range"]{width:88px;accent-color:#d96b27}
+.am-3d-ctx{display:none;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 12px;border:1px solid rgba(217,107,39,.35);border-radius:8px;background:rgba(217,107,39,.07)}
+.am-3d-ctx.shown{display:flex}
+.am-3d-ctx-lbl{font-size:12.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px}
+.am-3d-clock{font-family:var(--mono);font-size:12px;padding:2px 8px;border-radius:99px;background:#d96b27;color:#fff;font-weight:600}
+.am-3d-sun-range{flex:1;min-width:170px;accent-color:#d96b27}
+.am-3d-controls{display:flex;flex-direction:column;gap:9px;margin-top:10px;padding:10px 12px;border:1px solid var(--faint);border-radius:8px;background:var(--soft)}
+.am-3d-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.am-3d-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.am-3d-tools label{display:flex;align-items:center;gap:6px}
+.am-3d-tools input[type="range"]{width:86px;accent-color:#d96b27}
+.am-3d-tools select{padding:3px 7px;border-radius:6px;border:1px solid var(--faint);background:var(--paper);color:var(--ink);font-size:12px}
+.am-3d-split-bar{display:none;flex-wrap:wrap;align-items:center;gap:10px;padding-top:8px;border-top:1px dashed var(--faint);font-size:12px;color:var(--muted)}
+.am-3d-split-bar.shown{display:flex}
+.am-3d-split-bar input[type="range"]{width:140px;accent-color:#d96b27}
+.am-3d-split-bar select{padding:3px 7px;border-radius:6px;border:1px solid var(--faint);background:var(--paper);color:var(--ink);font-size:12px}
+.am-pill.am-accent{background:#d96b27;color:#fff;border-color:#d96b27}
+.am-pill.am-accent:hover{background:#be5a1d}
+.am-3d-depth-box{margin-top:12px;border:1px solid var(--faint);border-radius:8px;overflow:hidden;background:var(--paper)}
+.am-3d-depth-box summary{padding:9px 12px;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;background:var(--soft);list-style:none;display:flex;align-items:center;justify-content:space-between}
+.am-3d-depth-box summary::-webkit-details-marker{display:none}
+.am-3d-depth-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.am-3d-depth-tbl th,.am-3d-depth-tbl td{padding:7px 10px;border-top:1px solid var(--faint);text-align:left}
+.am-3d-depth-tbl th{font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);background:var(--soft)}
+.am-3d-depth-tbl td.num{font-family:var(--mono);font-size:11.5px}
+.am-3d-depth-tbl tr.hi td.gain{color:#15803d;font-weight:700}
 @media(max-width:720px){.am-grid-2,.am-grid-3,.am-guide-grid,.am-mc-body{grid-template-columns:1fr}.am-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.am-evo-strip,.am-evo-strip.six{grid-template-columns:repeat(2,minmax(0,1fr))}.am-evo-strip.three{grid-template-columns:1fr}.am-3d-stage{aspect-ratio:4/3}}
 </style></head>
 <body class=""><a class="skip" href="#main">跳到正文</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6l9 6 9-6v12l-9-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>AtelierMind</a><button class="menu-button" aria-expanded="false" aria-controls="navigation">菜单</button><nav id="navigation" class="nav" aria-label="主导航"><a href="index.html">主页</a></nav></div></header><main id="main" class="article"><div class="crumb"><a class="" href="index.html">主页</a> / 文章</div><header class="article-head"><div class="meta">2026-12-03</div><h1>艺术家到底舍弃了什么？基于反事实逆向解耦的创作心境解读与重组</h1><p class="lede">绝大多数人走进美术馆时，只能看到墙上的成品画，却看不到画家动笔前眼前真实的海港、河面与光线。这项研究的出发点，是让更多人能够真正品鉴到艺术，直观看见一幅作品如何从平凡现实中诞生，又如何与作者当时的心境、时代交织在一起。通过先逆向重建结构守恒的反事实原景 Ŝ，再读取双边差分 (Ŝ → I)，AtelierMind 把每位画家在每个创作时期的画法逆向解耦为即插即用的双通道心境算子 E(artist, t)，让艺术决策变得肉眼可见、可验证、可跨题材复用与组合。</p><div class="byline"><span class="byline-avatar">JH</span><span>Jinfa Huang · University of Rochester</span><div class="language" aria-label="Language"><a href="../index.html" aria-current="false">EN</a><a href="../zh/index.html" aria-current="true">中文</a></div></div></header><nav class="toc" aria-label="目录"><div class="toc-inner"><a class="" href="#research-problem">0. 研究动机与核心问题：让更多人看见艺术是如何诞生的</a><a class="" href="#problem">1. 结构守恒与脑补不确定性隔离（H1）</a><a class="" href="#counterfactual-artistx">2. 零记忆杀手锏：在虚拟新画家 Artist X 上证明「反事实抹除」</a><a class="" href="#blind-cycle">3. 双通道心智压缩：用 21 个无布局标量修复盲重绘过冲</a><a class="" href="#cross-artist-temporal">4. 跨画家迁移与意外发现：心智随创作时期演化 E(artist, t)</a><a class="" href="#composable-genre">5. 可组合新艺术流派：按物理语义动态路由，拒绝全局盲混</a><a class="" href="#roadmap">6. 下一步：开源底座跨模型验证与完整论文基准</a></div></nav><div class="article-body">
 <div class="am-fig am-3d" id="step-into-3d" style="margin-top:20px;">
   <div class="am-bar">
-    <span class="am-bar-title">走进画里的 3D 世界 · 浏览器 60 FPS 实时 3D 高斯泼溅漫游（I → S* → 3DGS）</span>
+    <span class="am-bar-title">走进画里的 3D 世界 · 浏览器 60 FPS 实时 3D 高斯泼溅与 360° 全景工作室（8 大世界 · 6 种玩法）</span>
     <div class="am-pills">
       <button type="button" class="am-pill active" data-3d-world="sunrise">① 印象·日出 3D</button>
-      <button type="button" class="am-pill" data-3d-world="rouen">② 鲁昂大教堂 3D</button>
-      <button type="button" class="am-pill" data-3d-world="vg_portrait">③ 梵高自画像 3D</button>
-      <button type="button" class="am-pill" data-3d-world="sunrise_direct">对照：直接原画建 3D</button>
+      <button type="button" class="am-pill" data-3d-world="rouen">② 鲁昂 24h 日照</button>
+      <button type="button" class="am-pill" data-3d-world="gren">③ 青蛙塘双画架</button>
+      <button type="button" class="am-pill" data-3d-world="qianli">④ 千里江山图 3D</button>
+      <button type="button" class="am-pill" data-3d-world="wave">⑤ 神奈川冲浪里 3D</button>
+      <button type="button" class="am-pill" data-3d-world="nighthawks">⑥ 夜鹰 1942 3D</button>
+      <button type="button" class="am-pill" data-3d-world="vg_portrait">⑦ 梵高自画像 3D</button>
+      <button type="button" class="am-pill" data-3d-world="sunrise_360">⑧ 360° 晨港全景</button>
+      <button type="button" class="am-pill" data-3d-world="sunrise_direct">对照：直接原画 3D</button>
     </div>
   </div>
   <div class="am-3d-wrap">
     <div class="am-3d-stage">
       <canvas class="am-3d-canvas"></canvas>
+      <canvas class="am-3d-pano hidden"></canvas>
       <div class="am-3d-status">正在加载实时 3D 高斯泼溅世界...</div>
       <div class="am-3d-hud">
-        <span class="am-3d-hint">鼠标/触屏拖拽旋转 · 滚轮推进走进画里 · Shift 拖拽平移</span>
+        <span class="am-3d-hint" data-3d-hint>鼠标/触屏拖拽旋转 · 滚轮推进走进画里 · Shift 拖拽平移</span>
+        <span class="am-3d-tour-tag" data-3d-tour-tag></span>
       </div>
     </div>
+
+    <div class="am-3d-ctx" data-ctx="rouen">
+      <div class="am-3d-ctx-lbl">
+        <span>鲁昂大教堂 24 小时 3D 日照滑块</span>
+        <span class="am-3d-clock" data-sun-clock>13:00</span>
+      </div>
+      <input type="range" class="am-3d-sun-range" min="0" max="4" step="0.02" value="2" data-sun-slider>
+      <button type="button" class="am-pill am-accent" data-sun-play>自动播放 24h 光影</button>
+    </div>
+
+    <div class="am-3d-ctx" data-ctx="gren">
+      <div class="am-3d-ctx-lbl"><span>1869 塞纳河双画架实景跨步（莫奈 ↔ 雷诺阿）</span></div>
+      <div class="am-pills">
+        <button type="button" class="am-pill active" data-easel="monet">站在莫奈画架前</button>
+        <button type="button" class="am-pill" data-easel="real">中间真实塞纳河 S*</button>
+        <button type="button" class="am-pill am-accent" data-easel="renoir">往右跨两步到雷诺阿画架前</button>
+      </div>
+    </div>
+
+    <div class="am-3d-ctx" data-ctx="pano360">
+      <div class="am-3d-ctx-lbl"><span>360° 勒阿弗尔晨港漫游</span></div>
+      <div class="am-pills">
+        <button type="button" class="am-pill" data-pano-look="sunrise">正面看 1872 日出</button>
+        <button type="button" class="am-pill am-accent" data-pano-look="easel">转身看背后莫奈画架</button>
+        <button type="button" class="am-pill" data-pano-look="ship">右侧看古帆船码头</button>
+        <button type="button" class="am-pill" data-pano-portal>360° 时空切面</button>
+        <button type="button" class="am-pill" data-pano-vr>全屏 360° 沉浸</button>
+      </div>
+    </div>
+
     <div class="am-3d-controls">
-      <div class="am-pills" data-3d-styles></div>
-      <div class="am-3d-tools">
-        <label style="display:flex;align-items:center;gap:6px;">
-          <span>3D 笔触感</span>
-          <input type="range" min="0.55" max="1.55" step="0.05" value="1.0" data-3d-scale>
-        </label>
-        <button type="button" class="am-pill active" data-3d-orbit>自动环游</button>
-        <button type="button" class="am-pill" data-3d-reset>复位镜头</button>
+      <div class="am-3d-row">
+        <div class="am-pills" data-3d-styles></div>
+        <div class="am-pills" data-3d-modes>
+          <button type="button" class="am-pill active" data-3d-mode="normal">完整世界</button>
+          <button type="button" class="am-pill" data-3d-mode="portal">3D 时空切面</button>
+          <button type="button" class="am-pill" data-3d-mode="depth">3D 景深混搭</button>
+        </div>
+      </div>
+
+      <div class="am-3d-split-bar" data-3d-splitbar>
+        <label><span>左侧 / 近景</span><select data-3d-sela></select></label>
+        <label><span>右侧 / 远景</span><select data-3d-selb></select></label>
+        <label><span data-3d-split-lbl>切面位置</span><input type="range" min="0.06" max="0.94" step="0.01" value="0.50" data-3d-split></label>
+      </div>
+
+      <div class="am-3d-row">
+        <div class="am-3d-tools">
+          <label data-splat-only>
+            <span>景深拆解</span>
+            <input type="range" min="0.0" max="1.0" step="0.02" value="0.0" data-3d-explode>
+          </label>
+          <label data-splat-only>
+            <span>3D 笔触感</span>
+            <input type="range" min="0.55" max="1.55" step="0.05" value="1.0" data-3d-scale>
+          </label>
+        </div>
+        <div class="am-pills">
+          <button type="button" class="am-pill am-accent" data-3d-tour data-splat-only>一键飞进画里</button>
+          <button type="button" class="am-pill" data-3d-living>油画呼吸动效</button>
+          <button type="button" class="am-pill active" data-3d-orbit>自动环游</button>
+          <button type="button" class="am-pill" data-3d-reset>复位镜头</button>
+        </div>
       </div>
     </div>
+
+    <details class="am-3d-depth-box">
+      <summary>
+        <span>实测发现 · 跨越 900 年的 7 幅名画 3D 纵深对比：直接原画建 3D vs 先恢复实景 S* 建 3D</span>
+        <span class="am-badge-ok">最高解锁 5497× 立体纵深</span>
+      </summary>
+      <table class="am-3d-depth-tbl">
+        <thead>
+          <tr>
+            <th>名画与画派</th>
+            <th>直接原画建 3D（p05 到 p95 纵深）</th>
+            <th>先还原实景 S* 建 3D（本文）</th>
+            <th>纵深增幅</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="hi"><td>《千里江山图》(1113 · 北宋青绿绢本)</td><td class="num">1.68 → 1.75 m (0.07 m)</td><td class="num">18.86 → 422.51 m (403.65 m)</td><td class="num gain">5497×</td></tr>
+          <tr class="hi"><td>《神奈川冲浪里》(1831 · 日本浮世绘)</td><td class="num">1.06 → 1.14 m (0.09 m)</td><td class="num">3.20 → 275.55 m (272.35 m)</td><td class="num gain">3154×</td></tr>
+          <tr class="hi"><td>《印象·日出》(1872 · 印象派薄雾)</td><td class="num">1.22 → 1.34 m (0.12 m)</td><td class="num">2.80 → 242.70 m (239.90 m)</td><td class="num gain">2052×</td></tr>
+          <tr class="hi"><td>《鲁昂大教堂》(1894 · 光色厚涂)</td><td class="num">2.83 → 3.74 m (0.91 m)</td><td class="num">25.22 → 215.80 m (190.58 m)</td><td class="num gain">210×</td></tr>
+          <tr class="hi"><td>《梵高自画像》(1889 · 后印象派漩涡)</td><td class="num">0.58 → 0.85 m (0.27 m)</td><td class="num">0.45 → 2.03 m (1.58 m)</td><td class="num gain">5.9×</td></tr>
+          <tr><td>《夜鹰》(1942 · 写实线性透视)</td><td class="num">4.45 → 12.68 m (8.23 m)</td><td class="num">4.37 → 13.04 m (8.67 m)</td><td class="num">1.1×</td></tr>
+          <tr><td>《青蛙塘》(1869 · 早期写实莫奈)</td><td class="num">4.30 → 138.27 m (133.97 m)</td><td class="num">3.92 → 129.24 m (125.32 m)</td><td class="num">0.9×</td></tr>
+        </tbody>
+      </table>
+    </details>
   </div>
-  <div class="am-note" data-3d-note>基于逆向恢复的 1872 勒阿弗尔晨港实景 S*，由 Apple SHARP 单图前馈生成 15.5 万个真实 3D 高斯椭球。鼠标拖拽环绕、滚轮推进走进晨港，点击下方按钮即可在 3D 空间里 60 FPS 实时切换实景、莫奈四个时期与梵高世界。</div>
-  <script type="application/json">{"zh": true, "loading_text": "正在加载实时 3D 高斯泼溅世界...", "no_webgl": "需要支持 WebGL2 的浏览器才能实时渲染 3D 高斯世界。", "worlds": {"sunrise": {"url": "../media/sunrise_3d.am3d", "default_style": 0, "note": "基于逆向恢复的 1872 勒阿弗尔晨港实景 S*，由 Apple SHARP 单图前馈生成 15.5 万个真实 3D 高斯椭球。鼠标拖拽环绕、滚轮推进走进晨港，点击下方按钮即可在 3D 空间里 60 FPS 实时切换实景、莫奈四个时期与梵高世界。"}, "rouen": {"url": "../media/rouen_3d.am3d", "default_style": 0, "note": "走进 1894 鲁昂大教堂广场：先恢复石砌哥特尖拱实景 S* 再建 3D，尖塔与门廊立体纵深清晰，一键实时切换真实石教堂、莫奈光影与梵高雕塑厚涂。"}, "vg_portrait": {"url": "../media/vg_portrait_3d.am3d", "default_style": 0, "note": "3D 环视 1889 年的梵高：从去漩涡的逆向真实肖像照 S* 生成立体 3D 高斯人像，支持在旋转观察时 60 FPS 实时切换真实照片、梵高原画与莫奈 1867 至 1922 四个时期。"}, "sunrise_direct": {"url": "../media/sunrise_direct_3d.am3d", "default_style": 0, "note": "对照组（跳过实景 S*，直接拿莫奈原画建 3DGS）：Apple SHARP 把薄雾油画识别成一面几乎纯平的 0.12 米画布（深度仅 1.22 至 1.34 米）。而先恢复实景 S* 再建 3D，直接解锁 239.9 米真实海港纵深（小船 3 至 5 米、远岸吊车 48 米、天空 242 米）。"}}}</script>
+  <div class="am-note" data-3d-note>1872 勒阿弗尔晨港（先还原 S* 展开 239.9 米真实纵深，直接原画建 3D 会塌成 0.12 米平墙）。可在下方试玩 3D 时空切面、景深分层混搭、景深拆解、油画呼吸动效与一键飞进画里。</div>
+  <script type="application/json">{"zh": true, "loading_text": "正在加载实时 3D 高斯泼溅世界...", "no_webgl": "需要支持 WebGL2 的浏览器才能实时渲染 3D 高斯世界。", "labels": {"loading_360": "正在加载 360° 勒阿弗尔晨港全景世界...", "hint_3d": "鼠标/触屏拖拽旋转 · 滚轮推进走进画里 · Shift 拖拽平移", "hint_360": "任意 360° 拖拽环视 · 滚轮缩放视角 · 转身往后找莫奈的木画架", "portal_cut": "切面位置", "depth_cut": "景深分界", "enter_vr": "进入 WebXR VR", "fullscreen_360": "全屏 360° 沉浸", "tour_phases": {"step_in": "巡游 1/4 · 走进逆向恢复的真实世界 S*", "portal": "巡游 2/4 · 拉开 3D 现实与名画时空切面", "morph": "巡游 3/4 · 实时穿越不同时期与大师心境", "explode": "巡游 4/4 · 展开名画 3D 景深立体分层"}}, "worlds": {"sunrise": {"kind": "splat", "url": "../media/sunrise_3d.am3d", "default_style": 0, "note": "1872 勒阿弗尔晨港（先还原 S* 展开 239.9 米真实纵深，直接原画建 3D 会塌成 0.12 米平墙）。可在下方试玩 3D 时空切面、景深分层混搭、景深拆解、油画呼吸动效与一键飞进画里。"}, "rouen": {"kind": "splat", "url": "../media/rouen_3d.am3d", "default_style": 2, "note": "鲁昂大教堂 24 小时 3D 日照时间轴（190.6 米石砌纵深 vs 直接原画 0.91 米塌缩）。拖动上方日照滑块，即可在 3D 广场中实时看光线从 06:00 蓝紫晨雾、10:30 真实石墙、13:00 莫奈烈日一路流转到 18:00 红金日落与 22:00 梵高星夜。"}, "gren": {"kind": "splat", "url": "../media/gren_3d.am3d", "default_style": 1, "note": "1869《青蛙塘》双画架 3D 穿越体验（125.3 米真实塞纳河纵深）。点击上方机位按钮，3D 镜头将沿着河岸向右平滑跨出两步，从莫奈的冷峻画架直接走入雷诺阿的温暖碎光世界。"}, "qianli": {"kind": "splat", "url": "../media/qianli_3d.am3d", "default_style": 1, "note": "王希孟《千里江山图》(1113)：古画卷轴直接建 3DGS 会塌成 0.07 米纯平绢布。先恢复青绿山水航拍实景 S* 再建 3D，直接展开 403.7 米可漫游山谷与长桥水榭（纵深暴涨 5497 倍），并支持在真实山河、北宋青绿与梵高厚涂间 60 FPS 切换。"}, "wave": {"kind": "splat", "url": "../media/wave_3d.am3d", "default_style": 1, "note": "葛饰北斋《神奈川冲浪里》(1831)：浮世绘木版画直接建 3DGS 会压成 0.09 米平版。经由真实风暴巨浪实景 S* 重建后，瞬间展开 272.4 米立体海景（纵深提升 3154 倍），浪爪、渔船与远方富士山层次分明。"}, "nighthawks": {"kind": "splat", "url": "../media/nighthawks_3d.am3d", "default_style": 1, "note": "爱德华·霍珀《夜鹰》(1942)：深夜站在街角玻璃餐馆外，自由转动 3D 视角，在 1942 真实胶片夜景实景 S* 与霍珀极具孤独感的经典油画之间实时切屏对照。"}, "vg_portrait": {"kind": "splat", "url": "../media/vg_portrait_3d.am3d", "default_style": 1, "note": "3D 环视 1889 年的梵高（头背景深 1.58 米 vs 直接原画 0.27 米，立体分离度提升 5.9 倍）。旋转观察的同时可实时切换 1889 真实照片、梵高原画与莫奈 1867 至 1922 四个时期。"}, "sunrise_360": {"kind": "pano360", "urls": ["../media/sunrise_360_real.webp", "../media/sunrise_360_monet.webp", "../media/sunrise_360_vg.webp"], "default_style": 1, "styles": [{"id": "r360", "zh": "1872 真实晨港 360°", "en": "1872 Real Harbor 360°"}, {"id": "m360", "zh": "莫奈印象派 360°", "en": "Monet Impressionist 360°"}, {"id": "v360", "zh": "梵高旋涡厚涂 360°", "en": "Van Gogh Impasto 360°"}], "note": "真 360° 回头看 1872 勒阿弗尔晨港：可任意 360 度拖拽环视，点击上方「转身看背后莫奈画架」即可回头看见石码头上正在写生的木画架与敞开的油画箱，还支持 360° 时空切面与 VR / 全屏沉浸体验。"}, "sunrise_direct": {"kind": "splat", "url": "../media/sunrise_direct_3d.am3d", "default_style": 0, "note": "对照组（跳过实景 S*，直接拿莫奈原画建 3DGS）：Apple SHARP 把薄雾油画识别成一面 0.12 米纯平画布墙（深度仅 1.22 至 1.34 米）。切回「印象·日出 3D」或「千里江山图 3D」即可直观对比先恢复实景 S* 的巨大纵深优势。"}}}</script>
 </div>
 
 
@@ -877,48 +989,235 @@ I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_v
 
   document.querySelectorAll('.am-3d').forEach(box => {
     const dataEl = box.querySelector('script[type="application/json"]');
-    const canvas = box.querySelector('.am-3d-canvas');
-    if (!dataEl || !canvas || typeof window.AtelierSplatViewer !== 'function') return;
+    const splatCanvas = box.querySelector('.am-3d-canvas');
+    const panoCanvas = box.querySelector('.am-3d-pano');
+    const stageEl = box.querySelector('.am-3d-stage');
+    if (!dataEl || !splatCanvas || typeof window.AtelierSplatViewer !== 'function') return;
     const cfg = JSON.parse(dataEl.textContent);
     const statusEl = box.querySelector('.am-3d-status');
+    const hintEl = box.querySelector('[data-3d-hint]');
+    const tourTag = box.querySelector('[data-3d-tour-tag]');
     const styleBar = box.querySelector('[data-3d-styles]');
-    const noteEl = box.querySelector('[data-3d-note]');
+    const modeBar = box.querySelector('[data-3d-modes]');
+    const splitBar = box.querySelector('[data-3d-splitbar]');
+    const selA = box.querySelector('[data-3d-sela]');
+    const selB = box.querySelector('[data-3d-selb]');
+    const splitInp = box.querySelector('[data-3d-split]');
+    const splitLbl = box.querySelector('[data-3d-split-lbl]');
+    const explodeInp = box.querySelector('[data-3d-explode]');
+    const scaleInp = box.querySelector('[data-3d-scale]');
+    const livingBtn = box.querySelector('[data-3d-living]');
+    const tourBtn = box.querySelector('[data-3d-tour]');
     const orbitBtn = box.querySelector('[data-3d-orbit]');
     const resetBtn = box.querySelector('[data-3d-reset]');
-    const scaleInp = box.querySelector('[data-3d-scale]');
+    const noteEl = box.querySelector('[data-3d-note]');
+    const splatOnlyEls = box.querySelectorAll('[data-splat-only]');
+
+    // Contextual bars (Rouen 24h Sun, Grenouillere Dual Easel, 360 Harbor)
+    const ctxSun = box.querySelector('[data-ctx="rouen"]');
+    const sunSlider = box.querySelector('[data-sun-slider]');
+    const sunClock = box.querySelector('[data-sun-clock]');
+    const sunPlayBtn = box.querySelector('[data-sun-play]');
+    const ctxGren = box.querySelector('[data-ctx="gren"]');
+    const ctxPano = box.querySelector('[data-ctx="pano360"]');
+    const vrBtn = box.querySelector('[data-pano-vr]');
+    const panoPortalBtn = box.querySelector('[data-pano-portal]');
+
     let viewer = null;
+    let panoViewer = null;
+    let activeKind = 'splat';
+    let curWorldKey = null;
+    let curMeta = null;
+    let curBlendMode = 'normal';
+    let panoLoaded = false;
+    let sunTimer = null;
+
     try {
-      viewer = new window.AtelierSplatViewer(canvas, {
-        onUserInteract: () => { if (orbitBtn) orbitBtn.classList.remove('active'); }
+      viewer = new window.AtelierSplatViewer(splatCanvas, {
+        onUserInteract: () => {
+          if (orbitBtn) orbitBtn.classList.remove('active');
+          if (tourBtn) tourBtn.classList.remove('active');
+          if (tourTag) tourTag.classList.remove('shown');
+          stopSunAnim();
+        }
       });
     } catch (e) {
       statusEl.textContent = cfg.no_webgl || 'WebGL2 unavailable';
       return;
     }
 
+    function ensurePanoViewer() {
+      if (panoViewer || !panoCanvas || typeof window.AtelierPano360Viewer !== 'function') return panoViewer;
+      panoViewer = new window.AtelierPano360Viewer(panoCanvas, {
+        onUserInteract: () => { if (orbitBtn) orbitBtn.classList.remove('active'); }
+      });
+      if (vrBtn) {
+        panoViewer.isVRSupported().then(ok => {
+          vrBtn.textContent = ok ? cfg.labels.enter_vr : cfg.labels.fullscreen_360;
+          vrBtn.dataset.vrOk = ok ? '1' : '0';
+        });
+      }
+      return panoViewer;
+    }
+
+    function stopSunAnim() {
+      if (sunTimer) {
+        cancelAnimationFrame(sunTimer);
+        sunTimer = null;
+      }
+      if (sunPlayBtn) sunPlayBtn.classList.remove('active');
+    }
+
+    function formatSunClock(val) {
+      const stops = [6.0, 10.5, 13.0, 18.0, 22.0];
+      const i = Math.min(stops.length - 2, Math.max(0, Math.floor(val)));
+      const f = val - i;
+      const hrs = stops[i] + (stops[i + 1] - stops[i]) * f;
+      const hh = Math.floor(hrs);
+      const mm = Math.round((hrs - hh) * 60);
+      const h2 = String(mm === 60 ? hh + 1 : hh).padStart(2, '0');
+      const m2 = String(mm === 60 ? 0 : mm).padStart(2, '0');
+      return h2 + ':' + m2;
+    }
+
+    function setBlendUI(mode) {
+      curBlendMode = mode;
+      if (modeBar) {
+        modeBar.querySelectorAll('[data-3d-mode]').forEach(b => b.classList.toggle('active', b.dataset['3dMode'] === mode));
+      }
+      const isDual = (mode === 'portal' || mode === 'depth');
+      if (splitBar) splitBar.classList.toggle('shown', isDual && activeKind === 'splat');
+      if (splitLbl) splitLbl.textContent = mode === 'depth' ? cfg.labels.depth_cut : cfg.labels.portal_cut;
+      if (activeKind === 'splat' && viewer && curMeta) {
+        if (isDual) {
+          const a = parseInt(selA ? selA.value : '0', 10) || 0;
+          const b = parseInt(selB ? selB.value : '1', 10) || 1;
+          const sp = splitInp ? parseFloat(splitInp.value) : 0.5;
+          viewer.setBlendMode(mode, a, b, sp);
+        } else {
+          const act = styleBar.querySelector('.am-pill.active');
+          const idx = act ? parseInt(act.dataset.idx, 10) : 0;
+          viewer.setStyle(idx, true);
+        }
+      }
+    }
+
+    function populateStyleControls(styles, defIdx) {
+      styleBar.innerHTML = '';
+      if (selA) selA.innerHTML = '';
+      if (selB) selB.innerHTML = '';
+      styles.forEach((st, idx) => {
+        const lbl = cfg.zh ? st.zh : st.en;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.idx = String(idx);
+        b.className = 'am-pill' + (idx === defIdx ? ' active' : '');
+        b.textContent = lbl;
+        b.addEventListener('click', () => {
+          stopSunAnim();
+          styleBar.querySelectorAll('.am-pill').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          if (activeKind === 'pano360' && panoViewer) {
+            if (panoPortalBtn) panoPortalBtn.classList.remove('active');
+            panoViewer.setStyle(idx, false);
+          } else if (viewer) {
+            if (curBlendMode !== 'normal') setBlendUI('normal');
+            viewer.setStyle(idx, false);
+            if (curWorldKey === 'rouen' && sunSlider) {
+              sunSlider.value = String(idx);
+              if (sunClock) sunClock.textContent = formatSunClock(idx);
+            }
+          }
+        });
+        styleBar.appendChild(b);
+        if (selA && selB) {
+          const oA = document.createElement('option'); oA.value = String(idx); oA.textContent = lbl;
+          const oB = document.createElement('option'); oB.value = String(idx); oB.textContent = lbl;
+          selA.appendChild(oA); selB.appendChild(oB);
+        }
+      });
+      if (selA && selB && styles.length >= 2) {
+        selA.value = '0';
+        selB.value = String(styles.length > 2 ? styles.length - 1 : 1);
+      }
+      if (modeBar) {
+        modeBar.style.display = (activeKind === 'splat' && styles.length >= 2) ? 'flex' : 'none';
+      }
+    }
+
+    function updateContextualBars(key) {
+      if (ctxSun) ctxSun.classList.toggle('shown', key === 'rouen');
+      if (ctxGren) ctxGren.classList.toggle('shown', key === 'gren');
+      if (ctxPano) ctxPano.classList.toggle('shown', key === 'sunrise_360');
+      splatOnlyEls.forEach(el => { el.style.display = (key === 'sunrise_360') ? 'none' : ''; });
+    }
+
     async function loadWorld(key) {
       const w = cfg.worlds[key];
       if (!w) return;
-      statusEl.textContent = cfg.loading_text || 'Loading 3DGS world...';
+      curWorldKey = key;
+      stopSunAnim();
+      viewer.stopFlyTour();
+      if (tourBtn) tourBtn.classList.remove('active');
+      if (tourTag) tourTag.classList.remove('shown');
+      statusEl.textContent = w.kind === 'pano360' ? cfg.labels.loading_360 : cfg.loading_text;
       statusEl.classList.remove('done');
       if (noteEl) noteEl.textContent = w.note || '';
+      updateContextualBars(key);
+
+      if (w.kind === 'pano360') {
+        activeKind = 'pano360';
+        viewer.setPaused(true);
+        splatCanvas.classList.add('hidden');
+        panoCanvas.classList.remove('hidden');
+        if (splitBar) splitBar.classList.remove('shown');
+        if (hintEl) hintEl.textContent = cfg.labels.hint_360;
+        const pv = ensurePanoViewer();
+        try {
+          if (!panoLoaded) {
+            await pv.loadPanoramas(w.urls);
+            panoLoaded = true;
+          }
+          pv.setPaused(false);
+          pv.setStyle(w.default_style || 0, true);
+          pv.lookAtYaw(0.0, 0.0, 600);
+          pv.autoPan = true;
+          pv.setLiving(livingBtn ? livingBtn.classList.contains('active') : true);
+          if (orbitBtn) orbitBtn.classList.add('active');
+          if (panoPortalBtn) panoPortalBtn.classList.remove('active');
+          populateStyleControls(w.styles, w.default_style || 0);
+          statusEl.classList.add('done');
+        } catch (err) {
+          statusEl.textContent = '360 load error: ' + err.message;
+        }
+        return;
+      }
+
+      activeKind = 'splat';
+      if (panoViewer) panoViewer.setPaused(true);
+      panoCanvas.classList.add('hidden');
+      splatCanvas.classList.remove('hidden');
+      viewer.setPaused(false);
+      if (hintEl) hintEl.textContent = cfg.labels.hint_3d;
+      if (explodeInp) explodeInp.value = '0';
+
       try {
         const meta = await viewer.loadURL(w.url, w.default_style || 0);
-        styleBar.innerHTML = '';
-        meta.styles.forEach((st, idx) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'am-pill' + (idx === (w.default_style || 0) ? ' active' : '');
-          b.textContent = cfg.zh ? st.zh : st.en;
-          b.addEventListener('click', () => {
-            styleBar.querySelectorAll('.am-pill').forEach(x => x.classList.remove('active'));
-            b.classList.add('active');
-            viewer.setStyle(idx, false);
-          });
-          styleBar.appendChild(b);
-        });
+        curMeta = meta;
+        curBlendMode = 'normal';
+        populateStyleControls(meta.styles, w.default_style || 0);
+        setBlendUI('normal');
+        viewer.setLiving(livingBtn ? livingBtn.classList.contains('active') : false);
         viewer.autoOrbit = true;
         if (orbitBtn) orbitBtn.classList.add('active');
+        if (key === 'rouen' && sunSlider) {
+          const defS = w.default_style || 0;
+          sunSlider.value = String(defS);
+          if (sunClock) sunClock.textContent = formatSunClock(defS);
+        }
+        if (key === 'gren' && ctxGren) {
+          ctxGren.querySelectorAll('[data-easel]').forEach((b, i) => b.classList.toggle('active', i === 0));
+        }
         statusEl.classList.add('done');
       } catch (err) {
         statusEl.textContent = '3D load error: ' + err.message;
@@ -932,22 +1231,193 @@ I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_v
         loadWorld(btn.dataset['3dWorld']);
       });
     });
+
+    if (modeBar) {
+      modeBar.querySelectorAll('[data-3d-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopSunAnim();
+          setBlendUI(btn.dataset['3dMode']);
+        });
+      });
+    }
+    const syncSplit = () => {
+      if (curBlendMode === 'portal' || curBlendMode === 'depth') {
+        viewer.setBlendMode(curBlendMode, parseInt(selA.value, 10), parseInt(selB.value, 10), parseFloat(splitInp.value));
+      }
+    };
+    if (selA) selA.addEventListener('change', syncSplit);
+    if (selB) selB.addEventListener('change', syncSplit);
+    if (splitInp) splitInp.addEventListener('input', () => viewer.setSplitPos(parseFloat(splitInp.value)));
+
+    if (explodeInp) {
+      explodeInp.addEventListener('input', () => {
+        const v = parseFloat(explodeInp.value);
+        viewer.setExplode(v);
+        if (v > 0.08 && !viewer.autoOrbit && Math.abs(viewer.yaw) < 0.04) {
+          viewer.animateCameraTo({ yaw: 0.20, pitch: 0.04, durationMs: 550 });
+        }
+      });
+    }
+    if (scaleInp) scaleInp.addEventListener('input', () => viewer.setScaleMul(parseFloat(scaleInp.value)));
+
+    if (livingBtn) {
+      livingBtn.addEventListener('click', () => {
+        const on = livingBtn.classList.toggle('active');
+        viewer.setLiving(on);
+        if (panoViewer) panoViewer.setLiving(on);
+      });
+    }
+
+    if (tourBtn) {
+      tourBtn.addEventListener('click', () => {
+        if (activeKind !== 'splat') return;
+        stopSunAnim();
+        if (tourBtn.classList.contains('active')) {
+          viewer.stopFlyTour();
+          tourBtn.classList.remove('active');
+          if (tourTag) tourTag.classList.remove('shown');
+          return;
+        }
+        tourBtn.classList.add('active');
+        if (orbitBtn) orbitBtn.classList.remove('active');
+        if (livingBtn) livingBtn.classList.add('active');
+        const phaseMap = cfg.labels.tour_phases || {};
+        viewer.startFlyTour({
+          onState: st => {
+            if (!st.active) {
+              tourBtn.classList.remove('active');
+              if (tourTag) tourTag.classList.remove('shown');
+              if (explodeInp) explodeInp.value = '0';
+              if (typeof st.styleIdx === 'number') {
+                styleBar.querySelectorAll('.am-pill').forEach((x, i) => x.classList.toggle('active', i === st.styleIdx));
+              }
+              return;
+            }
+            if (tourTag && st.phase && phaseMap[st.phase]) {
+              tourTag.textContent = phaseMap[st.phase];
+              tourTag.classList.add('shown');
+            }
+          }
+        });
+      });
+    }
+
     if (orbitBtn) {
       orbitBtn.addEventListener('click', () => {
-        viewer.autoOrbit = !viewer.autoOrbit;
-        orbitBtn.classList.toggle('active', viewer.autoOrbit);
+        if (activeKind === 'pano360' && panoViewer) {
+          panoViewer.autoPan = !panoViewer.autoPan;
+          orbitBtn.classList.toggle('active', panoViewer.autoPan);
+        } else {
+          viewer.autoOrbit = !viewer.autoOrbit;
+          orbitBtn.classList.toggle('active', viewer.autoOrbit);
+        }
       });
     }
+
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
-        viewer.resetCamera();
+        stopSunAnim();
+        if (activeKind === 'pano360' && panoViewer) {
+          panoViewer.lookAtYaw(0.0, 0.0, 750);
+          panoViewer.fovDeg = 76;
+        } else {
+          if (explodeInp) explodeInp.value = '0';
+          viewer.setExplode(0);
+          viewer.resetCamera();
+        }
       });
     }
-    if (scaleInp) {
-      scaleInp.addEventListener('input', () => {
-        viewer.setScaleMul(parseFloat(scaleInp.value));
+
+    // Play 3: Rouen 24h Continuous Sun Timeline
+    if (sunSlider) {
+      sunSlider.addEventListener('input', () => {
+        stopSunAnim();
+        const v = parseFloat(sunSlider.value);
+        if (curBlendMode !== 'normal') setBlendUI('normal');
+        viewer.setContinuousMix(v);
+        if (sunClock) sunClock.textContent = formatSunClock(v);
+        const nearIdx = Math.round(v);
+        styleBar.querySelectorAll('.am-pill').forEach((x, i) => x.classList.toggle('active', i === nearIdx));
       });
     }
+    if (sunPlayBtn && sunSlider) {
+      sunPlayBtn.addEventListener('click', () => {
+        if (sunTimer) { stopSunAnim(); return; }
+        sunPlayBtn.classList.add('active');
+        let startT = performance.now();
+        let startV = parseFloat(sunSlider.value);
+        if (startV >= 3.95) startV = 0.0;
+        const step = now => {
+          const dt = (now - startT) / 1000.0;
+          const v = (startV + dt * 0.42) % 4.0;
+          sunSlider.value = v.toFixed(2);
+          viewer.setContinuousMix(v);
+          if (sunClock) sunClock.textContent = formatSunClock(v);
+          const nearIdx = Math.round(v);
+          styleBar.querySelectorAll('.am-pill').forEach((x, i) => x.classList.toggle('active', i === nearIdx));
+          sunTimer = requestAnimationFrame(step);
+        };
+        sunTimer = requestAnimationFrame(step);
+      });
+    }
+
+    // Play 4: 1869 La Grenouillere Dual-Easel Camera Glide
+    if (ctxGren) {
+      const easelPresets = {
+        monet: { yaw: -0.15, pitch: 0.01, zoom: 0.82, panX: -0.10, panY: 0.0, styleIdx: 1 },
+        real: { yaw: 0.0, pitch: 0.0, zoom: 0.86, panX: 0.0, panY: 0.0, styleIdx: 0 },
+        renoir: { yaw: 0.22, pitch: -0.02, zoom: 0.76, panX: 0.16, panY: 0.01, styleIdx: 2 }
+      };
+      ctxGren.querySelectorAll('[data-easel]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.easel;
+          const preset = easelPresets[k];
+          if (!preset) return;
+          ctxGren.querySelectorAll('[data-easel]').forEach(x => x.classList.remove('active'));
+          btn.classList.add('active');
+          if (orbitBtn) orbitBtn.classList.remove('active');
+          if (curBlendMode !== 'normal') setBlendUI('normal');
+          viewer.animateCameraTo(Object.assign({ durationMs: 1150 }, preset));
+          styleBar.querySelectorAll('.am-pill').forEach((x, i) => x.classList.toggle('active', i === preset.styleIdx));
+        });
+      });
+    }
+
+    // Play 6: 360° Harbor Look-Around & WebXR VR / Fullscreen
+    if (ctxPano) {
+      ctxPano.querySelectorAll('[data-pano-look]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pv = ensurePanoViewer();
+          if (!pv) return;
+          const dir = btn.dataset.panoLook;
+          if (orbitBtn) orbitBtn.classList.remove('active');
+          if (dir === 'sunrise') pv.lookAtYaw(0.0, 0.0, 1100);
+          else if (dir === 'easel') pv.lookAtYaw(-2.58, -0.10, 1250);
+          else if (dir === 'ship') pv.lookAtYaw(1.85, 0.02, 1100);
+        });
+      });
+      if (panoPortalBtn) {
+        panoPortalBtn.addEventListener('click', () => {
+          const pv = ensurePanoViewer();
+          if (!pv) return;
+          const on = panoPortalBtn.classList.toggle('active');
+          pv.setPortal(on, 0, 2, 0.5);
+        });
+      }
+      if (vrBtn) {
+        vrBtn.addEventListener('click', async () => {
+          const pv = ensurePanoViewer();
+          if (!pv) return;
+          if (vrBtn.dataset.vrOk === '1') {
+            try { await pv.enterVR(); } catch (e) { console.warn(e); }
+          } else if (stageEl && stageEl.requestFullscreen) {
+            if (document.fullscreenElement) document.exitFullscreen();
+            else stageEl.requestFullscreen();
+          }
+        });
+      }
+    }
+
     loadWorld(Object.keys(cfg.worlds)[0]);
   });
 })();

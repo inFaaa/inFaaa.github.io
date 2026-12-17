@@ -76,26 +76,100 @@
 .am-evo-video{display:none;width:100%;border-radius:6px;border:1px solid var(--faint);background:#16171a}
 .am-evo-video.shown{display:block}
 .am-evo-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.am-evo-strip.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .am-evo-strip.six{grid-template-columns:repeat(6,minmax(0,1fr))}
 .am-evo-thumb{border:1px solid var(--faint);border-radius:6px;overflow:hidden;background:var(--soft);cursor:zoom-in;display:flex;flex-direction:column}
 .am-evo-thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .am-evo-thumb.portrait img{aspect-ratio:4/5;object-fit:cover}
 .am-evo-thumb span{padding:5px 6px;font-size:11px;font-weight:600;color:var(--ink);text-align:center;line-height:1.3;background:var(--paper);border-top:1px solid var(--faint)}
-@media(max-width:720px){.am-grid-2,.am-grid-3,.am-guide-grid,.am-mc-body{grid-template-columns:1fr}.am-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.am-evo-strip,.am-evo-strip.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.am-lens-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:var(--paper);border-bottom:1px solid var(--faint)}
+.am-lens-wrap{padding:14px;background:var(--paper)}
+.am-lens-stage{position:relative;width:100%;max-width:740px;margin:0 auto;border-radius:8px;overflow:hidden;border:1px solid var(--faint);background:#16171a;user-select:none;touch-action:none;cursor:ew-resize}
+.am-lens-stage.portrait{max-width:460px}
+.am-lens-base,.am-lens-top{display:block;width:100%;height:auto;pointer-events:none}
+.am-lens-top{position:absolute;inset:0;height:100%;object-fit:cover;clip-path:inset(0 0 0 50%)}
+.am-lens-line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.45);transform:translateX(-1px);pointer-events:none;z-index:3}
+.am-lens-handle{position:absolute;top:50%;left:50%;width:38px;height:38px;border-radius:99px;background:#fff;border:2px solid #d96b27;color:#d96b27;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);box-shadow:0 3px 12px rgba(0,0,0,.28);pointer-events:none;z-index:4}
+.am-lens-tag{position:absolute;top:12px;padding:4px 10px;border-radius:99px;background:rgba(20,21,24,.72);color:#fff;font-size:11.5px;font-weight:600;backdrop-filter:blur(4px);pointer-events:none;z-index:2}
+.am-lens-tag-l{left:12px}
+.am-lens-tag-r{right:12px;background:rgba(217,107,39,.88)}
+.am-lens-pins{position:absolute;inset:0;z-index:5;pointer-events:none}
+.am-lens-pins.hidden{display:none}
+.am-pin{position:absolute;width:26px;height:26px;border-radius:99px;background:#d96b27;color:#fff;border:2px solid #fff;font-family:var(--mono);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer;pointer-events:auto;transition:transform .15s,background .15s}
+.am-pin:hover,.am-pin.active{transform:translate(-50%,-50%) scale(1.16);background:#181a1f}
+.am-pin-card{max-width:740px;margin:12px auto 0;padding:11px 14px;border:1px solid var(--faint);border-radius:8px;background:var(--soft);font-size:13.5px;line-height:1.58;color:var(--ink)}
+.am-pin-card-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.am-pin-badge{background:#d96b27;color:#fff;font-family:var(--mono);font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px}
+.am-pin-card p{margin:0;color:var(--muted);font-size:13px}
+.am-3d-wrap{padding:14px;background:var(--paper)}
+.am-3d-stage{position:relative;width:100%;aspect-ratio:16/10;border-radius:8px;overflow:hidden;border:1px solid var(--faint);background:#141518;cursor:grab}
+.am-3d-stage:active{cursor:grabbing}
+.am-3d-canvas{display:block;width:100%;height:100%;touch-action:none}
+.am-3d-hud{position:absolute;left:12px;bottom:12px;right:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+.am-3d-hint{padding:5px 10px;border-radius:99px;background:rgba(18,20,24,.72);color:#f3f4f6;font-size:11.5px;backdrop-filter:blur(6px)}
+.am-3d-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(18,20,24,.78);color:#fff;font-size:14px;font-weight:500;z-index:4;transition:opacity .25s}
+.am-3d-status.done{opacity:0;pointer-events:none}
+.am-3d-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px;border:1px solid var(--faint);border-radius:8px;background:var(--soft)}
+.am-3d-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.am-3d-tools input[type="range"]{width:88px;accent-color:#d96b27}
+@media(max-width:720px){.am-grid-2,.am-grid-3,.am-guide-grid,.am-mc-body{grid-template-columns:1fr}.am-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.am-evo-strip,.am-evo-strip.six{grid-template-columns:repeat(2,minmax(0,1fr))}.am-evo-strip.three{grid-template-columns:1fr}.am-3d-stage{aspect-ratio:4/3}}
 </style></head>
 <body class=""><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6l9 6 9-6v12l-9-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>AtelierMind</a><button class="menu-button" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" class="nav" aria-label="Main navigation"><a href="index.html">Home</a></nav></div></header><main id="main" class="article"><div class="crumb"><a class="" href="index.html">Home</a> / Article</div><header class="article-head"><div class="meta">2026-12-03</div><h1>What Did the Artist Leave Out? Counterfactual Inverse Decoupling of Artistic Minds</h1><p class="lede">Most people visiting a museum only see the finished painting on the wall, never the real harbor, river, or light the artist stood before. Our motivation is to help more people truly appreciate art by revealing how a painting comes into being from ordinary reality and how it intertwines with the artist&#x27;s mind and era. By reconstructing a structurally locked counterfactual scene Ŝ and reading the paired delta (Ŝ → I), AtelierMind inverts each artist and career stage into a plug and play mind operator E(artist, t) that is readable, verifiable, and composable across scenes and subjects.</p><div class="byline"><span class="byline-avatar">JH</span><span>Jinfa Huang · University of Rochester</span><div class="language" aria-label="Language"><a href="index.html" aria-current="true">EN</a><a href="zh/index.html" aria-current="false">中文</a></div></div></header><nav class="toc" aria-label="Contents"><div class="toc-inner"><a class="" href="#research-problem">0. Motivation &amp; Research Problem: Seeing How Art Is Born</a><a class="" href="#problem">1. Structural Conservation &amp; Epistemic Masking (H1)</a><a class="" href="#counterfactual-artistx">2. The Zero Memorization Proof: Counterfactual Cloud Erasure on Artist X</a><a class="" href="#blind-cycle">3. Dual Channel Mind Compression: Fixing Overshoot in Blind Self Cycle</a><a class="" href="#cross-artist-temporal">4. Cross Artist Transfer &amp; Discovering Period Indexed Minds E(artist, t)</a><a class="" href="#composable-genre">5. Composable New Art Genres via Selective Scene Routing</a><a class="" href="#roadmap">6. Next Steps: Open Weight Backbones &amp; Full Paper Benchmark</a></div></nav><div class="article-body">
-<div class="am-fig am-evo" id="monet-evolution-video" style="margin-top:20px;">
+<div class="am-fig am-3d" id="step-into-3d" style="margin-top:20px;">
   <div class="am-bar">
-    <span class="am-bar-title">Opening Demo · Plug and Play Mind Operators E(Monet, t) Across 55 Years</span>
+    <span class="am-bar-title">Step Into the Painting · Real Time 60 FPS 3D Gaussian Splatting World (I → S* → 3DGS)</span>
     <div class="am-pills">
-      <button class="am-pill active" data-evo="sun" data-note="Plug and play mind operators E(Monet, t): we invert Monet's 1867, 1872, 1894, and 1922 eras into reusable operators and plug all four into the exact same locked 1872 Le Havre harbor scene Ŝ*, tracing 55 years from early Realism through the real 1872 Impression Sunrise to 1894 chromatic light and 1922 late cataract abstraction.">1 · Monet Sunrise (1867 to 1922)</button>
-      <button class="am-pill" data-evo="vg" data-note="True plug and play cross domain transfer: we invert Van Gogh's 1889 Self Portrait into a swirl free 1889 photograph Ŝ*, then plug the exact same four landscape derived Monet era operators (1867, 1872, 1894, and 1922) directly onto Van Gogh's portrait without retraining.">2 · Van Gogh by Monet (4 Eras)</button>
+      <button type="button" class="am-pill active" data-3d-world="sunrise">1 · Sunrise 3D</button>
+      <button type="button" class="am-pill" data-3d-world="rouen">2 · Rouen Cathedral 3D</button>
+      <button type="button" class="am-pill" data-3d-world="vg_portrait">3 · Van Gogh 3D</button>
+      <button type="button" class="am-pill" data-3d-world="sunrise_direct">Compare: Direct Painting 3D</button>
+    </div>
+  </div>
+  <div class="am-3d-wrap">
+    <div class="am-3d-stage">
+      <canvas class="am-3d-canvas"></canvas>
+      <div class="am-3d-status">Loading real time 3D Gaussian Splatting world...</div>
+      <div class="am-3d-hud">
+        <span class="am-3d-hint">Drag to orbit · Scroll to step inside · Shift + Drag to pan</span>
+      </div>
+    </div>
+    <div class="am-3d-controls">
+      <div class="am-pills" data-3d-styles></div>
+      <div class="am-3d-tools">
+        <label style="display:flex;align-items:center;gap:6px;">
+          <span>Brush scale</span>
+          <input type="range" min="0.55" max="1.55" step="0.05" value="1.0" data-3d-scale>
+        </label>
+        <button type="button" class="am-pill active" data-3d-orbit>Auto orbit</button>
+        <button type="button" class="am-pill" data-3d-reset>Reset view</button>
+      </div>
+    </div>
+  </div>
+  <div class="am-note" data-3d-note>Built from recovered Le Havre harbor reality S* via Apple SHARP feed forward 3DGS (155K Gaussians). Drag to orbit, scroll to walk into the harbor, and switch live at 60 FPS across Real Harbor, Monet 1867 to 1922, and Van Gogh.</div>
+  <script type="application/json">{"zh": false, "loading_text": "Loading real time 3D Gaussian Splatting world...", "no_webgl": "WebGL2 is needed to render real time 3D Gaussian Splats.", "worlds": {"sunrise": {"url": "media/sunrise_3d.am3d", "default_style": 0, "note": "Built from recovered Le Havre harbor reality S* via Apple SHARP feed forward 3DGS (155K Gaussians). Drag to orbit, scroll to walk into the harbor, and switch live at 60 FPS across Real Harbor, Monet 1867 to 1922, and Van Gogh."}, "rouen": {"url": "media/rouen_3d.am3d", "default_style": 0, "note": "Step inside 1894 Rouen Cathedral plaza: recovered stone Gothic arches yield crisp 3D depth, letting you switch instantaneously between Real Stone Cathedral, Monet 1894 sunlit haze, and Van Gogh sculpted impasto."}, "vg_portrait": {"url": "media/vg_portrait_3d.am3d", "default_style": 0, "note": "Step around Vincent van Gogh in 3D: lifted from our swirl free 1889 inverse portrait S* via 3DGS, with live 60 FPS morphing across 1889 Real Photo, Original Van Gogh, and Monet 1867 to 1922."}, "sunrise_direct": {"url": "media/sunrise_direct_3d.am3d", "default_style": 0, "note": "Direct Painting to 3DGS baseline (skipping S*): Apple SHARP collapses Monet's misty painting into a flat 0.12 m canvas wall (z = 1.22 to 1.34 m), whereas recovering S* first unlocks 239.9 m of true harbor depth (boats at 3 to 5 m, port cranes at 48 m, and sky at 242 m)."}}}</script>
+</div>
+
+
+<div class="am-fig am-evo" id="monet-evolution-video">
+  <div class="am-bar">
+    <span class="am-bar-title">Video Gallery · Monet → Reality → Van Gogh & 55 Year Career Evolution</span>
+    <div class="am-pills">
+      <button class="am-pill active" data-evo="m2vg" data-note="Core Demo: First recover the crisp real physical scene S* from a Monet painting (Impression Sunrise, Rouen Cathedral, and Water Lilies), then repaint that exact reality through Van Gogh's eyes, avoiding Monet fog and pastel leakage.">1 · Monet → Reality → Van Gogh</button>
+      <button class="am-pill " data-evo="sun" data-note="Plug and play mind operators E(Monet, t): we invert Monet's 1867, 1872, 1894, and 1922 eras into reusable operators and plug all four into the exact same locked 1872 Le Havre harbor scene Ŝ*, tracing 55 years from early Realism through the real 1872 Impression Sunrise to 1894 chromatic light and 1922 late cataract abstraction.">2 · Monet Sunrise (55 Years)</button>
+      <button class="am-pill" data-evo="vg" data-note="True plug and play cross domain transfer: we invert Van Gogh's 1889 Self Portrait into a swirl free 1889 photograph Ŝ*, then plug the exact same four landscape derived Monet era operators (1867, 1872, 1894, and 1922) directly onto Van Gogh's portrait without retraining.">3 · Van Gogh by Monet (4 Eras)</button>
     </div>
   </div>
   <div class="am-evo-stage">
-    <video class="am-evo-video shown" data-key="sun" src="media/monet_sunrise_evolution.mp4" controls autoplay loop muted playsinline></video>
+    <video class="am-evo-video shown" data-key="m2vg" src="media/monet_to_vangogh_demo.mp4" controls autoplay loop muted playsinline></video>
+    <video class="am-evo-video " data-key="sun" src="media/monet_sunrise_evolution.mp4" controls loop muted playsinline></video>
     <video class="am-evo-video" data-key="vg" src="media/vg_monet_eras.mp4" controls loop muted playsinline></video>
-    <div class="am-evo-strip" data-key="sun">
+    
+    <div class="am-evo-strip three" data-key="m2vg">
+      <div class="am-evo-thumb"><img src="media/sun_ag_vg.webp" alt="Impression Sunrise via Reality S* to Van Gogh"><span>Sunrise → S* → Van Gogh</span></div>
+      <div class="am-evo-thumb"><img src="media/rouen_ag_vg.webp" alt="Rouen Cathedral via Reality S* to Van Gogh"><span>Rouen → S* → Van Gogh</span></div>
+      <div class="am-evo-thumb"><img src="media/wl_ag_vg.webp" alt="Water Lilies via Reality S* to Van Gogh"><span>Water Lilies → S* → Van Gogh</span></div>
+    </div>
+    <div class="am-evo-strip" data-key="sun" style="display:none">
       <div class="am-evo-thumb"><img src="media/evo_sun_s0.webp" alt="Locked Le Havre harbor reality Ŝ*"><span>0 · Reality Ŝ*</span></div>
       <div class="am-evo-thumb"><img src="media/evo_sun_1867.webp" alt="Early Realist Monet (1867 Sainte Adresse delta)"><span>1 · Early 1867</span></div>
       <div class="am-evo-thumb"><img src="media/evo_sun_1872.webp" alt="Real 1872 Monet Impression Sunrise"><span>2 · 1872 Real</span></div>
@@ -111,7 +185,43 @@
       <div class="am-evo-thumb portrait"><img src="media/evo_vg_1922.webp" alt="Van Gogh painted by 1922 Late Cataract Monet"><span>Monet 1922</span></div>
     </div>
   </div>
-  <div class="am-note" data-evo-note>Plug and play mind operators E(Monet, t): we invert Monet's 1867, 1872, 1894, and 1922 eras into reusable operators and plug all four into the exact same locked 1872 Le Havre harbor scene Ŝ*, tracing 55 years from early Realism through the real 1872 Impression Sunrise to 1894 chromatic light and 1922 late cataract abstraction.</div>
+  <div class="am-note" data-evo-note>Core Demo: First recover the crisp real physical scene S* from a Monet painting (Impression Sunrise, Rouen Cathedral, and Water Lilies), then repaint that exact reality through Van Gogh's eyes, avoiding Monet fog and pastel leakage.</div>
+</div>
+
+
+<div class="am-fig am-lens" id="art-lens-studio">
+  <div class="am-bar">
+    <span class="am-bar-title">Art Appreciation Lens · Drag Curtain to Compare Reality S* vs Paintings + Click Hotspot Pins</span>
+    <div class="am-pills">
+      <button type="button" class="am-pill active" data-lens-scene="sunrise">Sunrise (1872)</button>
+      <button type="button" class="am-pill" data-lens-scene="rouen">Rouen Cathedral</button>
+      <button type="button" class="am-pill" data-lens-scene="vg_self">Van Gogh Self Portrait</button>
+      <button type="button" class="am-pill" data-lens-scene="gren">La Grenouillère (1869)</button>
+    </div>
+  </div>
+  <div class="am-lens-controls">
+    <div class="am-pills" data-lens-opts></div>
+    <button type="button" class="am-pill" data-pin-toggle data-hide="Hide Pins" data-show="Show Pins">Hide Pins</button>
+  </div>
+  <div class="am-lens-wrap">
+    <div class="am-lens-stage">
+      <img class="am-lens-base" src="media/sun_sa.webp" alt="Recovered Reality">
+      <img class="am-lens-top" src="media/sun_ag_vg.webp" alt="Artist Painting">
+      <div class="am-lens-line"></div>
+      <div class="am-lens-handle">↔</div>
+      <span class="am-lens-tag am-lens-tag-l">Recovered Reality S*</span>
+      <span class="am-lens-tag am-lens-tag-r">Van Gogh (via S*)</span>
+      <div class="am-lens-pins"></div>
+    </div>
+    <div class="am-pin-card">
+      <div class="am-pin-card-head">
+        <span class="am-pin-badge" data-pin-badge>#1</span>
+        <strong data-pin-title></strong>
+      </div>
+      <p data-pin-body></p>
+    </div>
+  </div>
+  <script type="application/json">{"sunrise": {"portrait": false, "base_src": "media/sun_sa.webp", "base_label": "Recovered Reality S*", "lenses": [{"label": "Van Gogh (via S*)", "src": "media/sun_ag_vg.webp"}, {"label": "1872 Monet Real", "src": "media/sun_orig.webp"}, {"label": "Monet 1867 Early", "src": "media/evo_sun_1867.webp"}, {"label": "Monet 1894 Mid", "src": "media/evo_sun_1894.webp"}, {"label": "Monet 1922 Late", "src": "media/evo_sun_1922.webp"}], "pins": [{"x": 27, "y": 35, "title": "Distant Port Masts & Cranes", "text": "In recovered reality S*, crisp masts and factory smoke define the industrial harbor. Monet 1872 dissolves them into blue grey mist, while Van Gogh rebuilds them with dark inked contours and swirling cobalt smoke."}, {"x": 61, "y": 31, "title": "The Isolated Vermilion Sun", "text": "Drag across the sun: Monet removes natural white sky glare so the orange disc vibrates directly against cool mist. In 1894 and 1922, the glow expands across the entire sky in rose gold and molten rust."}, {"x": 47, "y": 71, "title": "Foreground Rowboats", "text": "Both Monet and Van Gogh lock the exact boat positions, yet Monet compresses them into quiet dark silhouettes while Van Gogh carves out turbulent reflective waves around the hull."}]}, "rouen": {"portrait": true, "base_src": "media/rouen_sa.webp", "base_label": "Real Gothic Facade S*", "lenses": [{"label": "Van Gogh (via S*)", "src": "media/rouen_ag_vg.webp"}, {"label": "1894 Monet Real", "src": "media/rouen_orig.webp"}], "pins": [{"x": 54, "y": 16, "title": "Gothic Spires Against the Sky", "text": "Monet melts stone pinnacles into shimmering warm air, whereas Van Gogh locks crisp spire silhouettes against deep swirling ultramarine."}, {"x": 50, "y": 46, "title": "Rose Window & Stone Relief", "text": "Because 1894 glare dissolved 30.4% of fine stone reliefs in Monet's original, recovering S* restores the underlying Gothic masonry before Van Gogh re carves it in bold impasto."}, {"x": 48, "y": 79, "title": "Portal Shadows", "text": "Notice how natural dark stone shadows in S* turn into warm violet apricot in Monet and electric indigo gold in Van Gogh."}]}, "vg_self": {"portrait": true, "base_src": "media/evo_vg_s0.webp", "base_label": "Inverse 1889 Photo S*", "lenses": [{"label": "1889 Van Gogh Orig", "src": "media/evo_vg_orig.webp"}, {"label": "Monet 1867", "src": "media/evo_vg_1867.webp"}, {"label": "Monet 1872", "src": "media/evo_vg_1872.webp"}, {"label": "Monet 1894", "src": "media/evo_vg_1894.webp"}, {"label": "Monet 1922", "src": "media/evo_vg_1922.webp"}], "pins": [{"x": 22, "y": 24, "title": "Studio Wall vs Emotional Space", "text": "In the inverted 1889 photograph S*, the wall behind Vincent is calm matte plaster. Switch lenses to watch it turn into Van Gogh's turquoise vortex, Monet's 1872 dawn mist, 1894 pastel light, or 1922 molten fire."}, {"x": 49, "y": 38, "title": "Gaze & Facial Light", "text": "Exact facial landmark alignment keeps Vincent's intense gaze locked across every era, isolating pure artistic shifts in shadow color and brushwork."}, {"x": 72, "y": 78, "title": "Wool Jacket Boundaries", "text": "In 1867 Monet keeps firm tailored folds. By 1872 and 1922, the outer shoulder dissolves smoothly into surrounding atmospheric strokes."}]}, "gren": {"portrait": false, "base_src": "media/gren_s.webp", "base_label": "Inverse 1869 Seine S*", "lenses": [{"label": "1869 Monet Real", "src": "media/gren_monet.webp"}, {"label": "1869 Renoir Real GT", "src": "media/gren_gt.webp"}, {"label": "Blind Early Renoir Pred", "src": "media/gren_c1869.webp"}], "pins": [{"x": 22, "y": 28, "title": "Canopy Shade Floor (p10)", "text": "Both 1869 Monet and 1869 Renoir still kept deep Barbizon shadows beneath the trees, which our period matched 1867 to 1870 Renoir operator reproduced within 1.9 luminance units."}, {"x": 54, "y": 48, "title": "People on the Island", "text": "Monet turns bathers into bold dark geometric marks, whereas Renoir zooms into warm sunlit dresses and lively human warmth."}, {"x": 58, "y": 78, "title": "Seine Water Reflections", "text": "Monet cuts the river into broad dark horizontal slabs. Renoir breaks the exact same water into lighter, flickering feathered dabs."}]}}</script>
 </div>
 
 <div class="film" data-film="ateliermind-story"></div>
@@ -424,7 +534,8 @@ I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_v
   author={Huang, Jinfa},
   year={2026},
   note={Research Preview, University of Rochester}
-}</code></pre></div></div></main><footer class="footer"><div class="wrap"><div>AtelierMind<br><small>Jinfa Huang · Research Preview (Phase 0A and 0B Verified). All metrics are computed by deterministic Python CV scripts, and all museum scans are public domain.</small></div><div><div class="language" aria-label="Language"><a href="index.html" aria-current="true">EN</a><a href="zh/index.html" aria-current="false">中文</a></div><a class="" href="https://wenhaochai.com/">Design reference</a></div></div></footer><script>
+}</code></pre></div></div></main><footer class="footer"><div class="wrap"><div>AtelierMind<br><small>Jinfa Huang · Research Preview (Phase 0A and 0B Verified). All metrics are computed by deterministic Python CV scripts, and all museum scans are public domain.</small></div><div><div class="language" aria-label="Language"><a href="index.html" aria-current="true">EN</a><a href="zh/index.html" aria-current="false">中文</a></div><a class="" href="https://wenhaochai.com/">Design reference</a></div></div></footer><script src="assets/splat3d.js"></script>
+<script>
 (function(){
   document.querySelectorAll('.am-fig[data-group]').forEach(fig => {
     const pills = fig.querySelectorAll('.am-pill[data-choice]');
@@ -635,6 +746,209 @@ I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_v
       });
     }
     render(curKey);
+  });
+
+  document.querySelectorAll('.am-lens').forEach(box => {
+    const dataEl = box.querySelector('script[type="application/json"]');
+    if (!dataEl) return;
+    const scenes = JSON.parse(dataEl.textContent);
+    const stage = box.querySelector('.am-lens-stage');
+    const baseImg = box.querySelector('.am-lens-base');
+    const topImg = box.querySelector('.am-lens-top');
+    const line = box.querySelector('.am-lens-line');
+    const handle = box.querySelector('.am-lens-handle');
+    const tagL = box.querySelector('.am-lens-tag-l');
+    const tagR = box.querySelector('.am-lens-tag-r');
+    const lensBar = box.querySelector('[data-lens-opts]');
+    const pinsBox = box.querySelector('.am-lens-pins');
+    const pinBadge = box.querySelector('[data-pin-badge]');
+    const pinTitle = box.querySelector('[data-pin-title]');
+    const pinBody = box.querySelector('[data-pin-body]');
+    const pinToggle = box.querySelector('[data-pin-toggle]');
+
+    let curScene = Object.keys(scenes)[0];
+    let curLensIdx = 0;
+    let curPinIdx = 0;
+    let pos = 50;
+    let dragging = false;
+
+    function setPos(pct) {
+      pos = Math.max(4, Math.min(96, pct));
+      topImg.style.clipPath = 'inset(0 0 0 ' + pos.toFixed(1) + '%)';
+      line.style.left = pos.toFixed(1) + '%';
+      handle.style.left = pos.toFixed(1) + '%';
+    }
+
+    function selectPin(idx) {
+      const sc = scenes[curScene];
+      curPinIdx = idx;
+      const p = sc.pins[idx] || sc.pins[0];
+      pinsBox.querySelectorAll('.am-pin').forEach((el, i) => el.classList.toggle('active', i === idx));
+      if (p) {
+        pinBadge.textContent = '#' + (idx + 1);
+        pinTitle.textContent = p.title;
+        pinBody.textContent = p.text;
+      }
+    }
+
+    function renderScene(key) {
+      curScene = key;
+      curLensIdx = 0;
+      const sc = scenes[key];
+      if (!sc) return;
+      stage.classList.toggle('portrait', Boolean(sc.portrait));
+      baseImg.src = sc.base_src;
+      baseImg.alt = sc.base_label;
+      tagL.textContent = sc.base_label;
+
+      lensBar.innerHTML = '';
+      sc.lenses.forEach((ln, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'am-pill' + (i === 0 ? ' active' : '');
+        b.textContent = ln.label;
+        b.addEventListener('click', () => {
+          curLensIdx = i;
+          lensBar.querySelectorAll('.am-pill').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          topImg.src = ln.src;
+          topImg.alt = ln.label;
+          tagR.textContent = ln.label;
+        });
+        lensBar.appendChild(b);
+      });
+      topImg.src = sc.lenses[0].src;
+      topImg.alt = sc.lenses[0].label;
+      tagR.textContent = sc.lenses[0].label;
+
+      pinsBox.innerHTML = '';
+      sc.pins.forEach((p, i) => {
+        const pb = document.createElement('button');
+        pb.type = 'button';
+        pb.className = 'am-pin' + (i === 0 ? ' active' : '');
+        pb.style.left = p.x + '%';
+        pb.style.top = p.y + '%';
+        pb.textContent = String(i + 1);
+        pb.title = p.title;
+        pb.addEventListener('pointerdown', e => e.stopPropagation());
+        pb.addEventListener('click', e => { e.stopPropagation(); selectPin(i); });
+        pinsBox.appendChild(pb);
+      });
+      selectPin(0);
+      setPos(50);
+    }
+
+    function updateFromClientX(clientX) {
+      const r = stage.getBoundingClientRect();
+      if (!r.width) return;
+      setPos((clientX - r.left) / r.width * 100);
+    }
+
+    stage.addEventListener('pointerdown', e => {
+      if (e.target.closest('.am-pin')) return;
+      dragging = true;
+      stage.setPointerCapture && stage.setPointerCapture(e.pointerId);
+      updateFromClientX(e.clientX);
+    });
+    stage.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      updateFromClientX(e.clientX);
+    });
+    const stopDrag = () => { dragging = false; };
+    stage.addEventListener('pointerup', stopDrag);
+    stage.addEventListener('pointercancel', stopDrag);
+
+    box.querySelectorAll('[data-lens-scene]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        box.querySelectorAll('[data-lens-scene]').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        renderScene(btn.dataset.lensScene);
+      });
+    });
+
+    if (pinToggle) {
+      pinToggle.addEventListener('click', () => {
+        const hid = pinsBox.classList.toggle('hidden');
+        pinToggle.textContent = hid ? pinToggle.dataset.show : pinToggle.dataset.hide;
+      });
+    }
+    renderScene(curScene);
+  });
+
+  document.querySelectorAll('.am-3d').forEach(box => {
+    const dataEl = box.querySelector('script[type="application/json"]');
+    const canvas = box.querySelector('.am-3d-canvas');
+    if (!dataEl || !canvas || typeof window.AtelierSplatViewer !== 'function') return;
+    const cfg = JSON.parse(dataEl.textContent);
+    const statusEl = box.querySelector('.am-3d-status');
+    const styleBar = box.querySelector('[data-3d-styles]');
+    const noteEl = box.querySelector('[data-3d-note]');
+    const orbitBtn = box.querySelector('[data-3d-orbit]');
+    const resetBtn = box.querySelector('[data-3d-reset]');
+    const scaleInp = box.querySelector('[data-3d-scale]');
+    let viewer = null;
+    try {
+      viewer = new window.AtelierSplatViewer(canvas, {
+        onUserInteract: () => { if (orbitBtn) orbitBtn.classList.remove('active'); }
+      });
+    } catch (e) {
+      statusEl.textContent = cfg.no_webgl || 'WebGL2 unavailable';
+      return;
+    }
+
+    async function loadWorld(key) {
+      const w = cfg.worlds[key];
+      if (!w) return;
+      statusEl.textContent = cfg.loading_text || 'Loading 3DGS world...';
+      statusEl.classList.remove('done');
+      if (noteEl) noteEl.textContent = w.note || '';
+      try {
+        const meta = await viewer.loadURL(w.url, w.default_style || 0);
+        styleBar.innerHTML = '';
+        meta.styles.forEach((st, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'am-pill' + (idx === (w.default_style || 0) ? ' active' : '');
+          b.textContent = cfg.zh ? st.zh : st.en;
+          b.addEventListener('click', () => {
+            styleBar.querySelectorAll('.am-pill').forEach(x => x.classList.remove('active'));
+            b.classList.add('active');
+            viewer.setStyle(idx, false);
+          });
+          styleBar.appendChild(b);
+        });
+        viewer.autoOrbit = true;
+        if (orbitBtn) orbitBtn.classList.add('active');
+        statusEl.classList.add('done');
+      } catch (err) {
+        statusEl.textContent = '3D load error: ' + err.message;
+      }
+    }
+
+    box.querySelectorAll('[data-3d-world]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        box.querySelectorAll('[data-3d-world]').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        loadWorld(btn.dataset['3dWorld']);
+      });
+    });
+    if (orbitBtn) {
+      orbitBtn.addEventListener('click', () => {
+        viewer.autoOrbit = !viewer.autoOrbit;
+        orbitBtn.classList.toggle('active', viewer.autoOrbit);
+      });
+    }
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        viewer.resetCamera();
+      });
+    }
+    if (scaleInp) {
+      scaleInp.addEventListener('input', () => {
+        viewer.setScaleMul(parseFloat(scaleInp.value));
+      });
+    }
+    loadWorld(Object.keys(cfg.worlds)[0]);
   });
 })();
 </script></body></html>

@@ -137,12 +137,32 @@
 .am-3d-depth-tbl th{font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);background:var(--soft)}
 .am-3d-depth-tbl td.num{font-family:var(--mono);font-size:11.5px}
 .am-3d-depth-tbl tr.hi td.gain{color:#15803d;font-weight:700}
-@media(max-width:720px){.am-grid-2,.am-grid-3,.am-guide-grid,.am-mc-body{grid-template-columns:1fr}.am-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.am-evo-strip,.am-evo-strip.six{grid-template-columns:repeat(2,minmax(0,1fr))}.am-evo-strip.three{grid-template-columns:1fr}.am-3d-stage{aspect-ratio:4/3}}
+.am-3d-caption{position:absolute;left:14px;top:14px;right:14px;padding:8px 13px;border-radius:8px;background:rgba(16,18,22,.82);color:#fff;font-size:13px;line-height:1.48;backdrop-filter:blur(8px);z-index:3;display:none;pointer-events:none;border-left:3px solid #d96b27}
+.am-3d-caption.shown{display:block}
+.am-3d-empathy{display:flex;flex-direction:column;gap:10px;padding-top:8px;border-top:1px solid var(--faint)}
+.am-3d-empathy.hidden,.am-3d-lab.hidden{display:none}
+.am-3d-lab{display:flex;flex-direction:column;gap:9px;padding-top:8px;border-top:1px solid var(--faint)}
+.am-3d-subhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:600;color:var(--ink)}
+.am-3d-decon-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.am-decon-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;border-radius:7px;border:1px solid var(--faint);background:var(--paper);color:var(--ink);font-size:12px;cursor:pointer;text-align:left;transition:all .16s}
+.am-decon-btn span.step-k{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.am-decon-btn strong{font-size:12px;font-weight:600}
+.am-decon-btn:hover{border-color:#d96b27}
+.am-decon-btn.active{background:rgba(217,107,39,.13);border-color:#d96b27;color:#9a3412}
+.am-decon-btn.active span.step-k{color:#d96b27;font-weight:700}
+.am-3d-xray-bar{display:none;flex-direction:column;gap:6px;padding:9px 11px;border-radius:7px;background:#181b22;color:#e5e7eb;font-size:12.5px;line-height:1.5}
+.am-3d-xray-bar.shown{display:flex}
+.am-3d-xray-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;font-weight:600}
+.am-xray-dot{display:inline-block;width:9px;height:9px;border-radius:99px;margin-right:5px;vertical-align:middle}
+.am-3d-story-box{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:8px;border:1px solid var(--faint);background:var(--paper)}
+.am-3d-story-body{font-size:13px;line-height:1.62;color:var(--ink);margin:0}
+.am-3d-story-quote{margin:0;padding:7px 10px;border-left:3px solid #d96b27;background:var(--soft);border-radius:0 6px 6px 0;font-size:12px;line-height:1.55;color:var(--muted);font-style:italic}
+@media(max-width:720px){.am-grid-2,.am-grid-3,.am-guide-grid,.am-mc-body{grid-template-columns:1fr}.am-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.am-evo-strip,.am-evo-strip.six{grid-template-columns:repeat(2,minmax(0,1fr))}.am-evo-strip.three{grid-template-columns:1fr}.am-3d-stage{aspect-ratio:4/3}.am-3d-decon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body class=""><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6l9 6 9-6v12l-9-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>AtelierMind</a><button class="menu-button" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" class="nav" aria-label="Main navigation"><a href="index.html">Home</a></nav></div></header><main id="main" class="article"><div class="crumb"><a class="" href="index.html">Home</a> / Article</div><header class="article-head"><div class="meta">2026-12-03</div><h1>What Did the Artist Leave Out? Counterfactual Inverse Decoupling of Artistic Minds</h1><p class="lede">Most people visiting a museum only see the finished painting on the wall, never the real harbor, river, or light the artist stood before. Our motivation is to help more people truly appreciate art by revealing how a painting comes into being from ordinary reality and how it intertwines with the artist&#x27;s mind and era. By reconstructing a structurally locked counterfactual scene Ŝ and reading the paired delta (Ŝ → I), AtelierMind inverts each artist and career stage into a plug and play mind operator E(artist, t) that is readable, verifiable, and composable across scenes and subjects.</p><div class="byline"><span class="byline-avatar">JH</span><span>Jinfa Huang · University of Rochester</span><div class="language" aria-label="Language"><a href="index.html" aria-current="true">EN</a><a href="zh/index.html" aria-current="false">中文</a></div></div></header><nav class="toc" aria-label="Contents"><div class="toc-inner"><a class="" href="#research-problem">0. Motivation &amp; Research Problem: Seeing How Art Is Born</a><a class="" href="#problem">1. Structural Conservation &amp; Epistemic Masking (H1)</a><a class="" href="#counterfactual-artistx">2. The Zero Memorization Proof: Counterfactual Cloud Erasure on Artist X</a><a class="" href="#blind-cycle">3. Dual Channel Mind Compression: Fixing Overshoot in Blind Self Cycle</a><a class="" href="#cross-artist-temporal">4. Cross Artist Transfer &amp; Discovering Period Indexed Minds E(artist, t)</a><a class="" href="#composable-genre">5. Composable New Art Genres via Selective Scene Routing</a><a class="" href="#roadmap">6. Next Steps: Open Weight Backbones &amp; Full Paper Benchmark</a></div></nav><div class="article-body">
 <div class="am-fig am-3d" id="step-into-3d" style="margin-top:20px;">
   <div class="am-bar">
-    <span class="am-bar-title">Step Into the Painting · Interactive 60 FPS 3DGS & 360° World Studio (8 Worlds · 6 Live Modes)</span>
+    <span class="am-bar-title">Step Into the Painting · 3D Mind Empathy Gallery & Real Time 60 FPS Studio (8 Worlds)</span>
     <div class="am-pills">
       <button type="button" class="am-pill active" data-3d-world="sunrise">1 · Sunrise 3D</button>
       <button type="button" class="am-pill" data-3d-world="rouen">2 · Rouen 24h Sun</button>
@@ -159,6 +179,7 @@
     <div class="am-3d-stage">
       <canvas class="am-3d-canvas"></canvas>
       <canvas class="am-3d-pano hidden"></canvas>
+      <div class="am-3d-caption" data-3d-caption></div>
       <div class="am-3d-status">Loading real time 3D Gaussian Splatting world...</div>
       <div class="am-3d-hud">
         <span class="am-3d-hint" data-3d-hint>Drag to orbit · Scroll to step inside · Shift + Drag to pan</span>
@@ -198,20 +219,64 @@
     <div class="am-3d-controls">
       <div class="am-3d-row">
         <div class="am-pills" data-3d-styles></div>
-        <div class="am-pills" data-3d-modes>
-          <button type="button" class="am-pill active" data-3d-mode="normal">Full World</button>
-          <button type="button" class="am-pill" data-3d-mode="portal">3D Style Portal</button>
-          <button type="button" class="am-pill" data-3d-mode="depth">3D Depth Blend</button>
+        <div class="am-pills">
+          <button type="button" class="am-pill active" data-3d-tab="empathy">Understand Artist Mind</button>
+          <button type="button" class="am-pill" data-3d-tab="lab">3D Creative Lab</button>
+          <button type="button" class="am-pill" data-3d-audio>Soundscape Off</button>
         </div>
       </div>
 
-      <div class="am-3d-split-bar" data-3d-splitbar>
-        <label><span>Left / Near</span><select data-3d-sela></select></label>
-        <label><span>Right / Far</span><select data-3d-selb></select></label>
-        <label><span data-3d-split-lbl>Portal plane</span><input type="range" min="0.06" max="0.94" step="0.01" value="0.50" data-3d-split></label>
+      <div class="am-3d-empathy" data-pane="empathy">
+        <div data-decon-section style="display:flex;flex-direction:column;gap:8px;">
+          <div class="am-3d-subhead">
+            <span>Re Enact the Artist's Choices · Toggle 4 Layers from Reality S* to Masterpiece</span>
+            <div class="am-pills">
+              <button type="button" class="am-pill am-accent" data-decon-replay>Play 4 Step Creation</button>
+              <button type="button" class="am-pill" data-3d-xray>Mind X Ray: Focus vs Omission</button>
+            </div>
+          </div>
+          <div class="am-3d-decon-grid" data-decon-grid></div>
+          <div class="am-3d-xray-bar" data-xray-bar>
+            <div class="am-3d-xray-legend">
+              <span><i class="am-xray-dot" style="background:#f97316"></i>Warm Orange = Artist Obsessive Focus & Amplification</span>
+              <span><i class="am-xray-dot" style="background:#38bdf8"></i>Cool Blue = Reality Clutter Quietly Erased</span>
+            </div>
+            <div data-xray-text></div>
+          </div>
+        </div>
+
+        <div class="am-3d-story-box">
+          <div class="am-3d-subhead">
+            <span>By the Artist's Easel · Guided Story Beats & Historical Letters</span>
+            <button type="button" class="am-pill" data-story-speak>Read Aloud</button>
+          </div>
+          <div class="am-pills" data-story-pills></div>
+          <p class="am-3d-story-body" data-story-body></p>
+          <blockquote class="am-3d-story-quote" data-story-quote></blockquote>
+        </div>
       </div>
 
-      <div class="am-3d-row">
+      <div class="am-3d-lab hidden" data-pane="lab">
+        <div class="am-3d-row">
+          <div class="am-pills" data-3d-modes>
+            <button type="button" class="am-pill active" data-3d-mode="normal">Full World</button>
+            <button type="button" class="am-pill" data-3d-mode="portal">3D Style Portal</button>
+            <button type="button" class="am-pill" data-3d-mode="depth">3D Depth Blend</button>
+          </div>
+          <div class="am-pills">
+            <button type="button" class="am-pill am-accent" data-3d-tour data-splat-only>Fly Into Painting</button>
+            <button type="button" class="am-pill" data-3d-living>Living Canvas</button>
+            <button type="button" class="am-pill active" data-3d-orbit>Auto orbit</button>
+            <button type="button" class="am-pill" data-3d-reset>Reset view</button>
+          </div>
+        </div>
+
+        <div class="am-3d-split-bar" data-3d-splitbar>
+          <label><span>Left / Near</span><select data-3d-sela></select></label>
+          <label><span>Right / Far</span><select data-3d-selb></select></label>
+          <label><span data-3d-split-lbl>Portal plane</span><input type="range" min="0.06" max="0.94" step="0.01" value="0.50" data-3d-split></label>
+        </div>
+
         <div class="am-3d-tools">
           <label data-splat-only>
             <span>Explode layers</span>
@@ -221,12 +286,6 @@
             <span>Brush scale</span>
             <input type="range" min="0.55" max="1.55" step="0.05" value="1.0" data-3d-scale>
           </label>
-        </div>
-        <div class="am-pills">
-          <button type="button" class="am-pill am-accent" data-3d-tour data-splat-only>Fly Into Painting</button>
-          <button type="button" class="am-pill" data-3d-living>Living Canvas</button>
-          <button type="button" class="am-pill active" data-3d-orbit>Auto orbit</button>
-          <button type="button" class="am-pill" data-3d-reset>Reset view</button>
         </div>
       </div>
     </div>
@@ -257,8 +316,8 @@
       </table>
     </details>
   </div>
-  <div class="am-note" data-3d-note>1872 Le Havre Harbor (239.9 m true 3D depth vs 0.12 m direct painting collapse). Try the 3D Spatial Portal, Depth Split Blending, Exploded Depth Layers, Living Brushstrokes, or One Click Fly Into Painting above.</div>
-  <script type="application/json">{"zh": false, "loading_text": "Loading real time 3D Gaussian Splatting world...", "no_webgl": "WebGL2 is needed to render real time 3D Gaussian Splats.", "labels": {"loading_360": "Loading 360° 1872 Le Havre harbor panorama...", "hint_3d": "Drag to orbit · Scroll to step inside · Shift + Drag to pan", "hint_360": "Drag 360° to look all around · Scroll to zoom FOV · Turn back to find Monet's easel", "portal_cut": "Portal plane", "depth_cut": "Depth boundary", "enter_vr": "Enter WebXR VR", "fullscreen_360": "Fullscreen 360°", "tour_phases": {"step_in": "Tour 1/4 · Stepping into recovered reality S*", "portal": "Tour 2/4 · Sweeping 3D spatial style portal", "morph": "Tour 3/4 · Morphing across eras and artistic minds", "explode": "Tour 4/4 · Exploding 3D painting depth layers"}}, "worlds": {"sunrise": {"kind": "splat", "url": "media/sunrise_3d.am3d", "default_style": 0, "note": "1872 Le Havre Harbor (239.9 m true 3D depth vs 0.12 m direct painting collapse). Try the 3D Spatial Portal, Depth Split Blending, Exploded Depth Layers, Living Brushstrokes, or One Click Fly Into Painting above."}, "rouen": {"kind": "splat", "url": "media/rouen_3d.am3d", "default_style": 2, "note": "Rouen Cathedral 24 Hour 3D Sun Timeline (190.6 m true stone depth vs 0.91 m direct collapse). Drag the sun timeline above to scrub smoothly in 3D from 06:00 Blue Dawn through 10:30 Real Stone and 13:00 Midday Monet to 18:00 Crimson Sunset and 22:00 Van Gogh Night."}, "gren": {"kind": "splat", "url": "media/gren_3d.am3d", "default_style": 1, "note": "1869 La Grenouillère Dual Easel 3D Experience (125.3 m Seine river depth). Click the camera buttons above to physically glide two steps right along the riverbank from Monet's easel to Renoir's easel while the 3D world morphs between both masters."}, "qianli": {"kind": "splat", "url": "media/qianli_3d.am3d", "default_style": 1, "note": "Wang Ximeng, A Thousand Li of Rivers and Mountains (1113): Direct silk scroll to 3DGS collapses to 0.07 m flat silk. Recovering emerald karst reality S* unlocks 403.7 m of navigable Song mountain valley (5497× depth gain), switchable live among Real Karst Aerial, 1113 Song Blue Green, and Van Gogh Impasto."}, "wave": {"kind": "splat", "url": "media/wave_3d.am3d", "default_style": 1, "note": "Katsushika Hokusai, The Great Wave off Kanagawa (1831): Direct woodblock print to 3DGS flattens into a 0.09 m wall. Lifting via storm ocean reality S* opens 272.4 m of 3D space (3154× gain) from foreground rogue waves and wooden boats to distant snow capped Mount Fuji."}, "nighthawks": {"kind": "splat", "url": "media/nighthawks_3d.am3d", "default_style": 1, "note": "Edward Hopper, Nighthawks (1942): Stand outside the glowing curved glass corner diner at midnight and orbit smoothly between 1942 Kodachrome street photography reality S* and Hopper's iconic lonely painting."}, "vg_portrait": {"kind": "splat", "url": "media/vg_portrait_3d.am3d", "default_style": 1, "note": "1889 Van Gogh Self Portrait in 3D (1.58 m head to wall separation vs 0.27 m flat direct relief, 5.9× gain). Orbit around Vincent while morphing live across 1889 Photo, Original Van Gogh, and Monet 1867 to 1922."}, "sunrise_360": {"kind": "pano360", "urls": ["media/sunrise_360_real.webp", "media/sunrise_360_monet.webp", "media/sunrise_360_vg.webp"], "default_style": 1, "styles": [{"id": "r360", "zh": "1872 真实晨港 360°", "en": "1872 Real Harbor 360°"}, {"id": "m360", "zh": "莫奈印象派 360°", "en": "Monet Impressionist 360°"}, {"id": "v360", "zh": "梵高旋涡厚涂 360°", "en": "Van Gogh Impasto 360°"}], "note": "True 360° Turn Around 1872 Le Havre Harbor: Drag freely in full 360 degrees or click Turn to Monet's Easel above to spin around and discover Monet's wooden field easel and open oil paintbox resting on the wet stone quay behind you."}, "sunrise_direct": {"kind": "splat", "url": "media/sunrise_direct_3d.am3d", "default_style": 0, "note": "Direct Painting to 3DGS baseline (skipping S*): Apple SHARP collapses Monet's misty painting into a flat 0.12 m canvas wall (z = 1.22 to 1.34 m). Compare against Sunrise 3D (239.9 m) or Qianli 3D (403.7 m) to see why recovering S* is essential."}}}</script>
+  <div class="am-note" data-3d-note>1872 Le Havre Harbor (239.9 m true 3D depth vs 0.12 m direct painting collapse). Use the 4 Step Mind Deconstructor, Mind X Ray, Soundscape, and Story Beats above to experience how Monet transformed reality.</div>
+  <script type="application/json">{"zh": false, "loading_text": "Loading real time 3D Gaussian Splatting world...", "no_webgl": "WebGL2 is needed to render real time 3D Gaussian Splats.", "labels": {"loading_360": "Loading 360° 1872 Le Havre harbor panorama...", "hint_3d": "Drag to orbit · Scroll to step inside · Shift + Drag to pan", "hint_360": "Drag 360° to look all around · Scroll to zoom FOV · Turn back to find Monet's easel", "portal_cut": "Portal plane", "depth_cut": "Depth boundary", "enter_vr": "Enter WebXR VR", "fullscreen_360": "Fullscreen 360°", "step_prefix": "Step", "decon_step0": "Step 0 · Recovered Reality S*: Start with the ordinary physical scene standing in front of the artist.", "decon_off_hint": "Layer turned off: toggle any combination of the 4 artistic choices to see what each decision changes.", "xray_caption": "3D Mind X Ray Active · Warm Orange = Artist Focus · Cool Blue = Intentional Omission", "audio_off": "Soundscape Off", "audio_on": "Soundscape On", "speak_start": "Read Aloud", "speak_stop": "Stop Voice", "tour_phases": {"step_in": "Tour 1/4 · Stepping into recovered reality S*", "portal": "Tour 2/4 · Sweeping 3D spatial style portal", "morph": "Tour 3/4 · Morphing across eras and artistic minds", "explode": "Tour 4/4 · Exploding 3D painting depth layers"}}, "worlds": {"sunrise": {"kind": "splat", "url": "media/sunrise_3d.am3d", "default_style": 2, "real_idx": 0, "art_idx": 2, "audio_mood": "monet", "style_moods": ["real", "monet", "monet", "monet", "vangogh", "vangogh"], "decon_steps": [{"label": "Dissolve Port Clutter", "caption": "Step 1 · Monet melts sharp harbor cranes, masts, and factory smoke into distant silhouettes so industrial noise retreats behind quiet morning air."}, {"label": "Hush Light & Shadow", "caption": "Step 2 · Harsh photographic whites and blacks compress into a narrow hazy luminance band (p10 94 to p90 126), holding the whole harbor in one breathless mist."}, {"label": "Isolate Vermilion Sun", "caption": "Step 3 · Stripping natural white sky glare leaves one burning orange sun vibrating alone against cool blue grey fog, a quiet pulse of warmth in post war France."}, {"label": "Release Rapid Dabs", "caption": "Step 4 · Fast horizontal oil strokes break the water reflections, capturing the urgency of painting a fleeting dawn before the mist disappears."}], "xray_note": "Mind X Ray on Sunrise (1872): Cool blue shows how Monet intentionally erased crisp cranes and sky glare into mist, while warm orange lights up the sole focus of his gaze: the isolated sun and shimmering vertical water reflection.", "stories": [{"title": "1 · Quiet Dawn After War", "body": "In November 1872, Monet looked out from his hotel window over Le Havre port after returning from wartime exile. Instead of celebrating shipping machinery, he turned an ordinary busy port into a hushed personal memory of morning mist.", "quote": "Historical note: When asked for a catalog title in 1874, Monet replied that it could not really pass as a realistic view of Le Havre, so he titled it simply Impression, Sunrise.", "style_idx": 2, "mood": "monet", "cam": {"yaw": 0.0, "pitch": 0.0, "zoom": 0.84, "panX": 0.0, "panY": 0.0}}, {"title": "2 · What He Chose to Erase", "body": "Switch on the Mind X Ray: the blue mist region proves Monet deliberately subdued the cranes and chimneys that stand clearly in recovered reality S*, keeping only the quiet rhythm of two small rowboats and the orange sun.", "quote": "Art appreciation insight: Understanding an artist often starts not with what they painted, but with what they gently refused to paint.", "mode": "xray", "mood": "monet", "cam": {"yaw": -0.14, "pitch": 0.02, "zoom": 0.72, "panX": -0.06, "panY": 0.02}}, {"title": "3 · If Van Gogh Stood There", "body": "Keeping the exact same 1872 physical harbor S*, swapping Monet's quiet mind for Van Gogh's passionate operator turns serene mist into turbulent cobalt swirls and blazing golden ripples, proving how mind reshapes reality.", "quote": "Historical contrast: Monet listened for fleeting light in silence, whereas Van Gogh wrote to Theo about using color arbitrarily to express intense human emotion.", "style_idx": 5, "mood": "vangogh", "cam": {"yaw": 0.14, "pitch": 0.03, "zoom": 0.74, "panX": 0.05, "panY": 0.0}}], "note": "1872 Le Havre Harbor (239.9 m true 3D depth vs 0.12 m direct painting collapse). Use the 4 Step Mind Deconstructor, Mind X Ray, Soundscape, and Story Beats above to experience how Monet transformed reality."}, "rouen": {"kind": "splat", "url": "media/rouen_3d.am3d", "default_style": 2, "real_idx": 1, "art_idx": 2, "audio_mood": "monet", "style_moods": ["monet", "real", "monet", "monet", "vangogh"], "decon_steps": [{"label": "Melt Stone Edges", "caption": "Step 1 · Rigid carved limestone outlines begin to shimmer and soften as Monet shifts attention away from masonry toward the air vibrating in front of it."}, {"label": "Lift Deep Shadows", "caption": "Step 2 · Dark medieval portal hollows lift out of flat black into luminous violet and sunlit apricot bounce light."}, {"label": "Pour Sunlight Hue", "caption": "Step 3 · Neutral grey stone turns into warm ochre, rose, and pale cobalt as sunlight becomes the true subject of the painting."}, {"label": "Build Crust Impasto", "caption": "Step 4 · Thick layered oil strokes build a living crust of paint, capturing the physical weight of blazing afternoon heat on centuries old stone."}], "xray_note": "Mind X Ray on Rouen Cathedral (1894): Warm orange reveals how Monet poured chromatic fire into the sunlit facade and shadowed arches, while cool blue marks neutral masonry geometry he willingly dissolved in glare.", "stories": [{"title": "1 · Exhausted Chasing Light", "body": "Across 1892 and 1893, Monet rented rooms directly across Rouen plaza and kept over a dozen canvases lined up simultaneously, racing every few minutes as the sun shifted across the limestone.", "quote": "From Monet's 1893 Rouen letters to Alice Hoschedé: Everything changes, even stone. Every day I find things I failed to see the day before, and I end up exhausted trying to capture the impossible.", "style_idx": 2, "mood": "monet", "cam": {"yaw": 0.0, "pitch": 0.02, "zoom": 0.78, "panX": 0.0, "panY": 0.0}}, {"title": "2 · 18:00 Stone on Fire", "body": "Slide to 18:00 sunset: the exact same Gothic facade transforms into molten vermilion and deep cobalt shadow. Monet proved that our memory of a place belongs to its light and mood, not merely its stone walls.", "quote": "Try dragging the 24h sun slider above from 06:00 Blue Dawn to 18:00 Sunset to feel Monet's full day at the window.", "style_idx": 3, "mood": "monet", "cam": {"yaw": 0.14, "pitch": 0.04, "zoom": 0.72, "panX": 0.0, "panY": 0.04}}, {"title": "3 · X Ray: Glare vs Masonry", "body": "Look through the Mind X Ray: Monet let over 30% of crisp stone reliefs dissolve into glowing orange and violet haze so the viewer feels sunlight first and architecture second.", "quote": "Compare with 10:30 Real Stone S* to see how much structural clarity existed in reality before Monet turned stone into pure light.", "mode": "xray", "mood": "monet", "cam": {"yaw": -0.1, "pitch": 0.0, "zoom": 0.76, "panX": 0.0, "panY": 0.0}}], "note": "Rouen Cathedral 24 Hour 3D Sun Timeline (190.6 m true stone depth vs 0.91 m direct collapse). Scrub across 06:00 Dawn to 22:00 Night or play the 4 Step Mind Deconstructor above."}, "gren": {"kind": "splat", "url": "media/gren_3d.am3d", "default_style": 1, "real_idx": 0, "art_idx": 1, "audio_mood": "renoir", "style_moods": ["real", "monet", "renoir"], "decon_steps": [{"label": "Simplify Crowd Detail", "caption": "Step 1 · Monet reduces individual bathers and distant shoreline chatter into concise visual silhouettes."}, {"label": "Deepen Canopy Shade", "caption": "Step 2 · Deep cool shadows under the floating cafe roof and riverside trees anchor the bright Seine surface."}, {"label": "Cut Cool River Slabs", "caption": "Step 3 · Natural green river glare sharpens into cool slate, cobalt, and crisp ochre water reflections."}, {"label": "Strike Broad Strokes", "caption": "Step 4 · Bold horizontal brushstrokes slice cleanly across the water, contrasting sharply with Renoir's feathery warmth two steps away."}], "xray_note": "Mind X Ray on 1869 La Grenouillère: Standing at the same river, Monet focuses bold tonal energy into wide water bars and dark architectural contrast, whereas stepping right to Renoir shifts warmth straight onto the lively figures.", "stories": [{"title": "1 · Two Broke Friends in 1869", "body": "In summer 1869, young Monet and Renoir were both nearly penniless, sometimes sharing bread while setting their easels just two meters apart beside this noisy Seine riverside bathing spot.", "quote": "Historical context: Monet wrote to Bazille in September 1869 that he had a dream of painting La Grenouillère, calling his canvases mere rough sketches alongside Renoir's.", "style_idx": 0, "mood": "real", "cam": {"yaw": 0.0, "pitch": 0.0, "zoom": 0.86, "panX": 0.0, "panY": 0.0}}, {"title": "2 · Monet's Cool Structural Eye", "body": "At Monet's easel on the left, people become quiet dark accents while the wide geometric ripples of light and dark across the Seine take center stage.", "quote": "Even in the middle of a lively Sunday crowd, Monet's heart stayed tuned to architecture, water geometry, and cool light.", "style_idx": 1, "mood": "monet", "cam": {"yaw": -0.15, "pitch": 0.01, "zoom": 0.82, "panX": -0.1, "panY": 0.0}}, {"title": "3 · Step Right to Renoir's Warmth", "body": "Step two paces right to Renoir's easel: the rigid water bars break into sparkling feathery ripples and the gaze warms immediately toward the people chatting under the tree.", "quote": "Same afternoon, same river, two completely different human temperaments captured side by side in 3D.", "style_idx": 2, "mood": "renoir", "cam": {"yaw": 0.22, "pitch": -0.02, "zoom": 0.76, "panX": 0.16, "panY": 0.01}}], "note": "1869 La Grenouillère Dual Easel 3D Experience (125.3 m Seine depth). Step sideways between Monet and Renoir or explore the Mind Stories above to feel how two friends saw the exact same river differently."}, "qianli": {"kind": "splat", "url": "media/qianli_3d.am3d", "default_style": 1, "real_idx": 0, "art_idx": 1, "audio_mood": "qianli", "style_moods": ["real", "qianli", "vangogh"], "decon_steps": [{"label": "Quiet Forest Detail", "caption": "Step 1 · Thousands of individual leaves and noisy shadows calm down into clean calligraphic mountain planes and misty river stillness."}, {"label": "Open Silk Light", "caption": "Step 2 · Dramatic afternoon photography contrast settles into timeless warm golden silk light where near bridges and distant peaks share one tranquil breath."}, {"label": "Mineral Azurite Glow", "caption": "Step 3 · Ordinary green hillsides ascend into precious mineral azurite blue and malachite green, turning earth into an idealized spiritual realm."}, {"label": "Song Brush Rhythm", "caption": "Step 4 · Complete 1113 Song Dynasty blue green handscroll finish: monumental peaks rise beside the delicate timber pavilion bridge."}], "xray_note": "Mind X Ray on A Thousand Li of Rivers (1113): Warm orange highlights how 18 year old Wang Ximeng crowned every mountain ridge in jewel like azurite and malachite, while cool blue shows natural photographic glare and noisy shadows he smoothed into tranquil golden silk.", "stories": [{"title": "1 · An 18 Year Old's Ideal Realm", "body": "Painted in 1113 by 18 year old prodigy Wang Ximeng in the Northern Song court, this scroll was never meant as a travel photo. By comparing it to aerial reality S*, you immediately feel how he elevated real karst valleys into an eternal golden blue paradise.", "quote": "Historical colophon by Cai Jing (1113): Wang Ximeng was barely eighteen, personally guided by Emperor Huizong, and completed the vast scroll in under half a year.", "style_idx": 1, "mood": "qianli", "cam": {"yaw": 0.0, "pitch": 0.0, "zoom": 0.86, "panX": 0.0, "panY": 0.0}}, {"title": "2 · Zoom to the Pavilion Bridge", "body": "Look toward the lower right: beneath towering mineral blue mountains sits a delicate arched wooden pavilion bridge with tiny moored boats, blending cosmic grandeur with peaceful human life.", "quote": "Song landscape philosophy (Guo Xi): A great landscape painting is one you can walk through, gaze upon, wander in, and wish to dwell within.", "style_idx": 1, "mood": "qianli", "cam": {"yaw": -0.06, "pitch": -0.04, "zoom": 0.7, "panX": 0.3, "panY": -0.18}}, {"title": "3 · East Meets West in 3D", "body": "Using the exact same 403.7 m 3D mountain geometry lifted from S*, switching to Van Gogh swaps Song serene equilibrium for swirling nocturnal passion, showing how two civilizations project opposite inner worlds onto the same valley.", "quote": "Try 3D Depth Blend in the 3D Lab tab to keep Song blue green peaks in the foreground while Van Gogh swirls across the distant horizon.", "style_idx": 2, "mood": "vangogh", "cam": {"yaw": -0.1, "pitch": 0.02, "zoom": 0.78, "panX": -0.04, "panY": 0.0}}], "note": "Wang Ximeng, A Thousand Li of Rivers and Mountains (1113): Lifting via S* unlocks 403.7 m of Song mountain valley (5497× over flat silk 3DGS). Use the 4 Step Mind Deconstructor and Stories above."}, "wave": {"kind": "splat", "url": "media/wave_3d.am3d", "default_style": 1, "real_idx": 0, "art_idx": 1, "audio_mood": "wave", "style_moods": ["wave", "wave"], "decon_steps": [{"label": "Erase Storm Clouds", "caption": "Step 1 · Hokusai wipes away chaotic dark Pacific storm clouds behind the wave so the sky opens into calm empty space."}, {"label": "Warm Paper Sky", "caption": "Step 2 · Menacing grey storm sky softens into serene cream washi paper tone, creating dramatic quiet contrast behind the roaring water."}, {"label": "Prussian Blue Drama", "caption": "Step 3 · Newly imported Prussian blue pigment intensifies the wave wall into an iconic graphic silhouette framing tiny snow capped Mount Fuji."}, {"label": "Carve Clawed Foam", "caption": "Step 4 · Natural chaotic sea spray crystallizes into Hokusai's unmistakable claw like woodblock lines grasping over the crouched fishermen."}], "xray_note": "Mind X Ray on Great Wave (1831): Cool blue shows the stormy dark sky Hokusai deliberately cleared into quiet cream paper, while warm orange pinpoints the sculpted Prussian blue wave arc and distant Fuji he sharpened into eternal graphic drama.", "stories": [{"title": "1 · A 71 Year Old's Awe of Nature", "body": "Around age 71, facing personal grief and debt, Hokusai carved this towering wave dwarfing three wooden express boats while Mount Fuji sits unmoved on the far horizon. Real ocean S* vs print reveals how he distilled terror into poised beauty.", "quote": "Historical note: Hokusai wrote that everything he drew before age seventy was scarcely worth counting, hoping to reach true mastery only at ninety and beyond.", "style_idx": 1, "mood": "wave", "cam": {"yaw": 0.0, "pitch": 0.0, "zoom": 0.85, "panX": 0.0, "panY": 0.0}}, {"title": "2 · Clearing the Sky for Fuji", "body": "Look at the Mind X Ray: in real ocean storms, dark clouds swallow the distant mountain. Hokusai erased the storm sky into empty cream paper so calm Mount Fuji anchors your heart amid chaos.", "quote": "Compare Real Storm Wave S* against the 1831 print to see the exact moment realistic chaos becomes timeless graphic poetry.", "mode": "xray", "mood": "wave", "cam": {"yaw": 0.14, "pitch": -0.02, "zoom": 0.72, "panX": 0.08, "panY": -0.02}}, {"title": "3 · Inside the Real Storm Swell", "body": "Step into recovered reality S*: Apple SHARP lifts the flat 0.09 m print into 272.4 m of rolling ocean depth, letting you lean close to the crouched oarsmen clinging to their wooden hulls.", "quote": "Notice how the crouched fishermen are not panicking: they bend together in rhythm with the sea, mirroring Edo resilience.", "style_idx": 0, "mood": "wave", "cam": {"yaw": -0.15, "pitch": -0.03, "zoom": 0.66, "panX": -0.05, "panY": -0.04}}], "note": "Katsushika Hokusai, The Great Wave off Kanagawa (1831): 272.4 m 3D ocean depth via S* (3154× over flat print). Try the 4 Step Mind Deconstructor, Mind X Ray, and Ocean Soundscape above."}, "nighthawks": {"kind": "splat", "url": "media/nighthawks_3d.am3d", "default_style": 1, "real_idx": 0, "art_idx": 1, "audio_mood": "nighthawks", "style_moods": ["nighthawks", "nighthawks"], "decon_steps": [{"label": "Empty the Night Street", "caption": "Step 1 · Hopper removes casual urban distractions and reflections outside the glass, turning the Manhattan street into a silent stage."}, {"label": "Isolate Diner Glow", "caption": "Step 2 · Harsh fluorescent light inside the curved glass isolates the four figures like specimens inside a luminous midnight aquarium."}, {"label": "Acid Green & Red Mood", "caption": "Step 3 · Real 1942 warm diner colors shift into Hopper's cool acidic yellow green walls paired against one solitary crimson dress."}, {"label": "Smooth Poetic Planes", "caption": "Step 4 · Crisp photographic grit smooths into haunting geometric calm, where there is not even a visible door to walk inside."}], "xray_note": "Mind X Ray on Nighthawks (1942): Warm orange lights up the glowing fluorescent diner interior and red dress Hopper intensified, while cool blue shows how he simplified dark street clutter and glass reflections into stark urban emptiness.", "stories": [{"title": "1 · Loneliness of a Large City", "body": "Painted right after Pearl Harbor in early 1942, Nighthawks shows four people inches apart under harsh electric light, yet nobody truly connects. Comparing real 1942 photo S* to Hopper's canvas reveals how he pared away everyday street warmth to amplify silence.", "quote": "Edward Hopper later remarked that unconsciously, probably, he was painting the loneliness of a large city.", "style_idx": 1, "mood": "nighthawks", "cam": {"yaw": 0.0, "pitch": 0.0, "zoom": 0.86, "panX": 0.0, "panY": 0.0}}, {"title": "2 · Look Close: No Visible Door", "body": "Glide closer to the curved corner window: Hopper left no obvious street door on the glass front, trapping the viewer outside in the cold dark asphalt looking in at the bright silent room.", "quote": "Try turning on the Nighthawks ambient soundscape above to hear the soft midnight city hush and fluorescent hum.", "style_idx": 1, "mood": "nighthawks", "cam": {"yaw": 0.16, "pitch": -0.01, "zoom": 0.64, "panX": 0.1, "panY": -0.02}}, {"title": "3 · 1942 Real Photo vs Painting", "body": "Switch to 1942 real diner reality S*: realistic glass reflections and brick texture make the scene feel ordinary and habitable, proving that Hopper's haunting solitude was crafted through deliberate simplification.", "quote": "Switch on Mind X Ray to see exactly how Hopper separated the glowing interior aquarium from the emptied dark street.", "style_idx": 0, "mood": "real", "cam": {"yaw": -0.12, "pitch": 0.0, "zoom": 0.78, "panX": -0.06, "panY": 0.0}}], "note": "Edward Hopper, Nighthawks (1942): Stand outside the midnight corner diner in 3D, toggle the 4 Step Mind Deconstructor, or enable the late night ambient soundscape."}, "vg_portrait": {"kind": "splat", "url": "media/vg_portrait_3d.am3d", "default_style": 1, "real_idx": 0, "art_idx": 1, "audio_mood": "vangogh", "style_moods": ["real", "vangogh", "monet", "monet", "monet", "monet"], "decon_steps": [{"label": "Quiet Studio Reality", "caption": "Step 1 · The calm matte studio plaster wall behind Vincent begins to stir as outer stillness gives way to inner energy."}, {"label": "Sculpt Gaze Contrast", "caption": "Step 2 · Facial planes tighten around his steady, piercing eyes and tense brow, holding resolute clarity inside emotional turbulence."}, {"label": "Turquoise & Ochre Surge", "caption": "Step 3 · Neutral grey room and coat flood with electric sea green swirls set against the blazing copper red beard."}, {"label": "Release Swirling Halo", "caption": "Step 4 · Rhythmic curved impasto waves wrap around his head like visible breath and nervous energy, completing the iconic 1889 Saint Rémy self portrait."}], "xray_note": "Mind X Ray on 1889 Van Gogh Self Portrait: Warm orange blazes across the swirling turquoise backdrop and beard where Vincent projected his entire nervous electricity, while his eyes stay firmly anchored to real 1889 anatomy.", "stories": [{"title": "1 · Painted at Saint Rémy Asylum", "body": "In September 1889, just weeks after a severe breakdown at Saint Rémy asylum, Van Gogh set up a mirror and painted himself to prove to his brother Theo that his mind was steady and lucid again.", "quote": "From Van Gogh's September 1889 letter to Theo: People say it is hard to know oneself, yet it is not easy to paint oneself either. I hope you will see that my face is much calmer now, though my eyes look less steady than before.", "style_idx": 1, "mood": "vangogh", "cam": {"yaw": 0.0, "pitch": 0.0, "zoom": 0.78, "panX": 0.0, "panY": 0.0}}, {"title": "2 · From Quiet Wall to Vortex", "body": "Compare 1889 Real Photo S* with the original canvas: the room behind him was just an empty grey wall. Van Gogh turned empty silence into a rolling turquoise vortex while keeping his own face strikingly composed.", "quote": "Click the 4 Step Mind Deconstructor steps above to watch the empty plaster wall awaken stroke by stroke into Van Gogh's inner weather.", "mode": "xray", "mood": "vangogh", "cam": {"yaw": -0.14, "pitch": 0.02, "zoom": 0.72, "panX": 0.0, "panY": 0.02}}, {"title": "3 · Seen Through Monet's 1894 Eyes", "body": "Keeping Vincent's exact 3D face from S*, plug in Monet's 1894 sunlit operator: the restless asylum vortex dissolves into warm pastel air, showing how much of a portrait's emotion belongs to the painter's own mind.", "quote": "Try clicking Monet 1867, 1872, 1894, and 1922 above to watch the same portrait travel through 55 years of Monet's life.", "style_idx": 4, "mood": "monet", "cam": {"yaw": 0.14, "pitch": 0.0, "zoom": 0.75, "panX": 0.0, "panY": 0.0}}], "note": "1889 Van Gogh Self Portrait in 3D (1.58 m head to wall depth vs 0.27 m direct collapse). Use the 4 Step Mind Deconstructor, X Ray, and Saint Rémy letter story above."}, "sunrise_360": {"kind": "pano360", "urls": ["media/sunrise_360_real.webp", "media/sunrise_360_monet.webp", "media/sunrise_360_vg.webp"], "default_style": 1, "audio_mood": "monet", "style_moods": ["real", "monet", "vangogh"], "styles": [{"id": "r360", "zh": "1872 真实晨港 360°", "en": "1872 Real Harbor 360°"}, {"id": "m360", "zh": "莫奈印象派 360°", "en": "Monet Impressionist 360°"}, {"id": "v360", "zh": "梵高旋涡厚涂 360°", "en": "Van Gogh Impasto 360°"}], "stories": [{"title": "1 · Stand on 1872 Le Havre Quay", "body": "You are standing directly at the water's edge of Le Havre port at dawn in November 1872. Turn on the Soundscape to hear gentle harbor mist as the orange sun climbs above distant ship masts.", "quote": "Drag freely in 360 degrees to inspect the tall sailing ship on your right and the quiet Norman harbor houses receding into fog.", "style_idx": 0, "mood": "real", "yaw": 0.0, "pitch": 0.0}, {"title": "2 · Turn Around to Monet's Easel", "body": "Spin around behind your left shoulder: resting on the wet cobblestones is a wooden French field easel and open oil paintbox, where the fresh wet canvas captures the exact sunrise you just faced.", "quote": "Switch between Real 360°, Monet 360°, and Van Gogh 360° while facing the easel: even the small painting resting on the wooden easel transforms with the world around you.", "style_idx": 1, "mood": "monet", "yaw": -2.58, "pitch": -0.1}, {"title": "3 · Split Reality & Mind in 360°", "body": "Activate the 360° Style Split: the left half stays anchored in 1872 photographic harbor reality while the right half erupts into Van Gogh's swirling cobalt sky as you look all around.", "quote": "Click Fullscreen 360° or Enter WebXR VR above for full room immersion.", "style_idx": 2, "portal": true, "mood": "vangogh", "yaw": -0.45, "pitch": 0.02}], "note": "True 360° Turn Around 1872 Le Havre Harbor: Drag freely, click Turn to Monet's Easel behind you, and toggle Soundscape or Fullscreen 360° / VR."}, "sunrise_direct": {"kind": "splat", "url": "media/sunrise_direct_3d.am3d", "default_style": 0, "real_idx": 0, "art_idx": 0, "audio_mood": "real", "stories": [{"title": "1 · Why Direct Painting Collapses", "body": "When Apple SHARP receives Monet's misty 1872 painting directly without recovering S*, it reads brushstrokes and haze as a flat gallery painting hanging on a wall (only 0.12 m deep).", "quote": "Orbit left and right here, then switch back to World 1 Sunrise 3D (239.9 m) or World 4 Qianli 3D (403.7 m) to feel the massive difference.", "style_idx": 0, "mood": "real", "cam": {"yaw": 0.22, "pitch": 0.0, "zoom": 0.86, "panX": 0.0, "panY": 0.0}}], "note": "Direct Painting to 3DGS baseline (skipping S*): collapses to a flat 0.12 m wall (z = 1.22 to 1.34 m). Compare against Sunrise 3D (239.9 m) or Qianli 3D (403.7 m) to see why S* is the key."}}}</script>
 </div>
 
 
@@ -997,6 +1056,7 @@ I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_v
     const statusEl = box.querySelector('.am-3d-status');
     const hintEl = box.querySelector('[data-3d-hint]');
     const tourTag = box.querySelector('[data-3d-tour-tag]');
+    const captionEl = box.querySelector('[data-3d-caption]');
     const styleBar = box.querySelector('[data-3d-styles]');
     const modeBar = box.querySelector('[data-3d-modes]');
     const splitBar = box.querySelector('[data-3d-splitbar]');
@@ -1013,6 +1073,22 @@ I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_v
     const noteEl = box.querySelector('[data-3d-note]');
     const splatOnlyEls = box.querySelectorAll('[data-splat-only]');
 
+    // Mind Empathy controls (Deconstructor + X-Ray + Soundscape + Guided Stories)
+    const tabBtns = box.querySelectorAll('[data-3d-tab]');
+    const empPane = box.querySelector('[data-pane="empathy"]');
+    const labPane = box.querySelector('[data-pane="lab"]');
+    const deconSection = box.querySelector('[data-decon-section]');
+    const deconGrid = box.querySelector('[data-decon-grid]');
+    const deconReplayBtn = box.querySelector('[data-decon-replay]');
+    const xrayBtn = box.querySelector('[data-3d-xray]');
+    const xrayBar = box.querySelector('[data-xray-bar]');
+    const xrayText = box.querySelector('[data-xray-text]');
+    const audioBtn = box.querySelector('[data-3d-audio]');
+    const storyPills = box.querySelector('[data-story-pills]');
+    const storyBody = box.querySelector('[data-story-body]');
+    const storyQuote = box.querySelector('[data-story-quote]');
+    const speakBtn = box.querySelector('[data-story-speak]');
+
     // Contextual bars (Rouen 24h Sun, Grenouillere Dual Easel, 360 Harbor)
     const ctxSun = box.querySelector('[data-ctx="rouen"]');
     const sunSlider = box.querySelector('[data-sun-slider]');
@@ -1025,12 +1101,16 @@ I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_v
 
     let viewer = null;
     let panoViewer = null;
+    let mindAudio = (typeof window.AtelierMindAudio === 'function') ? new window.AtelierMindAudio() : null;
     let activeKind = 'splat';
     let curWorldKey = null;
     let curMeta = null;
     let curBlendMode = 'normal';
     let panoLoaded = false;
     let sunTimer = null;
+    let deconSteps = [0, 0, 0, 0];
+    let deconTimer = null;
+    let curStoryText = '';
 
     try {
       viewer = new window.AtelierSplatViewer(splatCanvas, {
@@ -1039,11 +1119,285 @@ I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_v
           if (tourBtn) tourBtn.classList.remove('active');
           if (tourTag) tourTag.classList.remove('shown');
           stopSunAnim();
+          stopDeconReplay();
         }
       });
     } catch (e) {
       statusEl.textContent = cfg.no_webgl || 'WebGL2 unavailable';
       return;
+    }
+
+    function stopSpeech() {
+      if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch {}
+      }
+      if (speakBtn) {
+        speakBtn.classList.remove('active');
+        speakBtn.textContent = cfg.labels.speak_start;
+      }
+    }
+
+    function showCaption(txt) {
+      if (!captionEl) return;
+      if (txt) {
+        captionEl.textContent = txt;
+        captionEl.classList.add('shown');
+      } else {
+        captionEl.classList.remove('shown');
+      }
+    }
+
+    function stopDeconReplay() {
+      if (deconTimer) {
+        clearTimeout(deconTimer);
+        deconTimer = null;
+      }
+      if (deconReplayBtn) deconReplayBtn.classList.remove('active');
+    }
+
+    function clearXrayUI() {
+      if (xrayBtn) xrayBtn.classList.remove('active');
+      if (xrayBar) xrayBar.classList.remove('shown');
+    }
+
+    function updateAudioForStyle(worldObj, styleIdx) {
+      if (!mindAudio || !worldObj) return;
+      const moods = worldObj.style_moods || [];
+      const m = moods[styleIdx] || worldObj.audio_mood || 'real';
+      mindAudio.setMood(m);
+    }
+
+    function syncDeconUI(instant) {
+      const w = cfg.worlds[curWorldKey];
+      if (!w || activeKind !== 'splat' || !w.decon_steps) return;
+      clearXrayUI();
+      if (deconGrid) {
+        deconGrid.querySelectorAll('.am-decon-btn').forEach((b, i) => b.classList.toggle('active', Boolean(deconSteps[i])));
+      }
+      curBlendMode = 'decon';
+      if (splitBar) splitBar.classList.remove('shown');
+      viewer.setDeconState(w.real_idx ?? 0, w.art_idx ?? 1, deconSteps, !!instant);
+      const count = deconSteps.reduce((a, b) => a + (b ? 1 : 0), 0);
+      if (count === 0) updateAudioForStyle(w, w.real_idx ?? 0);
+      else updateAudioForStyle(w, w.art_idx ?? 1);
+    }
+
+    function renderDeconButtons(w) {
+      if (!deconSection || !deconGrid) return;
+      const hasDecon = (w && w.kind === 'splat' && Array.isArray(w.decon_steps) && w.decon_steps.length === 4);
+      deconSection.style.display = hasDecon ? 'flex' : 'none';
+      if (!hasDecon) return;
+      deconSteps = [1, 1, 1, 1];
+      deconGrid.innerHTML = '';
+      w.decon_steps.forEach((st, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'am-decon-btn active';
+        b.dataset.deconStep = String(i);
+        b.innerHTML = '<span class="step-k">' + cfg.labels.step_prefix + ' ' + (i + 1) + '</span><strong>' + st.label + '</strong>';
+        b.addEventListener('click', () => {
+          stopSunAnim();
+          stopDeconReplay();
+          if (curBlendMode !== 'decon') {
+            deconSteps = [0, 0, 0, 0];
+            for (let j = 0; j <= i; j++) deconSteps[j] = 1;
+          } else {
+            deconSteps[i] = deconSteps[i] ? 0 : 1;
+          }
+          syncDeconUI(false);
+          showCaption(deconSteps[i] ? st.caption : cfg.labels.decon_off_hint);
+        });
+        deconGrid.appendChild(b);
+      });
+    }
+
+    function activateStoryBeat(w, idx, applyCamera) {
+      if (!w || !Array.isArray(w.stories) || !w.stories[idx]) return;
+      const s = w.stories[idx];
+      stopSpeech();
+      if (storyPills) {
+        storyPills.querySelectorAll('.am-pill').forEach((b, i) => b.classList.toggle('active', i === idx));
+      }
+      if (storyBody) storyBody.textContent = s.body || '';
+      if (storyQuote) {
+        storyQuote.textContent = s.quote || '';
+        storyQuote.style.display = s.quote ? 'block' : 'none';
+      }
+      curStoryText = (s.body || '') + (s.quote ? (' ' + s.quote) : '');
+      if (!applyCamera) return;
+
+      stopSunAnim();
+      stopDeconReplay();
+      showCaption(s.caption || '');
+      if (mindAudio && s.mood) mindAudio.setMood(s.mood);
+
+      if (w.kind === 'pano360' && panoViewer) {
+        if (typeof s.style_idx === 'number') {
+          panoViewer.setStyle(s.style_idx, false);
+          styleBar.querySelectorAll('.am-pill').forEach((x, i) => x.classList.toggle('active', i === s.style_idx));
+        }
+        if (s.portal) {
+          panoViewer.setPortal(true, 0, 2, 0.5);
+          if (panoPortalBtn) panoPortalBtn.classList.add('active');
+        } else if (panoPortalBtn) {
+          panoPortalBtn.classList.remove('active');
+        }
+        if (typeof s.yaw === 'number') {
+          if (orbitBtn) orbitBtn.classList.remove('active');
+          panoViewer.lookAtYaw(s.yaw, s.pitch ?? 0.0, 1200);
+        }
+        return;
+      }
+
+      if (s.mode === 'xray') {
+        clearXrayUI();
+        if (xrayBtn) xrayBtn.classList.add('active');
+        if (xrayBar) xrayBar.classList.add('shown');
+        if (xrayText) xrayText.textContent = w.xray_note || '';
+        curBlendMode = 'xray';
+        viewer.setXrayMode(w.real_idx ?? 0, s.art_idx ?? w.art_idx ?? 1);
+      } else if (s.mode === 'decon' && Array.isArray(s.decon)) {
+        deconSteps = s.decon.slice();
+        syncDeconUI(false);
+      } else {
+        clearXrayUI();
+        const sIdx = (typeof s.style_idx === 'number') ? s.style_idx : (w.default_style || 0);
+        curBlendMode = 'normal';
+        if (splitBar) splitBar.classList.remove('shown');
+        styleBar.querySelectorAll('.am-pill').forEach((x, i) => x.classList.toggle('active', i === sIdx));
+        if (curWorldKey === 'rouen' && sunSlider) {
+          sunSlider.value = String(sIdx);
+          if (sunClock) sunClock.textContent = formatSunClock(sIdx);
+        }
+        if (s.cam) {
+          if (orbitBtn) orbitBtn.classList.remove('active');
+          viewer.animateCameraTo(Object.assign({ durationMs: 1150, styleIdx: sIdx }, s.cam));
+        } else {
+          viewer.setStyle(sIdx, false);
+        }
+        return;
+      }
+      if (s.cam) {
+        if (orbitBtn) orbitBtn.classList.remove('active');
+        viewer.animateCameraTo(Object.assign({ durationMs: 1150 }, s.cam));
+      }
+    }
+
+    function renderStories(w) {
+      if (!storyPills) return;
+      storyPills.innerHTML = '';
+      if (!w || !Array.isArray(w.stories) || !w.stories.length) return;
+      w.stories.forEach((st, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'am-pill' + (idx === 0 ? ' active' : '');
+        b.textContent = st.title;
+        b.addEventListener('click', () => activateStoryBeat(w, idx, true));
+        storyPills.appendChild(b);
+      });
+      activateStoryBeat(w, 0, false);
+    }
+
+    tabBtns.forEach(tb => {
+      tb.addEventListener('click', () => {
+        const target = tb.dataset['3dTab'];
+        tabBtns.forEach(x => x.classList.toggle('active', x === tb));
+        if (empPane) empPane.classList.toggle('hidden', target !== 'empathy');
+        if (labPane) labPane.classList.toggle('hidden', target !== 'lab');
+      });
+    });
+
+    if (audioBtn) {
+      audioBtn.addEventListener('click', () => {
+        if (!mindAudio) return;
+        const on = mindAudio.toggle();
+        audioBtn.classList.toggle('active', on);
+        audioBtn.textContent = on ? cfg.labels.audio_on : cfg.labels.audio_off;
+        if (on) {
+          const w = cfg.worlds[curWorldKey];
+          updateAudioForStyle(w, w ? (w.default_style || 0) : 0);
+        }
+      });
+    }
+
+    if (xrayBtn) {
+      xrayBtn.addEventListener('click', () => {
+        const w = cfg.worlds[curWorldKey];
+        if (!w || activeKind !== 'splat') return;
+        stopSunAnim();
+        stopDeconReplay();
+        const turningOn = !xrayBtn.classList.contains('active');
+        if (turningOn) {
+          xrayBtn.classList.add('active');
+          if (xrayBar) xrayBar.classList.add('shown');
+          if (xrayText) xrayText.textContent = w.xray_note || '';
+          if (splitBar) splitBar.classList.remove('shown');
+          curBlendMode = 'xray';
+          viewer.setXrayMode(w.real_idx ?? 0, w.art_idx ?? 1);
+          showCaption(cfg.labels.xray_caption);
+        } else {
+          clearXrayUI();
+          showCaption('');
+          curBlendMode = 'normal';
+          viewer.setStyle(w.art_idx ?? w.default_style ?? 0, false);
+        }
+      });
+    }
+
+    if (deconReplayBtn) {
+      deconReplayBtn.addEventListener('click', () => {
+        const w = cfg.worlds[curWorldKey];
+        if (!w || activeKind !== 'splat' || !w.decon_steps) return;
+        if (deconReplayBtn.classList.contains('active')) {
+          stopDeconReplay();
+          showCaption('');
+          return;
+        }
+        stopSunAnim();
+        clearXrayUI();
+        deconReplayBtn.classList.add('active');
+        const seq = [
+          { steps: [0, 0, 0, 0], cap: cfg.labels.decon_step0, ms: 2000 },
+          { steps: [1, 0, 0, 0], cap: w.decon_steps[0].caption, ms: 2500 },
+          { steps: [1, 1, 0, 0], cap: w.decon_steps[1].caption, ms: 2500 },
+          { steps: [1, 1, 1, 0], cap: w.decon_steps[2].caption, ms: 2500 },
+          { steps: [1, 1, 1, 1], cap: w.decon_steps[3].caption, ms: 2600 },
+        ];
+        let k = 0;
+        const runStep = () => {
+          if (k >= seq.length) {
+            stopDeconReplay();
+            showCaption('');
+            return;
+          }
+          const item = seq[k];
+          deconSteps = item.steps.slice();
+          syncDeconUI(k === 0);
+          showCaption(item.cap);
+          k++;
+          deconTimer = setTimeout(runStep, item.ms);
+        };
+        runStep();
+      });
+    }
+
+    if (speakBtn) {
+      speakBtn.addEventListener('click', () => {
+        if (!window.speechSynthesis || !curStoryText) return;
+        if (speakBtn.classList.contains('active')) {
+          stopSpeech();
+          return;
+        }
+        stopSpeech();
+        const u = new SpeechSynthesisUtterance(curStoryText);
+        u.lang = cfg.zh ? 'zh-CN' : 'en-US';
+        u.rate = cfg.zh ? 0.96 : 0.94;
+        u.onend = () => stopSpeech();
+        u.onerror = () => stopSpeech();
+        speakBtn.classList.add('active');
+        speakBtn.textContent = cfg.labels.speak_stop;
+        window.speechSynthesis.speak(u);
+      });
     }
 
     function ensurePanoViewer() {
@@ -1082,6 +1436,9 @@ I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_v
 
     function setBlendUI(mode) {
       curBlendMode = mode;
+      clearXrayUI();
+      stopDeconReplay();
+      showCaption('');
       if (modeBar) {
         modeBar.querySelectorAll('[data-3d-mode]').forEach(b => b.classList.toggle('active', b.dataset['3dMode'] === mode));
       }
@@ -1115,8 +1472,12 @@ I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_v
         b.textContent = lbl;
         b.addEventListener('click', () => {
           stopSunAnim();
+          stopDeconReplay();
+          clearXrayUI();
+          showCaption('');
           styleBar.querySelectorAll('.am-pill').forEach(x => x.classList.remove('active'));
           b.classList.add('active');
+          updateAudioForStyle(cfg.worlds[curWorldKey], idx);
           if (activeKind === 'pano360' && panoViewer) {
             if (panoPortalBtn) panoPortalBtn.classList.remove('active');
             panoViewer.setStyle(idx, false);
@@ -1157,6 +1518,10 @@ I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_v
       if (!w) return;
       curWorldKey = key;
       stopSunAnim();
+      stopDeconReplay();
+      stopSpeech();
+      clearXrayUI();
+      showCaption('');
       viewer.stopFlyTour();
       if (tourBtn) tourBtn.classList.remove('active');
       if (tourTag) tourTag.classList.remove('shown');
@@ -1164,6 +1529,9 @@ I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_v
       statusEl.classList.remove('done');
       if (noteEl) noteEl.textContent = w.note || '';
       updateContextualBars(key);
+      renderDeconButtons(w);
+      renderStories(w);
+      updateAudioForStyle(w, w.default_style || 0);
 
       if (w.kind === 'pano360') {
         activeKind = 'pano360';

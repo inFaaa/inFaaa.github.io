@@ -31,14 +31,15 @@
   uniform float uMix;
   uniform float uScaleMul;
 
-  // Advanced 6-play uniforms
-  uniform int uBlendMode;       // 0 = smooth mix, 1 = 3D spatial portal, 2 = 3D depth split
+  // Advanced 6-play + Mind Empathy uniforms
+  uniform int uBlendMode;       // 0 = smooth mix, 1 = 3D spatial portal, 2 = 3D depth split, 3 = 4-step mind deconstructor, 4 = 3D mind X-Ray
   uniform float uSplitPos;      // 0..1 portal horizontal cut or depth cut
   uniform float uTanHalfX;      // tan(fovX / 2) for scale-invariant 3D ray portal
   uniform vec2 uLogZRange;      // (logZ_p08, logZ_p92) for normalized depth 0..1
   uniform float uExplode;       // 0..1 3D exploded depth strata
   uniform float uLiving;        // 0..1 water ripples & sky brushstroke breathing
   uniform float uTime;          // elapsed seconds
+  uniform vec4 uDecon;          // (omit, tone, chroma, brush) 4-step mind deconstructor weights 0..1
 
   out vec2 vLocal;
   out vec3 vColor;
@@ -62,22 +63,23 @@
     float breathe = 1.0;
 
     // 2. Living 3D Canvas: gentle water ripple below horizon + slow painterly sky swirl above horizon
-    if (uLiving > 0.001) {
+    float liveAmt = max(uLiving, (uBlendMode == 3) ? (uDecon.w * 0.72) : 0.0);
+    if (liveAmt > 0.001) {
       float dCur = origDepth * depthScale;
       float waterMask = smoothstep(0.04, -0.10, rayY);
       float skyMask = smoothstep(-0.04, 0.14, rayY);
 
       float wRipX = sin(rayX * 26.0 + uTime * 2.1 + normD * 14.0) * cos(rayY * 18.0 - uTime * 1.45);
       float wRipY = cos(rayX * 19.0 - uTime * 1.65 + normD * 10.0);
-      wPos.x += uLiving * waterMask * wRipX * 0.0046 * dCur;
-      wPos.y += uLiving * waterMask * wRipY * 0.0020 * dCur;
+      wPos.x += liveAmt * waterMask * wRipX * 0.0046 * dCur;
+      wPos.y += liveAmt * waterMask * wRipY * 0.0020 * dCur;
 
       float sSwirlX = cos(rayX * 7.5 + rayY * 5.0 + uTime * 0.85);
       float sSwirlY = sin(rayY * 7.0 - rayX * 4.5 + uTime * 0.72);
-      wPos.x += uLiving * skyMask * sSwirlX * 0.0034 * dCur;
-      wPos.y += uLiving * skyMask * sSwirlY * 0.0028 * dCur;
+      wPos.x += liveAmt * skyMask * sSwirlX * 0.0034 * dCur;
+      wPos.y += liveAmt * skyMask * sSwirlY * 0.0028 * dCur;
 
-      breathe = 1.0 + uLiving * 0.055 * sin(uTime * 1.7 + rayX * 12.0 + rayY * 9.0 + normD * 6.0);
+      breathe = 1.0 + liveAmt * 0.055 * sin(uTime * 1.7 + rayX * 12.0 + rayY * 9.0 + normD * 6.0);
     }
 
     vec4 cam = uView * vec4(wPos, 1.0);
@@ -100,7 +102,12 @@
       return;
     }
 
-    float sc = uScaleMul * depthScale * breathe;
+    float deconScale = 1.0;
+    if (uBlendMode == 3) {
+      float bgMask = smoothstep(0.20, 0.78, normD);
+      deconScale = 1.0 + uDecon.x * bgMask * 0.24 + uDecon.w * 0.14;
+    }
+    float sc = uScaleMul * depthScale * breathe * deconScale;
     float s2 = sc * sc;
     mat3 Vrk = mat3(
       aCovA.x, aCovA.y, aCovA.z,
@@ -148,25 +155,70 @@
     gl_Position = vec4(ndc.xy + ndcOff, ndc.z, 1.0);
     vLocal = aQuad * 3.0;
 
-    // 3. Multi-Style Color Blend Modes
-    float m = uMix;
-    float rim = 0.0;
-    if (uBlendMode == 1) {
-      // 3D Spatial Portal slicing cleanly through world space
-      float splitRay = (uSplitPos * 2.0 - 1.0) * uTanHalfX * 0.90;
-      float soft = max(0.008, uTanHalfX * 0.015);
-      m = smoothstep(splitRay - soft, splitRay + soft, rayX);
-      rim = exp(-pow((rayX - splitRay) / (soft * 0.65), 2.0));
-    } else if (uBlendMode == 2) {
-      // 3D Depth-Split Genre Blend (foreground Style A -> background Style B)
-      float softD = 0.045;
-      m = smoothstep(uSplitPos - softD, uSplitPos + softD, normD);
-      rim = exp(-pow((normD - uSplitPos) / 0.020, 2.0));
-    }
+    // 3. Multi-Style Color Blend Modes + Mind Deconstructor + Mind X-Ray
+    vec3 col;
+    if (uBlendMode == 3) {
+      // 4-Step Artist Mind Deconstructor: (aColA = Real S*, aColB = Masterpiece I)
+      float lumA = dot(aColA, vec3(0.299, 0.587, 0.114));
+      float lumB = dot(aColB, vec3(0.299, 0.587, 0.114));
+      float satA = max(aColA.r, max(aColA.g, aColA.b)) - min(aColA.r, min(aColA.g, aColA.b));
+      float satB = max(aColB.r, max(aColB.g, aColB.b)) - min(aColB.r, min(aColB.g, aColB.b));
+      // Step 1 (uDecon.x): Dissolve background/clutter detail toward quiet atmospheric wash
+      float omitW = clamp(smoothstep(0.20, 0.75, normD) * 0.65 + smoothstep(0.02, 0.24, satA - satB) * 0.55, 0.0, 1.0);
+      vec3 quietWash = mix(vec3(mix(lumA, lumB, 0.45)), aColB, 0.32);
+      vec3 c1 = mix(aColA, quietWash, uDecon.x * omitW * 0.72);
+      // Step 2 (uDecon.y): Compress & reshape light/shadow luminance breath
+      float lum1 = dot(c1, vec3(0.299, 0.587, 0.114));
+      vec3 chr1 = c1 - vec3(lum1);
+      float lum2 = mix(lum1, lumB, uDecon.y);
+      // Step 3 (uDecon.z): Infuse emotional color palette & focal accents
+      vec3 chrB = aColB - vec3(lumB);
+      vec3 chr3 = mix(chr1, chrB, uDecon.z);
+      vec3 c3 = clamp(vec3(lum2) + chr3, 0.0, 1.0);
+      // Step 4 (uDecon.w): Release full expressive brushwork fidelity
+      col = mix(c3, aColB, uDecon.w);
+    } else if (uBlendMode == 4) {
+      // 3D Artist Attention vs Omission X-Ray (aColA = Real S*, aColB = Masterpiece I)
+      float lumA = dot(aColA, vec3(0.299, 0.587, 0.114));
+      float lumB = dot(aColB, vec3(0.299, 0.587, 0.114));
+      float satA = max(aColA.r, max(aColA.g, aColA.b)) - min(aColA.r, min(aColA.g, aColA.b));
+      float satB = max(aColB.r, max(aColB.g, aColB.b)) - min(aColB.r, min(aColB.g, aColB.b));
+      float colDelta = length(aColB - aColA);
+      float satGain = satB - satA;
 
-    vec3 col = mix(aColA, aColB, m);
-    if (rim > 0.03) {
-      col = mix(col, vec3(0.99, 0.91, 0.72), rim * 0.22);
+      // Focus = vibrant chromatic intensity amplified or strongly shifted by the artist
+      float vibrant = smoothstep(0.16, 0.42, satB);
+      float focus = clamp(vibrant * smoothstep(0.08, 0.34, colDelta + max(0.0, satGain) * 1.4), 0.0, 1.0);
+
+      // Omission = quiet, low-chroma flat wash / mist / paper replacing richer real detail
+      float lowChromaB = smoothstep(0.30, 0.12, satB);
+      float quieted = smoothstep(0.05, 0.28, max(0.0, satA - satB) * 1.3 + max(0.0, lumB - lumA) * 0.65);
+      float omit = clamp(lowChromaB * (quieted + smoothstep(0.45, 0.90, normD) * 0.25) * (1.0 - focus), 0.0, 1.0);
+
+      vec3 slate = vec3(0.18, 0.20, 0.25) * (0.45 + 0.55 * lumA);
+      vec3 omitCol = mix(slate, vec3(0.18, 0.62, 0.92), omit * 0.80);
+      float pulse = 0.92 + 0.08 * sin(uTime * 2.4 + normD * 4.0);
+      vec3 focusCol = mix(aColB, vec3(1.0, 0.48, 0.14), 0.50) * pulse;
+      col = mix(omitCol, focusCol, focus);
+    } else {
+      float m = uMix;
+      float rim = 0.0;
+      if (uBlendMode == 1) {
+        // 3D Spatial Portal slicing cleanly through world space
+        float splitRay = (uSplitPos * 2.0 - 1.0) * uTanHalfX * 0.90;
+        float soft = max(0.008, uTanHalfX * 0.015);
+        m = smoothstep(splitRay - soft, splitRay + soft, rayX);
+        rim = exp(-pow((rayX - splitRay) / (soft * 0.65), 2.0));
+      } else if (uBlendMode == 2) {
+        // 3D Depth-Split Genre Blend (foreground Style A -> background Style B)
+        float softD = 0.045;
+        m = smoothstep(uSplitPos - softD, uSplitPos + softD, normD);
+        rim = exp(-pow((normD - uSplitPos) / 0.020, 2.0));
+      }
+      col = mix(aColA, aColB, m);
+      if (rim > 0.03) {
+        col = mix(col, vec3(0.99, 0.91, 0.72), rim * 0.22);
+      }
     }
     vColor = col;
     vAlpha = aOpacity;
@@ -374,6 +426,7 @@
       this.uExplode = gl.getUniformLocation(this.prog, 'uExplode');
       this.uLiving = gl.getUniformLocation(this.prog, 'uLiving');
       this.uTime = gl.getUniformLocation(this.prog, 'uTime');
+      this.uDecon = gl.getUniformLocation(this.prog, 'uDecon');
 
       this.vao = gl.createVertexArray();
       gl.bindVertexArray(this.vao);
@@ -410,11 +463,13 @@
       this.morphActive = false;
       this.scaleMul = 1.0;
 
-      // 6-Play interactive shader state
-      this.blendMode = 0;     // 0=normal, 1=portal, 2=depth
+      // 6-Play + Mind Empathy interactive shader state
+      this.blendMode = 0;     // 0=normal, 1=portal, 2=depth, 3=decon, 4=xray
       this.splitPos = 0.5;
       this.explode = 0.0;
       this.living = 0.0;
+      this.deconCur = [0.0, 0.0, 0.0, 0.0];
+      this.deconTarget = [0.0, 0.0, 0.0, 0.0];
       this.paused = false;
 
       // Camera state
@@ -587,6 +642,38 @@
 
     setScaleMul(v) {
       this.scaleMul = Math.max(0.4, Math.min(1.8, v));
+    }
+
+    // Empathy Mode 1: 4-Step Mind Deconstructor (realIdx = S*, artIdx = Masterpiece I, steps = [0/1, 0/1, 0/1, 0/1])
+    setDeconState(realIdx, artIdx, steps, instant) {
+      if (!this.scene) return;
+      const maxS = this.scene.styleColors.length - 1;
+      const a = Math.max(0, Math.min(maxS, realIdx ?? 0));
+      const b = Math.max(0, Math.min(maxS, artIdx ?? Math.min(1, maxS)));
+      const changed = (a !== this.styleA || b !== this.styleB);
+      this.blendMode = 3;
+      this.morphActive = false;
+      this.styleA = a;
+      this.styleB = b;
+      this.mix = 0.0;
+      this.deconTarget = [steps[0] ? 1.0 : 0.0, steps[1] ? 1.0 : 0.0, steps[2] ? 1.0 : 0.0, steps[3] ? 1.0 : 0.0];
+      if (instant) this.deconCur = this.deconTarget.slice();
+      if (changed) this._uploadStyleBuffers();
+    }
+
+    // Empathy Mode 2: 3D Artist Attention vs Omission X-Ray (realIdx = S*, artIdx = Masterpiece I)
+    setXrayMode(realIdx, artIdx) {
+      if (!this.scene) return;
+      const maxS = this.scene.styleColors.length - 1;
+      const a = Math.max(0, Math.min(maxS, realIdx ?? 0));
+      const b = Math.max(0, Math.min(maxS, artIdx ?? Math.min(1, maxS)));
+      const changed = (a !== this.styleA || b !== this.styleB);
+      this.blendMode = 4;
+      this.morphActive = false;
+      this.styleA = a;
+      this.styleB = b;
+      this.mix = 0.0;
+      if (changed) this._uploadStyleBuffers();
     }
 
     // Continuous multi-stop scrubbing (e.g., Rouen 6:00 -> 10:30 -> 13:00 -> 18:00 -> 22:00)
@@ -851,6 +938,12 @@
         if (p >= 1.0) this._camAnim = null;
       }
 
+      if (this.blendMode === 3) {
+        for (let k = 0; k < 4; k++) {
+          this.deconCur[k] += (this.deconTarget[k] - this.deconCur[k]) * 0.12;
+        }
+      }
+
       if (this.morphActive && this.blendMode === 0 && this.styleA !== this.styleB) {
         const p = Math.min(1.0, (now - this.morphStart) / this.morphDur);
         this.mix = p * p * (3 - 2 * p);
@@ -907,6 +1000,7 @@
       gl.uniform1f(this.uExplode, this.explode);
       gl.uniform1f(this.uLiving, this.living);
       gl.uniform1f(this.uTime, this.time);
+      gl.uniform4f(this.uDecon, this.deconCur[0], this.deconCur[1], this.deconCur[2], this.deconCur[3]);
 
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.scene.count);
       gl.bindVertexArray(null);
@@ -938,6 +1032,7 @@
       this.uSplit = gl.getUniformLocation(this.prog, 'uSplit');
       this.uLiving = gl.getUniformLocation(this.prog, 'uLiving');
       this.uTime = gl.getUniformLocation(this.prog, 'uTime');
+      this.uDecon = gl.getUniformLocation(this.prog, 'uDecon');
 
       this.textures = [];
       this.styleA = 0;
@@ -1204,6 +1299,145 @@
     }
   }
 
+  /* =========================================================================
+   * Empathy Mode 3: Zero-Dependency Procedural Web Audio Mind Soundscape
+   * Smoothly morphs environmental air & poetic tonal resonance per artist/world.
+   * ========================================================================= */
+  class AtelierMindAudio {
+    constructor() {
+      this.ctx = null;
+      this.enabled = false;
+      this.mood = 'real';
+      this.master = null;
+      this.noiseFilter = null;
+      this.noiseGain = null;
+      this.lfo = null;
+      this.lfoDepth = null;
+      this.oscs = [];
+      this.oscGain = null;
+    }
+
+    _init() {
+      if (this.ctx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      this.ctx = ctx;
+
+      const master = ctx.createGain();
+      master.gain.value = 0.0001;
+      master.connect(ctx.destination);
+      this.master = master;
+
+      // 4-second looping pink noise buffer for organic wind, mist, and ocean surf
+      const len = ctx.sampleRate * 4;
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + w * 0.0555179;
+        b1 = 0.99332 * b1 + w * 0.0750759;
+        b2 = 0.96900 * b2 + w * 0.1538520;
+        b3 = 0.86650 * b3 + w * 0.3104856;
+        b4 = 0.55000 * b4 + w * 0.5329522;
+        b5 = -0.7616 * b5 - w * 0.0168980;
+        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.04;
+        b6 = w * 0.115926;
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buf;
+      noise.loop = true;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 340;
+      filter.Q.value = 0.8;
+
+      const nGain = ctx.createGain();
+      nGain.gain.value = 0.35;
+
+      const lfo = ctx.createOscillator();
+      lfo.frequency.value = 0.14;
+      const lfoDepth = ctx.createGain();
+      lfoDepth.gain.value = 90;
+      lfo.connect(lfoDepth);
+      lfoDepth.connect(filter.frequency);
+      lfo.start();
+
+      noise.connect(filter);
+      filter.connect(nGain);
+      nGain.connect(master);
+      noise.start();
+
+      this.noiseFilter = filter;
+      this.noiseGain = nGain;
+      this.lfo = lfo;
+      this.lfoDepth = lfoDepth;
+
+      // Soft warm tonal pad (3 sine oscillators through gentle lowpass)
+      const padFilter = ctx.createBiquadFilter();
+      padFilter.type = 'lowpass';
+      padFilter.frequency.value = 620;
+      const oGain = ctx.createGain();
+      oGain.gain.value = 0.08;
+      padFilter.connect(oGain);
+      oGain.connect(master);
+      this.oscGain = oGain;
+
+      const freqs = [146.83, 220.0, 329.63];
+      for (const f of freqs) {
+        const o = ctx.createOscillator();
+        o.type = 'sine';
+        o.frequency.value = f;
+        const g = ctx.createGain();
+        g.gain.value = 0.33;
+        o.connect(g);
+        g.connect(padFilter);
+        o.start();
+        this.oscs.push(o);
+      }
+    }
+
+    toggle() {
+      this._init();
+      if (!this.ctx) return false;
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+      this.enabled = !this.enabled;
+      const t = this.ctx.currentTime;
+      this.master.gain.cancelScheduledValues(t);
+      this.master.gain.setTargetAtTime(this.enabled ? 0.24 : 0.0001, t, 0.28);
+      if (this.enabled) this.setMood(this.mood);
+      return this.enabled;
+    }
+
+    setMood(mood) {
+      this.mood = mood || 'real';
+      if (!this.ctx || !this.enabled) return;
+      const t = this.ctx.currentTime;
+      const presets = {
+        real:       { f: 420, q: 0.65, ng: 0.42, lfo: 0.14, d: 120, og: 0.025, notes: [146.83, 220.0, 293.66] },
+        monet:      { f: 310, q: 0.90, ng: 0.28, lfo: 0.10, d:  70, og: 0.14,  notes: [146.83, 220.0, 329.63] },
+        vangogh:    { f: 520, q: 1.90, ng: 0.40, lfo: 0.34, d: 210, og: 0.16,  notes: [110.00, 164.81, 261.63] },
+        renoir:     { f: 380, q: 0.80, ng: 0.25, lfo: 0.16, d:  90, og: 0.14,  notes: [196.00, 246.94, 293.66] },
+        qianli:     { f: 460, q: 1.10, ng: 0.24, lfo: 0.09, d:  80, og: 0.15,  notes: [146.83, 220.00, 293.66] },
+        wave:       { f: 240, q: 0.70, ng: 0.68, lfo: 0.19, d: 130, og: 0.09,  notes: [ 82.41, 123.47, 164.81] },
+        nighthawks: { f: 180, q: 1.40, ng: 0.20, lfo: 0.06, d:  30, og: 0.13,  notes: [130.81, 196.00, 233.08] },
+      };
+      const p = presets[this.mood] || presets.real;
+      this.noiseFilter.frequency.setTargetAtTime(p.f, t, 0.45);
+      this.noiseFilter.Q.setTargetAtTime(p.q, t, 0.45);
+      this.noiseGain.gain.setTargetAtTime(p.ng, t, 0.45);
+      this.lfo.frequency.setTargetAtTime(p.lfo, t, 0.45);
+      this.lfoDepth.gain.setTargetAtTime(p.d, t, 0.45);
+      this.oscGain.gain.setTargetAtTime(p.og, t, 0.45);
+      for (let i = 0; i < this.oscs.length; i++) {
+        this.oscs[i].frequency.setTargetAtTime(p.notes[i], t, 0.45);
+      }
+    }
+  }
+
   global.AtelierSplatViewer = AtelierSplatViewer;
   global.AtelierPano360Viewer = AtelierPano360Viewer;
+  global.AtelierMindAudio = AtelierMindAudio;
 })(window);

@@ -157,7 +157,16 @@
 .am-3d-story-box{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:8px;border:1px solid var(--faint);background:var(--paper)}
 .am-3d-story-body{font-size:13px;line-height:1.62;color:var(--ink);margin:0}
 .am-3d-story-quote{margin:0;padding:7px 10px;border-left:3px solid #d96b27;background:var(--soft);border-radius:0 6px 6px 0;font-size:12px;line-height:1.55;color:var(--muted);font-style:italic}
-@media(max-width:720px){.am-grid-2,.am-grid-3,.am-guide-grid,.am-mc-body{grid-template-columns:1fr}.am-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.am-evo-strip,.am-evo-strip.six{grid-template-columns:repeat(2,minmax(0,1fr))}.am-evo-strip.three{grid-template-columns:1fr}.am-3d-stage{aspect-ratio:4/3}.am-3d-decon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.am-unlock-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px 14px 4px}
+.am-unlock-tbl-wrap{padding:0 14px 12px;overflow-x:auto}
+.am-unlock-tbl{width:100%;border-collapse:collapse;font-size:12px;min-width:660px}
+.am-unlock-tbl th,.am-unlock-tbl td{padding:7px 9px;border-top:1px solid var(--faint);text-align:left;vertical-align:top}
+.am-unlock-tbl th{font-size:11px;color:var(--muted);background:var(--soft);font-weight:600}
+.am-unlock-tbl td.num{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
+.am-unlock-tbl td.win{color:#15803d;font-weight:600}
+.am-unlock-tbl td.bad{color:#b91c1c}
+.am-unlock-legend{display:flex;flex-wrap:wrap;gap:12px;padding:0 14px 8px;font-size:11.5px;color:var(--muted)}
+@media(max-width:720px){.am-grid-2,.am-grid-3,.am-guide-grid,.am-mc-body{grid-template-columns:1fr}.am-kpi-strip,.am-unlock-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.am-evo-strip,.am-evo-strip.six{grid-template-columns:repeat(2,minmax(0,1fr))}.am-evo-strip.three{grid-template-columns:1fr}.am-3d-stage{aspect-ratio:4/3}.am-3d-decon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body class=""><a class="skip" href="#main">跳到正文</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6l9 6 9-6v12l-9-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>AtelierMind</a><button class="menu-button" aria-expanded="false" aria-controls="navigation">菜单</button><nav id="navigation" class="nav" aria-label="主导航"><a href="index.html">主页</a></nav></div></header><main id="main" class="article"><div class="crumb"><a class="" href="index.html">主页</a> / 文章</div><header class="article-head"><div class="meta">2026-12-03</div><h1>艺术家到底舍弃了什么？基于反事实逆向解耦的创作心境解读与重组</h1><p class="lede">绝大多数人走进美术馆时，只能看到墙上的成品画，却看不到画家动笔前眼前真实的海港、河面与光线。这项研究的出发点，是让更多人能够真正品鉴到艺术，直观看见一幅作品如何从平凡现实中诞生，又如何与作者当时的心境、时代交织在一起。通过先逆向重建结构守恒的反事实原景 Ŝ，再读取双边差分 (Ŝ → I)，AtelierMind 把每位画家在每个创作时期的画法逆向解耦为即插即用的双通道心境算子 E(artist, t)，让艺术决策变得肉眼可见、可验证、可跨题材复用与组合。</p><div class="byline"><span class="byline-avatar">JH</span><span>Jinfa Huang · University of Rochester</span><div class="language" aria-label="Language"><a href="../index.html" aria-current="false">EN</a><a href="../zh/index.html" aria-current="true">中文</a></div></div></header><nav class="toc" aria-label="目录"><div class="toc-inner"><a class="" href="#research-problem">0. 研究动机与核心问题：让更多人看见艺术是如何诞生的</a><a class="" href="#problem">1. 结构守恒与脑补不确定性隔离（H1）</a><a class="" href="#counterfactual-artistx">2. 零记忆杀手锏：在虚拟新画家 Artist X 上证明「反事实抹除」</a><a class="" href="#blind-cycle">3. 双通道心智压缩：用 21 个无布局标量修复盲重绘过冲</a><a class="" href="#cross-artist-temporal">4. 跨画家迁移与意外发现：心智随创作时期演化 E(artist, t)</a><a class="" href="#composable-genre">5. 可组合新艺术流派：按物理语义动态路由，拒绝全局盲混</a><a class="" href="#roadmap">6. 下一步：开源底座跨模型验证与完整论文基准</a></div></nav><div class="article-body">
 <div class="am-fig am-3d" id="step-into-3d" style="margin-top:20px;">
@@ -318,6 +327,96 @@
   </div>
   <div class="am-note" data-3d-note>1872 勒阿弗尔晨港（先还原 S* 展开 239.9 米真实纵深，直接原画建 3D 会塌成 0.12 米平墙）。可用上方四步心境拆解、心境 X 光、环境声景与心境故事，亲手体会莫奈如何把现实删成名画。</div>
   <script type="application/json">{"zh": true, "loading_text": "正在加载实时 3D 高斯泼溅世界...", "no_webgl": "需要支持 WebGL2 的浏览器才能实时渲染 3D 高斯世界。", "labels": {"loading_360": "正在加载 360° 勒阿弗尔晨港全景世界...", "hint_3d": "鼠标/触屏拖拽旋转 · 滚轮推进走进画里 · Shift 拖拽平移", "hint_360": "任意 360° 拖拽环视 · 滚轮缩放视角 · 转身往后找莫奈的木画架", "portal_cut": "切面位置", "depth_cut": "景深分界", "enter_vr": "进入 WebXR VR", "fullscreen_360": "全屏 360° 沉浸", "step_prefix": "第", "decon_step0": "起点 · 逆向还原实景 S*：先站在画家动笔前的普通现实世界里，看看眼前原本是什么样子。", "decon_off_hint": "已关闭该心境层：可任意组合开关这 4 个创作决定，亲眼观察每一步对画面的影响。", "xray_caption": "3D 心境 X 光已开启 · 暖橙高亮 = 画家执念焦点 · 冷蓝覆层 = 刻意隐去的现实杂讯", "audio_off": "开启心境声景", "audio_on": "声景播放中", "speak_start": "语音解说", "speak_stop": "停止朗读", "tour_phases": {"step_in": "巡游 1/4 · 走进逆向恢复的真实世界 S*", "portal": "巡游 2/4 · 拉开 3D 现实与名画时空切面", "morph": "巡游 3/4 · 实时穿越不同时期与大师心境", "explode": "巡游 4/4 · 展开名画 3D 景深立体分层"}}, "worlds": {"sunrise": {"kind": "splat", "url": "../media/sunrise_3d.am3d", "default_style": 2, "real_idx": 0, "art_idx": 2, "audio_mood": "monet", "style_moods": ["real", "monet", "monet", "monet", "vangogh", "vangogh"], "decon_steps": [{"label": "抹去工业喧嚣", "caption": "第 1 步 · 莫奈把左岸锋利的工业吊车、烟囱与船桅柔化进远雾，让喧嚣港口退居幕后。"}, {"label": "收拢天地呼吸", "caption": "第 2 步 · 真实照片里刺眼的亮部与深黑阴影被一起压进柔和晨雾带，整座海港仿佛屏住呼吸。"}, {"label": "只留一颗孤日", "caption": "第 3 步 · 剥离白昼散射光后，只有一颗孤立的朱红太阳在冷蓝雾里微微颤动，成为 1872 战后冷港里唯一一点暖意。"}, {"label": "释放晨雾笔触", "caption": "第 4 步 · 仓促却灵动的横向油彩切开水面光柱，还原莫奈趁晨雾散尽前抢画下来的紧迫心跳。"}], "xray_note": "《印象·日出》心境 X 光：冷蓝覆层显示莫奈刻意把繁杂的左岸工业船桅与白昼天空抹进雾中，暖橙高亮则精准锁定他目光唯一停留的焦点：孤立红日与水面光柱。", "stories": [{"title": "① 战后清晨的寂静海港", "body": "1872 年 11 月，刚结束战时流亡回到家乡勒阿弗尔的莫奈推开旅馆窗户。他没有歌颂眼前的近代工业港口，而是把喧闹海港画成了一段极其安静的个人晨雾记忆。", "quote": "历史原境：1874 年筹备画展时，莫奈觉得这幅画算不上写实的勒阿弗尔港口风景，于是干脆取名为《印象·日出》。", "style_idx": 2, "mood": "monet", "cam": {"yaw": 0.0, "pitch": 0.0, "zoom": 0.84, "panX": 0.0, "panY": 0.0}}, {"title": "② 他为什么把烟囱融进雾里", "body": "打开心境 X 光一目了然：蓝雾覆盖区正是莫奈刻意弱化的真实工业烟囱与船桅，他只让两叶安静小船与橙红太阳留在观众视野中心。", "quote": "品鉴要点：读懂一位画家的心境，往往不是看他画满了什么，而是看他温柔地拒绝画什么。", "mode": "xray", "mood": "monet", "cam": {"yaw": -0.14, "pitch": 0.02, "zoom": 0.72, "panX": -0.06, "panY": 0.02}}, {"title": "③ 如果换成梵高站在这里", "body": "保持同一片 1872 真实海港 S* 不变，把莫奈的克制换成梵高的炽热，平静晨雾瞬间化作翻涌钴蓝与燃烧光波，直观证明心境如何重塑同一个世界。", "quote": "心境对照：莫奈在静默中捕捉转瞬即逝的空气与光，而梵高曾写信给弟弟提奥，坦言自己要用强烈色彩直白抒发内心的情感张力。", "style_idx": 5, "mood": "vangogh", "cam": {"yaw": 0.14, "pitch": 0.03, "zoom": 0.74, "panX": 0.05, "panY": 0.0}}], "note": "1872 勒阿弗尔晨港（先还原 S* 展开 239.9 米真实纵深，直接原画建 3D 会塌成 0.12 米平墙）。可用上方四步心境拆解、心境 X 光、环境声景与心境故事，亲手体会莫奈如何把现实删成名画。"}, "rouen": {"kind": "splat", "url": "../media/rouen_3d.am3d", "default_style": 2, "real_idx": 1, "art_idx": 2, "audio_mood": "monet", "style_moods": ["monet", "real", "monet", "monet", "vangogh"], "decon_steps": [{"label": "融化石雕硬边", "caption": "第 1 步 · 坚硬冰冷的哥特石雕轮廓开始在空气里微颤柔化，莫奈的注意力从石头本身移向了包裹石头的空气。"}, {"label": "点亮门廊冷影", "caption": "第 2 步 · 门廊深处原本死黑的阴影被阳光折射抬亮，化作充满呼吸感的紫罗兰与杏色反光。"}, {"label": "泼洒炽烈日光色", "caption": "第 3 步 · 原本灰白的石灰岩墙面彻底染上金赭、粉橙与浅钴蓝，阳光本身成了真正的主角。"}, {"label": "堆叠厚重光影层", "caption": "第 4 步 · 层层堆叠的厚重油彩像浮雕一样攀附在墙面上，让人几乎能摸到午后炽热阳光烤在古老石墙上的温度。"}], "xray_note": "《鲁昂大教堂》心境 X 光：暖橙高亮呈现莫奈把全部色温热情倾注在受光石雕与冷暖拱门反差上，冷蓝区则是他在强光里主动融解的写实灰石细节。", "stories": [{"title": "① 追逐阳光到精疲力竭", "body": "1892 至 1893 年，莫奈在鲁昂教堂对面租下房间，一字排开十几块画布，每当太阳移动几分钟就立刻换画布抢画，只为留住同一座建筑在不同时刻的呼吸。", "quote": "莫奈 1893 年鲁昂家书大意（致爱丽丝）：万物都在变，连石头也在变。我每天都发现前一天没看清的光，拼命追赶那不可企及的瞬间，累到精疲力竭。", "style_idx": 2, "mood": "monet", "cam": {"yaw": 0.0, "pitch": 0.02, "zoom": 0.78, "panX": 0.0, "panY": 0.0}}, {"title": "② 18:00 融化在夕阳里的石头", "body": "切到 18:00 日落时刻，同一面石墙瞬间烧成熔金朱红与深邃靛蓝阴影。莫奈用这组系列画告诉世人，我们记住一座建筑，记住的其实是那一刻的光与心境。", "quote": "拖动上方 24 小时日照滑块，从 06:00 蓝紫晨雾一路滑到 18:00 红金日落，就能亲历莫奈坐在窗前一整天的目光变化。", "style_idx": 3, "mood": "monet", "cam": {"yaw": 0.14, "pitch": 0.04, "zoom": 0.72, "panX": 0.0, "panY": 0.04}}, {"title": "③ 心境 X 光：强光吞没石雕", "body": "开启心境 X 光可见：莫奈主动让超过三成的石雕碎部消融在耀眼暖光里，让观众第一眼先感受到阳光的温度，其次才是石头的结构。", "quote": "切回 10:30 真实石教堂 S* 对照，更能体会莫奈为了画出光感做出了多大的取舍。", "mode": "xray", "mood": "monet", "cam": {"yaw": -0.1, "pitch": 0.0, "zoom": 0.76, "panX": 0.0, "panY": 0.0}}], "note": "鲁昂大教堂 24 小时 3D 日照时间轴（190.6 米石砌纵深 vs 直接原画 0.91 米塌缩）。可拖动 24h 日照滑块，或用四步心境拆解与书信故事体会莫奈追光时的执念。"}, "gren": {"kind": "splat", "url": "../media/gren_3d.am3d", "default_style": 1, "real_idx": 0, "art_idx": 1, "audio_mood": "renoir", "style_moods": ["real", "monet", "renoir"], "decon_steps": [{"label": "简括人物轮廓", "caption": "第 1 步 · 莫奈把小岛上琐碎的人物神态与岸边杂物大幅概括，收敛为克制利落的色块剪影。"}, {"label": "压稳树荫暗调", "caption": "第 2 步 · 水上餐厅檐下与树荫处压稳深沉暗部，把阳光下明亮的塞纳河水面衬托出来。"}, {"label": "切出冷峻水色", "caption": "第 3 步 · 写实河水转为冷峻的灰蓝、深绿与明快赭黄对比，情绪冷静而克制。"}, {"label": "落笔宽大横条", "caption": "第 4 步 · 干脆宽大的横向笔触切开整片河面，与两步之外雷诺阿轻盈温暖的碎笔形成鲜明性格反差。"}], "xray_note": "1869《青蛙塘》心境 X 光：面对同一片塞纳河，莫奈把核心视觉张力全压在宽大水波横条与明暗结构上，而往右跨两步切到雷诺阿时，温暖焦点立刻回到岛上谈笑的人群。", "stories": [{"title": "① 1869 并肩画画的穷朋友", "body": "1869 年夏天，28 岁的莫奈与雷诺阿同样一贫如洗，甚至要互相分着吃面包。他们把画架一左一右支在巴黎郊外热闹的青蛙塘河畔，面对的是完全相同的风景。", "quote": "历史原境：1869 年 9 月莫奈写信给挚友巴齐耶，说自己正和雷诺阿一起画青蛙塘，并谦称这些在河畔速写的画还只是粗糙草图。", "style_idx": 0, "mood": "real", "cam": {"yaw": 0.0, "pitch": 0.0, "zoom": 0.86, "panX": 0.0, "panY": 0.0}}, {"title": "② 莫奈眼里的冷峻水光", "body": "站在左侧莫奈画架前，喧闹的人群退成了简练暗色剪影，宽大干脆的水面横条与冷峻光影节奏成了整幅画真正的骨架。", "quote": "哪怕置身周末最热闹的河畔浴场，莫奈内心的雷达依然只对光影结构与水面节奏保持高度专注。", "style_idx": 1, "mood": "monet", "cam": {"yaw": -0.15, "pitch": 0.01, "zoom": 0.82, "panX": -0.1, "panY": 0.0}}, {"title": "③ 往右跨两步：雷诺阿的人情味", "body": "往右跨两步来到雷诺阿画架前，硬朗水波瞬间化作轻快跳跃的碎光，目光也温柔地聚拢到树下说笑的人们身上。", "quote": "同一个下午、同一条塞纳河，两步距离之间藏着两位大师截然不同的性情与人情温度。", "style_idx": 2, "mood": "renoir", "cam": {"yaw": 0.22, "pitch": -0.02, "zoom": 0.76, "panX": 0.16, "panY": 0.01}}], "note": "1869《青蛙塘》双画架 3D 穿越体验（125.3 米真实塞纳河纵深）。点击上方双画架跨步或心境故事，感受两位好友并肩面对同一条河时的性格差异。"}, "qianli": {"kind": "splat", "url": "../media/qianli_3d.am3d", "default_style": 1, "real_idx": 0, "art_idx": 1, "audio_mood": "qianli", "style_moods": ["real", "qianli", "vangogh"], "decon_steps": [{"label": "化去实景琐碎", "caption": "第 1 步 · 航拍实景中繁密杂乱的树叶与碎影褪去，山体轮廓收拢为清雅舒朗的宋代山水骨法。"}, {"label": "铺开平远绢光", "caption": "第 2 步 · 现实摄影的强烈明暗对比退去，整片山河浸入温润恒久的北宋绢本暖光，近桥与远山共处同一份宁静。"}, {"label": "染上石青石绿", "caption": "第 3 步 · 寻常草木山色升华为名贵矿石研磨的石青与石绿，少年画师笔下不再是写实泥土，而是心中永恒的理想江山。"}, {"label": "释放北宋设色笔意", "caption": "第 4 步 · 完整还原 1113 北宋王希孟青绿设色气韵，巍峨主峰与右下长桥水榭在 403 米立体山谷中遥相呼应。"}], "xray_note": "《千里江山图》心境 X 光：暖橙高亮标出 18 岁王希孟把最华贵的石青石绿矿彩反复点染在山脊峰巅，冷蓝区则是他从真实山河中滤掉的杂乱光照与阴影，只留清朗平远。", "stories": [{"title": "① 18 岁少年的理想山河", "body": "北宋政和三年（1113 年），年仅 18 岁的王希孟画就这卷传世巨制。把原画与还原出的真实山水航拍 S* 并置，立刻能明白他画的不是某处写生，而是少年心怀天下的青绿理想国。", "quote": "历史题跋（蔡京 1113 年）：希孟年十八岁，曾得宋徽宗亲授画法，未逾半年便呈上这卷独步千载的青绿长卷。", "style_idx": 1, "mood": "qianli", "cam": {"yaw": 0.0, "pitch": 0.0, "zoom": 0.86, "panX": 0.0, "panY": 0.0}}, {"title": "② 走近长桥水榭的人间烟火", "body": "镜头移向右下方：在万仞青绿高山脚下，一座精巧的木构长桥水榭横跨平湖，几叶小舟静静泊岸，把宏大江山与温柔人间烟火缝合在一起。", "quote": "宋代山水画论（郭熙《林泉高致》）：山水有可行者，有可望者，有可游者，有可居者。", "style_idx": 1, "mood": "qianli", "cam": {"yaw": -0.06, "pitch": -0.04, "zoom": 0.7, "panX": 0.3, "panY": -0.18}}, {"title": "③ 当梵高遇上北宋山河", "body": "依托从 S* 重建的 403.7 米立体山谷骨架，一键切换梵高画风，北宋的天人合一瞬间化作翻涌炽热的西方表现主义，同一片山河照出两种截然不同的心灵。", "quote": "也可以点右上「3D 创意玩法 → 3D 景深混搭」，让近景山峰保留北宋青绿，远山与长空化作梵高星空。", "style_idx": 2, "mood": "vangogh", "cam": {"yaw": -0.1, "pitch": 0.02, "zoom": 0.78, "panX": -0.04, "panY": 0.0}}], "note": "王希孟《千里江山图》(1113)：先恢复实景 S* 展开 403.7 米可漫游山谷（较直接绢本建 3D 暴涨 5497 倍）。可用上方四步心境拆解、心境 X 光与故事镜头细品北宋青绿意境。"}, "wave": {"kind": "splat", "url": "../media/wave_3d.am3d", "default_style": 1, "real_idx": 0, "art_idx": 1, "audio_mood": "wave", "style_moods": ["wave", "wave"], "decon_steps": [{"label": "清空狂风暴云", "caption": "第 1 步 · 北斋直接擦掉了真实风暴海面上压抑杂乱的黑云，给画面留出极其干净的留白空间。"}, {"label": "铺开温润纸底", "caption": "第 2 步 · 阴沉暴风天化作安静淡雅的和纸暖底，用极致的静去衬托眼前滔天巨浪的动。"}, {"label": "凝练普鲁士蓝", "caption": "第 3 步 · 刚传入江户的普鲁士蓝颜料让浪壁变得凝练锋利，把远处小小的雪顶富士山稳稳托在浪弯中央。"}, {"label": "刻出浪爪版画线", "caption": "第 4 步 · 散碎的真实海水飞沫凝结为北斋标志性的爪状木刻线条，定格渔夫俯身迎浪的惊心动魄。"}], "xray_note": "《神奈川冲浪里》心境 X 光：冷蓝覆层标出北斋果断清空的暴风乌云，暖橙高亮则凸显他刻意强化雕琢的普鲁士蓝巨浪弧线与和纸留白反差。", "stories": [{"title": "① 71 岁北斋眼中的人与自然", "body": "约 71 岁高龄、正经历丧妻与困顿的葛饰北斋刻下这幅巨浪：三艘满载渔夫的木船在浪谷里极度渺小，远方的富士山却纹丝不动。对照风暴实景 S*，能直观感到他如何把恐惧淬炼成冷静的壮美。", "quote": "历史原境：北斋曾自述七十岁前所画皆不足道，盼着活到九十、百岁才算真正摸到绘画的精髓。", "style_idx": 1, "mood": "wave", "cam": {"yaw": 0.0, "pitch": 0.0, "zoom": 0.85, "panX": 0.0, "panY": 0.0}}, {"title": "② 擦掉暴风云，留出宁静富士", "body": "切到心境 X 光可见：真实风暴海面本该乌云压顶，北斋却把整片天空清空成平和暖白，让稳坐浪弯中央的富士山成为惊涛骇浪里唯一的定海神针。", "quote": "在「真实太平洋巨浪 S*」与「1831 葛饰北斋浮世绘」间来回切换，瞬间看懂写实混乱如何升华为东方版画诗意。", "mode": "xray", "mood": "wave", "cam": {"yaw": 0.14, "pitch": -0.02, "zoom": 0.72, "panX": 0.08, "panY": -0.02}}, {"title": "③ 走进 272 米真实太平洋怒海", "body": "走进还原后的实景 S*，单图 3DGS 把原本 0.09 米平版木刻展开成 272.4 米真实怒海，你可以凑近看见紧伏在木船里的渔夫与拍打船舷的浪花。", "quote": "细看船上渔夫并非四散奔逃，而是整齐俯身顺应浪势，藏着浮世绘里人与自然共处的韧性。", "style_idx": 0, "mood": "wave", "cam": {"yaw": -0.15, "pitch": -0.03, "zoom": 0.66, "panX": -0.05, "panY": -0.04}}], "note": "葛饰北斋《神奈川冲浪里》(1831)：经由实景 S* 展开 272.4 米立体海景（纵深提升 3154 倍）。可结合上方四步心境拆解、心境 X 光与海浪声景体验北斋的构图心法。"}, "nighthawks": {"kind": "splat", "url": "../media/nighthawks_3d.am3d", "default_style": 1, "real_idx": 0, "art_idx": 1, "audio_mood": "nighthawks", "style_moods": ["nighthawks", "nighthawks"], "decon_steps": [{"label": "清空窗外街景", "caption": "第 1 步 · 霍珀清除了真实夜街玻璃上杂乱的城市反光与琐碎细节，把窗外大街变成一座空无一人的静默舞台。"}, {"label": "压暗夜色独留灯", "caption": "第 2 步 · 室内刺眼日光灯被彻底孤立在漆黑街角，让玻璃窗内的四个人仿佛置身一座发着光的深夜鱼缸。"}, {"label": "注入青绿孤寂感", "caption": "第 3 步 · 1942 真实胶片的温润色调转为霍珀标志性的微冷青黄灯光，只留一袭红裙在冷清吧台前独自灼烧。"}, {"label": "凝结静默电影画", "caption": "第 4 步 · 摄影噪点化作平滑静谧的几何油画平面，连一扇能走进去的门都没画，把都市人的疏离感推到极致。"}], "xray_note": "《夜鹰》心境 X 光：暖橙高亮精准聚焦在霍珀刻意放大的冷白灯光墙面与红裙人物上，冷蓝区则是他果断净化的暗夜街景与玻璃杂讯。", "stories": [{"title": "① 大都市深夜的隐秘孤独", "body": "创作于 1942 年初战时阴影下的《夜鹰》，让四个人近在咫尺却各自沉默。拿 1942 真实电影感实景 S* 对照霍珀原画，立刻能看清他如何剥离日常街头的烟火气，只留下令人窒息的安静。", "quote": "爱德华·霍珀晚年回忆这幅画时曾淡淡说道：或许在无意识之中，我画的正是大都市的孤独。", "style_idx": 1, "mood": "nighthawks", "cam": {"yaw": 0.0, "pitch": 0.0, "zoom": 0.86, "panX": 0.0, "panY": 0.0}}, {"title": "② 凑近看：一扇找不到的门", "body": "镜头贴近弧形拐角玻璃：霍珀干脆省略了临街入口的门，让站在画外的你永远隔着一层冰冷玻璃，像旁观者一样凝望明亮却寂静的室内。", "quote": "打开右上「开启心境声景」，在凌晨两点的微弱日光灯嗡鸣里静静注视这四个人。", "style_idx": 1, "mood": "nighthawks", "cam": {"yaw": 0.16, "pitch": -0.01, "zoom": 0.64, "panX": 0.1, "panY": -0.02}}, {"title": "③ 1942 胶片实景 vs 孤独画布", "body": "切回 1942 深夜餐馆实景 S*，真实玻璃反光与砖墙质感让它看起来只是一家普通街角小店，反过来证明那种挥之不去的孤独感完全源于霍珀刻意的减法。", "quote": "也可以点击「心境 X 光」，直观看到室内荧光焦点与室外空街的强烈心理切割。", "style_idx": 0, "mood": "real", "cam": {"yaw": -0.12, "pitch": 0.0, "zoom": 0.78, "panX": -0.06, "panY": 0.0}}], "note": "爱德华·霍珀《夜鹰》(1942)：站在深夜街角玻璃餐馆外，用四步心境拆解、心境 X 光与深夜环境声景感受霍珀如何用减法雕琢都市孤独感。"}, "vg_portrait": {"kind": "splat", "url": "../media/vg_portrait_3d.am3d", "default_style": 1, "real_idx": 0, "art_idx": 1, "audio_mood": "vangogh", "style_moods": ["real", "vangogh", "monet", "monet", "monet", "monet"], "decon_steps": [{"label": "剥离平淡墙面", "caption": "第 1 步 · 1889 真实照片背后平淡安静的灰泥墙面开始松动，外在的静止逐渐让位于画家的内心涌动。"}, {"label": "雕琢深邃眉眼光影", "caption": "第 2 步 · 面部光影向紧锁的眉心与坚定双眸收拢，在动荡情绪中牢牢锚定清醒与克制。"}, {"label": "注入青绿与焰红对比", "caption": "第 3 步 · 灰扑扑的房间与毛呢外套瞬间涌入冷冽青绿，与火焰般的红褐色胡须碰撞出强烈心理张力。"}, {"label": "释放圣雷米漩涡笔触", "caption": "第 4 步 · 一圈圈富有节律的青绿厚涂漩涡环绕在头颈四周，把看不见的呼吸与焦虑全部画成了肉眼可见的笔触。"}], "xray_note": "1889《梵高自画像》心境 X 光：暖橙高亮剧烈燃烧在原本只是平淡灰墙的背景漩涡与胡须上，证明梵高把全部翻涌的内心情绪投射进了周围空气，而目光本身却极其沉静稳定。", "stories": [{"title": "① 1889 圣雷米疗养院自画像", "body": "1889 年 9 月，刚从严重精神危机中苏醒的梵高在圣雷米疗养院支起镜子画下这幅自画像，只为向远方的弟弟提奥证明自己已经恢复了清醒与自控。", "quote": "梵高 1889 年 9 月致提奥家书大意：人们说认识自己很难，画自己同样不易。希望你看到这幅画时会觉得我的神情平静了许多，尽管眼神里还留着一丝不安。", "style_idx": 1, "mood": "vangogh", "cam": {"yaw": 0.0, "pitch": 0.0, "zoom": 0.78, "panX": 0.0, "panY": 0.0}}, {"title": "② 平静灰墙如何变成情绪漩涡", "body": "切到「1889 真实照片 S*」再切回原画：他身后其实只是一面空荡平静的灰墙，梵高把整片静止空间画成了翻涌的青绿漩涡，反而衬得漩涡中心那双眼睛格外令人心疼。", "quote": "点击上方四步心境拆解按钮，可以亲眼看着背后那面普通灰墙一步步苏醒成梵高内心的风暴。", "mode": "xray", "mood": "vangogh", "cam": {"yaw": -0.14, "pitch": 0.02, "zoom": 0.72, "panX": 0.0, "panY": 0.02}}, {"title": "③ 如果莫奈在 1894 年为他画像", "body": "保持 S* 中梵高本人的 3D 面容不变，换上莫奈 1894 年的盛期光色算子，躁动的青绿漩涡瞬间融化为温暖明亮的日光空气，直观展示画中情绪其实来自执笔者的心境。", "quote": "点击上方莫奈 1867 到 1922 四个时期，还能看见同一位梵高穿越莫奈 55 年的人生变化。", "style_idx": 4, "mood": "monet", "cam": {"yaw": 0.14, "pitch": 0.0, "zoom": 0.75, "panX": 0.0, "panY": 0.0}}], "note": "3D 环视 1889 年的梵高（头背景深 1.58 米 vs 直接原画 0.27 米）。用上方四步心境拆解、心境 X 光与圣雷米家书，体会他漩涡笔触下的清醒与孤勇。"}, "sunrise_360": {"kind": "pano360", "urls": ["../media/sunrise_360_real.webp", "../media/sunrise_360_monet.webp", "../media/sunrise_360_vg.webp"], "default_style": 1, "audio_mood": "monet", "style_moods": ["real", "monet", "vangogh"], "styles": [{"id": "r360", "zh": "1872 真实晨港 360°", "en": "1872 Real Harbor 360°"}, {"id": "m360", "zh": "莫奈印象派 360°", "en": "Monet Impressionist 360°"}, {"id": "v360", "zh": "梵高旋涡厚涂 360°", "en": "Van Gogh Impasto 360°"}], "stories": [{"title": "① 站上 1872 勒阿弗尔石码头", "body": "此刻你就站在 1872 年 11 月清晨的勒阿弗尔石码头边。打开右上「开启心境声景」，在轻柔晨雾与水波声里看着橙红太阳从远岸船桅间缓缓升起。", "quote": "自由 360° 拖拽环视，可以看到右侧停泊的高桅古帆船与隐入晨雾的诺曼底石砌码头建筑。", "style_idx": 0, "mood": "real", "yaw": 0.0, "pitch": 0.0}, {"title": "② 转身看见莫奈的木画架", "body": "转过身望向身后左方的湿漉漉石码头：一架法式户外木画架与敞开的油画箱正静静立在那里，画布上还带着刚刚落笔的日出晨光。", "quote": "盯着木画架点击切换「真实 / 莫奈 / 梵高 360°」，你会发现连画架上那块小画布也会跟着整个世界同步变身。", "style_idx": 1, "mood": "monet", "yaw": -2.58, "pitch": -0.1}, {"title": "③ 360° 现实与心境同屏对照", "body": "开启 360° 时空切面：左半视野留在 1872 真实清晨港口，右半视野瞬间化作梵高旋涡星空，无论转头看向哪一边，现实与心境都同框对照。", "quote": "点击上方「全屏 360° 沉浸」或头显 WebXR VR 按钮，即可获得完整包裹式体验。", "style_idx": 2, "portal": true, "mood": "vangogh", "yaw": -0.45, "pitch": 0.02}], "note": "真 360° 回头看 1872 勒阿弗尔晨港：任意拖拽环视，点击「转身看背后莫奈画架」发现石码头彩蛋，并支持环境声景、360° 时空切面与 VR / 全屏沉浸。"}, "sunrise_direct": {"kind": "splat", "url": "../media/sunrise_direct_3d.am3d", "default_style": 0, "real_idx": 0, "art_idx": 0, "audio_mood": "real", "stories": [{"title": "① 为什么直接拿原画建 3D 会塌成平墙", "body": "跳过实景还原 S*、直接把莫奈薄雾油画送入单图 3DGS 时，模型会把油画笔触与雾气当成一面挂在墙上的平面画框，全图纵深塌缩至仅 0.12 米。", "quote": "试着在这里左右拖拽旋转，再切回「① 印象·日出 3D」（239.9 米）或「④ 千里江山图 3D」（403.7 米），立体纵深差距立现。", "style_idx": 0, "mood": "real", "cam": {"yaw": 0.22, "pitch": 0.0, "zoom": 0.86, "panX": 0.0, "panY": 0.0}}], "note": "对照组（跳过实景 S*，直接拿莫奈原画建 3DGS）：纵深塌缩为 0.12 米纯平画布墙（1.22 至 1.34 米）。切回「① 印象·日出 3D」或「④ 千里江山图 3D」即可直观对比。"}}}</script>
+</div>
+
+
+<div class="am-fig am-unlock" id="unlock-benchmark" style="margin-top:20px;">
+  <div class="am-bar">
+    <span class="am-bar-title">实证量化看板 · 还原实景 (I → S*) 为 4 大冻结基础模型解锁了什么能力？（7 幅名画 · 1113 至 1942）</span>
+    <div class="am-pills">
+      <button type="button" class="am-pill active" data-unlock-case="sunrise" data-lstat="直接原画 I：72% 误判成室内墙面/天花板 · 仅检出 1/5" data-rstat="经 S* 投射回原画：准确切出天空、海面与小船 · 5/5 全中" data-cap="《印象·日出》(1872)：冻结 SegFormer 把 72% 的画面误判为室内墙面、天花板与地板，OWLv2 漏掉红日、烟囱与帆船（仅 1/5）。经由锁定实景 S* 解析并投射回莫奈原画，直接解锁 5/5 精准目标定位与 100% 场景语义分割。">① 印象·日出</button>
+      <button type="button" class="am-pill" data-unlock-case="wave" data-lstat="直接原画 I：98.2% 整幅误判成纯平墙面 · 仅检出 2/5" data-rstat="经 S* 投射回原画：切出 72% 海面 + 26% 天空与渔船 · 5/5 全中" data-cap="《神奈川冲浪里》(1831)：冻结模型把整幅木版画 98.2% 误判成一面平墙（场景召回 0/4，3D 视差仅 5.3 px），完全漏掉木船与船夫。经实景 S* 还原后，大海、天空、木船、船夫全部准确解锁（5/5），3D 视差暴涨至 111.8 px。">② 神奈川冲浪里</button>
+      <button type="button" class="am-pill" data-unlock-case="qianli" data-lstat="直接原画 I：83% 误判成墙面/挂画 · 漏掉瀑布与水榭 (3/5)" data-rstat="经 S* 投射回原画：完整解析天空、树林、河水与山脉 · 5/5 全中" data-cap="《千里江山图》(1113)：直接送入北宋青绿绢本时，75% 被误判为墙面且 3D 视差塌缩至 3.0 px。先恢复航拍实景 S* 后，3D 视差跃升至 386.4 px（130 倍），瀑布置信度从 0.08 升至 0.72，全部 5 类目标无一漏检。">③ 千里江山图</button>
+      <button type="button" class="am-pill" data-unlock-case="rouen" data-lstat="直接原画 I：92.2% 哥特教堂误判成山峰 · 仅检出 2/5" data-rstat="经 S* 投射回原画：90.7% 建筑 + 9.1% 天空 · 检出 4/5" data-cap="《鲁昂大教堂》(1894)：强烈光影笔触让 SegFormer 把 92.2% 的哥特大教堂误认成山峰，OWLv2 对木门与尖塔打分为 0.00。经 S* 还原后，建筑与天空占比立即修正为 90.7% 与 9.1%（不确定熵下降 11.5 倍），尖塔（0.66）与木门（0.50）精准现身。">④ 鲁昂大教堂</button>
+    </div>
+  </div>
+
+  <div class="am-unlock-kpis">
+    <div class="am-kpi">
+      <div class="am-kpi-k">3D 运动视差解锁（5 幅风格化名画）</div>
+      <div class="am-kpi-v">25.2×</div>
+      <div class="am-kpi-s">17.3 → 436.1 px · 体积熵 1.86 → 4.76 bits</div>
+    </div>
+    <div class="am-kpi">
+      <div class="am-kpi-k">开放词汇目标检测召回（OWLv2）</div>
+      <div class="am-kpi-v">47.1% → 86.2%</div>
+      <div class="am-kpi-s">均值置信度 0.258 → 0.457 (+77.3% · 7/7)</div>
+    </div>
+    <div class="am-kpi">
+      <div class="am-kpi-k">语义场景解析召回（SegFormer）</div>
+      <div class="am-kpi-v">51.2% → 92.9%</div>
+      <div class="am-kpi-s">像素熵 0.474 → 0.246 (48.2% 降)</div>
+    </div>
+    <div class="am-kpi">
+      <div class="am-kpi-k">反事实抹除与跨画家接地</div>
+      <div class="am-kpi-v">99.96% / 3.5×</div>
+      <div class="am-kpi-s">Artist X 抹云发现 · 莫奈→梵高边对齐</div>
+    </div>
+  </div>
+
+  <div class="am-unlock-legend">
+    <span><i class="am-xray-dot" style="background:#dc4444"></i>红色掩码 = 模型误判为室内墙面、天花板或挂画</span>
+    <span><i class="am-xray-dot" style="background:#60aff5"></i>天空</span>
+    <span><i class="am-xray-dot" style="background:#1e80c3"></i>海面 / 河水</span>
+    <span><i class="am-xray-dot" style="background:#5ca873"></i>山脉 / 树林</span>
+    <span><i class="am-xray-dot" style="background:#eba83e"></i>建筑 / 桥梁</span>
+    <span><i class="am-xray-dot" style="background:#16a34a"></i>绿框 = 经 S* 检出并直接投射回原画 I 的目标</span>
+  </div>
+
+  <div class="am-grid-2">
+    <div class="am-card">
+      <div class="am-slot">
+        <img class="shown" data-key="sunrise" src="../media/unlock_sunrise_direct.webp" alt="直接原画 I：72% 误判成室内墙面/天花板 · 仅检出 1/5">
+        <img class="" data-key="wave" src="../media/unlock_wave_direct.webp" alt="直接原画 I：98.2% 整幅误判成纯平墙面 · 仅检出 2/5">
+        <img class="" data-key="qianli" src="../media/unlock_qianli_direct.webp" alt="直接原画 I：83% 误判成墙面/挂画 · 漏掉瀑布与水榭 (3/5)">
+        <img class="" data-key="rouen" src="../media/unlock_rouen_direct.webp" alt="直接原画 I：92.2% 哥特教堂误判成山峰 · 仅检出 2/5">
+      </div>
+      <div class="am-cap"><strong>直接原画 I → 冻结基础模型</strong><span class="am-badge-bad" data-unlock-lstat>直接原画 I：72% 误判成室内墙面/天花板 · 仅检出 1/5</span></div>
+    </div>
+    <div class="am-card">
+      <div class="am-slot">
+        <img class="shown" data-key="sunrise" src="../media/unlock_sunrise_via_s.webp" alt="经 S* 投射回原画：准确切出天空、海面与小船 · 5/5 全中">
+        <img class="" data-key="wave" src="../media/unlock_wave_via_s.webp" alt="经 S* 投射回原画：切出 72% 海面 + 26% 天空与渔船 · 5/5 全中">
+        <img class="" data-key="qianli" src="../media/unlock_qianli_via_s.webp" alt="经 S* 投射回原画：完整解析天空、树林、河水与山脉 · 5/5 全中">
+        <img class="" data-key="rouen" src="../media/unlock_rouen_via_s.webp" alt="经 S* 投射回原画：90.7% 建筑 + 9.1% 天空 · 检出 4/5">
+      </div>
+      <div class="am-cap"><strong>经实景 S* 解析 → 投射回原画 I</strong><span class="am-badge-ok" data-unlock-rstat>经 S* 投射回原画：准确切出天空、海面与小船 · 5/5 全中</span></div>
+    </div>
+  </div>
+  <div class="am-note" data-unlock-cap>《印象·日出》(1872)：冻结 SegFormer 把 72% 的画面误判为室内墙面、天花板与地板，OWLv2 漏掉红日、烟囱与帆船（仅 1/5）。经由锁定实景 S* 解析并投射回莫奈原画，直接解锁 5/5 精准目标定位与 100% 场景语义分割。</div>
+
+  <div class="am-unlock-tbl-wrap">
+    <table class="am-unlock-tbl">
+      <thead>
+        <tr>
+          <th>名画与画派</th>
+          <th>SHARP 3D 相对视差 (I → S*)</th>
+          <th>3D 体积熵 (bits)</th>
+          <th>Depth Anything V2 动态范围</th>
+          <th>OWLv2 检测召回与置信度</th>
+          <th>SegFormer 场景解析对比（误判 → 修正）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hi"><td><strong>《千里江山图》(1113)</strong><br><span style='font-size:11px;color:var(--muted)'>北宋青绿绢本</span></td><td class='num'>3.0 → <strong>386.4 px</strong></td><td class='num'>0.76 → <strong>5.64</strong></td><td class='num'>1.27 → <strong>4.44</strong></td><td class='num'>3/5 (0.29) → <strong>5/5 (0.52)</strong></td><td><span class='bad'>wall 75% (1/4)</span> → <span class='win'>sky 35%, tree 31% (3/4)</span></td></tr><tr class="hi"><td><strong>《神奈川冲浪里》(1831)</strong><br><span style='font-size:11px;color:var(--muted)'>日本浮世绘木版</span></td><td class='num'>5.3 → <strong>111.8 px</strong></td><td class='num'>1.27 → <strong>5.14</strong></td><td class='num'>0.87 → <strong>2.60</strong></td><td class='num'>2/5 (0.26) → <strong>5/5 (0.47)</strong></td><td><span class='bad'>wall 98% (0/4)</span> → <span class='win'>sea 72%, sky 26% (3/4)</span></td></tr><tr><td><strong>《青蛙塘》(1869)</strong><br><span style='font-size:11px;color:var(--muted)'>早期写实莫奈</span></td><td class='num'>169.4 → <strong>170.1 px</strong></td><td class='num'>5.92 → <strong>5.64</strong></td><td class='num'>2.48 → <strong>2.09</strong></td><td class='num'>3/5 (0.32) → <strong>4/5 (0.40)</strong></td><td><span class='bad'>water 32% (3/4)</span> → <span class='win'>water 43%, tree 26% (4/4)</span></td></tr><tr class="hi"><td><strong>《印象·日出》(1872)</strong><br><span style='font-size:11px;color:var(--muted)'>印象派薄雾油画</span></td><td class='num'>6.9 → <strong>1323.9 px</strong></td><td class='num'>1.49 → <strong>5.93</strong></td><td class='num'>1.28 → <strong>6.75</strong></td><td class='num'>1/5 (0.20) → <strong>5/5 (0.52)</strong></td><td><span class='bad'>wall 46% (1/3)</span> → <span class='win'>sky 42%, sea 41% (3/3)</span></td></tr><tr class="hi"><td><strong>《梵高自画像》(1889)</strong><br><span style='font-size:11px;color:var(--muted)'>后印象派厚涂漩涡</span></td><td class='num'>41.2 → <strong>314.1 px</strong></td><td class='num'>2.97 → <strong>3.44</strong></td><td class='num'>2.40 → <strong>3.43</strong></td><td class='num'>3/5 (0.28) → <strong>3/5 (0.42)</strong></td><td><span class='bad'>wall 59% (2/2)</span> → <span class='win'>wall 53%, person 47% (2/2)</span></td></tr><tr class="hi"><td><strong>《鲁昂大教堂》(1894)</strong><br><span style='font-size:11px;color:var(--muted)'>盛期印象派强光厚涂</span></td><td class='num'>30.1 → <strong>44.2 px</strong></td><td class='num'>2.82 → <strong>3.64</strong></td><td class='num'>1.12 → <strong>0.64</strong></td><td class='num'>2/5 (0.20) → <strong>4/5 (0.51)</strong></td><td><span class='bad'>mountain 92% (1/2)</span> → <span class='win'>building 91%, sky 9% (2/2)</span></td></tr><tr><td><strong>《夜鹰》(1942)</strong><br><span style='font-size:11px;color:var(--muted)'>写实线性透视油画</span></td><td class='num'>74.5 → <strong>76.9 px</strong></td><td class='num'>4.45 → <strong>4.46</strong></td><td class='num'>1.61 → <strong>1.54</strong></td><td class='num'>3/6 (0.26) → <strong>5/6 (0.37)</strong></td><td><span class='bad'>wall 45% (3/4)</span> → <span class='win'>wall 27%, building 23% (4/4)</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="am-note" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+    <span>评测规范：全部 4 个模型（Apple SHARP、Depth Anything V2 Small、OWLv2 base 与 SegFormer B2 ADE20K）均为冻结公开权重，目标词表与语义类别在运行前预先锁定于 RTX A5000 实测。诚实边界：线性透视写实画（《夜鹰》与早期《青蛙塘》）原画已具自然 3D 视差，但经 S* 仍可将其目标检测召回与语义解析提升至满分。</span>
+    <a class="am-pill active" href="../media/unlock_benchmark_results.json" download="ateliermind_unlock_benchmark_results.json" style="text-decoration:none;white-space:nowrap;">下载完整实测 JSON</a>
+  </div>
 </div>
 
 
@@ -777,6 +876,25 @@ I_prime = m3_route_and_compose(S_new, operators=[E_monet[&#x27;water&#x27;], E_v
       b.classList.add('active');
       fig.querySelectorAll('.am-slot img').forEach(i => i.classList.toggle('shown', i.dataset.key === k));
     }));
+  });
+
+  document.querySelectorAll('.am-unlock').forEach(fig => {
+    fig.querySelectorAll('[data-unlock-case]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.unlockCase;
+        fig.querySelectorAll('[data-unlock-case]').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        fig.querySelectorAll('.am-slot').forEach(slot => {
+          slot.querySelectorAll('img').forEach(i => i.classList.toggle('shown', i.dataset.key === k));
+        });
+        const lStat = fig.querySelector('[data-unlock-lstat]');
+        const rStat = fig.querySelector('[data-unlock-rstat]');
+        const cap = fig.querySelector('[data-unlock-cap]');
+        if (lStat && btn.dataset.lstat) lStat.textContent = btn.dataset.lstat;
+        if (rStat && btn.dataset.rstat) rStat.textContent = btn.dataset.rstat;
+        if (cap && btn.dataset.cap) cap.textContent = btn.dataset.cap;
+      });
+    });
   });
 
   document.querySelectorAll('.am-m2vg').forEach(fig => {

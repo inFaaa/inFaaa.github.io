@@ -1,0 +1,985 @@
+{
+  "summary_all_7": {
+    "count": 7,
+    "sharp_parallax_I_px": 47.2,
+    "sharp_parallax_S_px": 346.75,
+    "sharp_entropy_I_bits": 2.811,
+    "sharp_entropy_S_bits": 4.843,
+    "owlv2_mean_conf_I": 0.2578,
+    "owlv2_mean_conf_S": 0.4572,
+    "owlv2_recall25_I": 0.4714,
+    "owlv2_recall25_S": 0.8619,
+    "seg_conf_I": 0.8481,
+    "seg_conf_S": 0.9115,
+    "seg_entropy_I": 0.4743,
+    "seg_entropy_S": 0.2456,
+    "seg_class_recall_I": 0.5119,
+    "seg_class_recall_S": 0.9286
+  },
+  "summary_stylized_5": {
+    "count": 5,
+    "sharp_parallax_I_px": 17.3,
+    "sharp_parallax_S_px": 436.06,
+    "sharp_entropy_I_bits": 1.862,
+    "sharp_entropy_S_bits": 4.759,
+    "owlv2_mean_conf_I": 0.2462,
+    "owlv2_mean_conf_S": 0.4871,
+    "owlv2_recall25_I": 0.44,
+    "owlv2_recall25_S": 0.88,
+    "seg_conf_I": 0.8791,
+    "seg_conf_S": 0.9249,
+    "seg_entropy_I": 0.3796,
+    "seg_entropy_S": 0.1869,
+    "seg_class_recall_I": 0.4167,
+    "seg_class_recall_S": 0.9
+  },
+  "artworks": [
+    {
+      "id": "qianli",
+      "title_en": "A Thousand Li of Rivers (1113)",
+      "title_zh": "《千里江山图》(1113)",
+      "genre_en": "Song Blue Green Silk",
+      "genre_zh": "北宋青绿绢本",
+      "size_wh": [
+        1440,
+        769
+      ],
+      "structural_lock": {
+        "edge_ncc_I_vs_S": 0.44
+      },
+      "sharp_3d": {
+        "I": {
+          "n_valid": 1145145,
+          "z_p05": 1.678,
+          "z_p10": 1.68,
+          "z_p50": 1.711,
+          "z_p90": 1.745,
+          "z_p95": 1.751,
+          "depth_span_m": 0.073,
+          "depth_ratio": 1.04,
+          "log_depth_entropy_bits": 0.759,
+          "parallax_px_10pct": 2.97
+        },
+        "S": {
+          "n_valid": 1176423,
+          "z_p05": 18.865,
+          "z_p10": 20.23,
+          "z_p50": 105.407,
+          "z_p90": 356.994,
+          "z_p95": 422.513,
+          "depth_span_m": 403.649,
+          "depth_ratio": 22.4,
+          "log_depth_entropy_bits": 5.64,
+          "parallax_px_10pct": 386.37
+        }
+      },
+      "depth_anything_v2": {
+        "I": {
+          "rel_range_p90_p10": 1.27,
+          "coeff_var": 0.414
+        },
+        "S": {
+          "rel_range_p90_p10": 4.442,
+          "coeff_var": 1.091
+        },
+        "depth_corr_I_S": 0.884
+      },
+      "owlv2": {
+        "I": {
+          "per_query_max_conf": {
+            "mountain": 0.4359,
+            "bridge": 0.4675,
+            "boat": 0.3165,
+            "pavilion": 0.1612,
+            "waterfall": 0.0824
+          },
+          "mean_max_conf": 0.2927,
+          "recall_at_20": 0.6,
+          "recall_at_25": 0.6,
+          "recall_at_30": 0.6,
+          "count_ge_25": 3,
+          "total_queries": 5
+        },
+        "S": {
+          "per_query_max_conf": {
+            "mountain": 0.4606,
+            "bridge": 0.5436,
+            "boat": 0.5999,
+            "pavilion": 0.2674,
+            "waterfall": 0.7171
+          },
+          "mean_max_conf": 0.5177,
+          "recall_at_20": 1.0,
+          "recall_at_25": 1.0,
+          "recall_at_30": 0.8,
+          "count_ge_25": 5,
+          "total_queries": 5
+        }
+      },
+      "segformer_ade20k": {
+        "I": {
+          "mean_pixel_conf": 0.8006,
+          "mean_pixel_entropy": 0.6068,
+          "expected_class_recall": 0.25,
+          "expected_matched": 1,
+          "expected_total": 4,
+          "top5_classes": [
+            [
+              "wall",
+              0.7504
+            ],
+            [
+              "animal",
+              0.0829
+            ],
+            [
+              "painting",
+              0.0806
+            ],
+            [
+              "tree",
+              0.0493
+            ],
+            [
+              "earth",
+              0.0194
+            ]
+          ]
+        },
+        "S": {
+          "mean_pixel_conf": 0.9101,
+          "mean_pixel_entropy": 0.2555,
+          "expected_class_recall": 0.75,
+          "expected_matched": 3,
+          "expected_total": 4,
+          "top5_classes": [
+            [
+              "sky",
+              0.3479
+            ],
+            [
+              "tree",
+              0.3063
+            ],
+            [
+              "water",
+              0.1993
+            ],
+            [
+              "mountain",
+              0.1199
+            ],
+            [
+              "earth",
+              0.0236
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "wave",
+      "title_en": "Great Wave off Kanagawa (1831)",
+      "title_zh": "《神奈川冲浪里》(1831)",
+      "genre_en": "Japanese Ukiyo e",
+      "genre_zh": "日本浮世绘木版",
+      "size_wh": [
+        1260,
+        855
+      ],
+      "structural_lock": {
+        "edge_ncc_I_vs_S": 0.323
+      },
+      "sharp_3d": {
+        "I": {
+          "n_valid": 1159825,
+          "z_p05": 1.056,
+          "z_p10": 1.066,
+          "z_p50": 1.108,
+          "z_p90": 1.135,
+          "z_p95": 1.143,
+          "depth_span_m": 0.086,
+          "depth_ratio": 1.08,
+          "log_depth_entropy_bits": 1.273,
+          "parallax_px_10pct": 5.32
+        },
+        "S": {
+          "n_valid": 1172247,
+          "z_p05": 3.197,
+          "z_p10": 3.498,
+          "z_p50": 4.737,
+          "z_p90": 239.066,
+          "z_p95": 275.55,
+          "depth_span_m": 272.354,
+          "depth_ratio": 86.2,
+          "log_depth_entropy_bits": 5.142,
+          "parallax_px_10pct": 111.82
+        }
+      },
+      "depth_anything_v2": {
+        "I": {
+          "rel_range_p90_p10": 0.867,
+          "coeff_var": 0.305
+        },
+        "S": {
+          "rel_range_p90_p10": 2.599,
+          "coeff_var": 1.006
+        },
+        "depth_corr_I_S": 0.867
+      },
+      "owlv2": {
+        "I": {
+          "per_query_max_conf": {
+            "ocean wave": 0.2613,
+            "wooden boat": 0.1562,
+            "snow mountain": 0.6412,
+            "person": 0.0,
+            "sea spray": 0.2313
+          },
+          "mean_max_conf": 0.258,
+          "recall_at_20": 0.6,
+          "recall_at_25": 0.4,
+          "recall_at_30": 0.2,
+          "count_ge_25": 2,
+          "total_queries": 5
+        },
+        "S": {
+          "per_query_max_conf": {
+            "ocean wave": 0.4526,
+            "wooden boat": 0.5915,
+            "snow mountain": 0.6119,
+            "person": 0.4164,
+            "sea spray": 0.2964
+          },
+          "mean_max_conf": 0.4738,
+          "recall_at_20": 1.0,
+          "recall_at_25": 1.0,
+          "recall_at_30": 0.8,
+          "count_ge_25": 5,
+          "total_queries": 5
+        }
+      },
+      "segformer_ade20k": {
+        "I": {
+          "mean_pixel_conf": 0.9554,
+          "mean_pixel_entropy": 0.1762,
+          "expected_class_recall": 0.0,
+          "expected_matched": 0,
+          "expected_total": 4,
+          "top5_classes": [
+            [
+              "wall",
+              0.9823
+            ],
+            [
+              "ceiling",
+              0.0137
+            ]
+          ]
+        },
+        "S": {
+          "mean_pixel_conf": 0.8973,
+          "mean_pixel_entropy": 0.2646,
+          "expected_class_recall": 0.75,
+          "expected_matched": 3,
+          "expected_total": 4,
+          "top5_classes": [
+            [
+              "sea",
+              0.7225
+            ],
+            [
+              "sky",
+              0.2595
+            ],
+            [
+              "fence",
+              0.0091
+            ],
+            [
+              "boat",
+              0.0072
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "gren",
+      "title_en": "La Grenouillere (1869)",
+      "title_zh": "《青蛙塘》(1869)",
+      "genre_en": "Early Realist Monet",
+      "genre_zh": "早期写实莫奈",
+      "size_wh": [
+        1449,
+        1085
+      ],
+      "structural_lock": {
+        "edge_ncc_I_vs_S": 0.36
+      },
+      "sharp_3d": {
+        "I": {
+          "n_valid": 1173638,
+          "z_p05": 4.304,
+          "z_p10": 4.735,
+          "z_p50": 9.663,
+          "z_p90": 113.057,
+          "z_p95": 138.271,
+          "depth_span_m": 133.967,
+          "depth_ratio": 32.13,
+          "log_depth_entropy_bits": 5.916,
+          "parallax_px_10pct": 169.4
+        },
+        "S": {
+          "n_valid": 1173433,
+          "z_p05": 3.92,
+          "z_p10": 4.235,
+          "z_p50": 8.647,
+          "z_p90": 110.527,
+          "z_p95": 129.242,
+          "depth_span_m": 125.322,
+          "depth_ratio": 32.97,
+          "log_depth_entropy_bits": 5.641,
+          "parallax_px_10pct": 170.06
+        }
+      },
+      "depth_anything_v2": {
+        "I": {
+          "rel_range_p90_p10": 2.475,
+          "coeff_var": 0.777
+        },
+        "S": {
+          "rel_range_p90_p10": 2.093,
+          "coeff_var": 0.719
+        },
+        "depth_corr_I_S": 0.944
+      },
+      "owlv2": {
+        "I": {
+          "per_query_max_conf": {
+            "boat": 0.5109,
+            "person": 0.157,
+            "tree": 0.3811,
+            "river": 0.4284,
+            "building": 0.1107
+          },
+          "mean_max_conf": 0.3176,
+          "recall_at_20": 0.6,
+          "recall_at_25": 0.6,
+          "recall_at_30": 0.6,
+          "count_ge_25": 3,
+          "total_queries": 5
+        },
+        "S": {
+          "per_query_max_conf": {
+            "boat": 0.6328,
+            "person": 0.308,
+            "tree": 0.3835,
+            "river": 0.5532,
+            "building": 0.1163
+          },
+          "mean_max_conf": 0.3988,
+          "recall_at_20": 0.8,
+          "recall_at_25": 0.8,
+          "recall_at_30": 0.8,
+          "count_ge_25": 4,
+          "total_queries": 5
+        }
+      },
+      "segformer_ade20k": {
+        "I": {
+          "mean_pixel_conf": 0.7036,
+          "mean_pixel_entropy": 0.934,
+          "expected_class_recall": 0.75,
+          "expected_matched": 3,
+          "expected_total": 4,
+          "top5_classes": [
+            [
+              "water",
+              0.3168
+            ],
+            [
+              "tree",
+              0.2487
+            ],
+            [
+              "rock",
+              0.1304
+            ],
+            [
+              "earth",
+              0.0806
+            ],
+            [
+              "person",
+              0.0721
+            ]
+          ]
+        },
+        "S": {
+          "mean_pixel_conf": 0.9069,
+          "mean_pixel_entropy": 0.2774,
+          "expected_class_recall": 1.0,
+          "expected_matched": 4,
+          "expected_total": 4,
+          "top5_classes": [
+            [
+              "water",
+              0.4268
+            ],
+            [
+              "tree",
+              0.2635
+            ],
+            [
+              "boat",
+              0.0905
+            ],
+            [
+              "wall",
+              0.0718
+            ],
+            [
+              "person",
+              0.0669
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "sunrise",
+      "title_en": "Impression, Sunrise (1872)",
+      "title_zh": "《印象·日出》(1872)",
+      "genre_en": "Impressionist Mist",
+      "genre_zh": "印象派薄雾油画",
+      "size_wh": [
+        1424,
+        1104
+      ],
+      "structural_lock": {
+        "edge_ncc_I_vs_S": 0.326
+      },
+      "sharp_3d": {
+        "I": {
+          "n_valid": 1154393,
+          "z_p05": 1.223,
+          "z_p10": 1.235,
+          "z_p50": 1.285,
+          "z_p90": 1.336,
+          "z_p95": 1.34,
+          "depth_span_m": 0.117,
+          "depth_ratio": 1.1,
+          "log_depth_entropy_bits": 1.489,
+          "parallax_px_10pct": 6.9
+        },
+        "S": {
+          "n_valid": 1176551,
+          "z_p05": 2.802,
+          "z_p10": 3.127,
+          "z_p50": 47.806,
+          "z_p90": 240.144,
+          "z_p95": 242.697,
+          "depth_span_m": 239.895,
+          "depth_ratio": 86.62,
+          "log_depth_entropy_bits": 5.929,
+          "parallax_px_10pct": 1323.91
+        }
+      },
+      "depth_anything_v2": {
+        "I": {
+          "rel_range_p90_p10": 1.277,
+          "coeff_var": 0.401
+        },
+        "S": {
+          "rel_range_p90_p10": 6.745,
+          "coeff_var": 1.143
+        },
+        "depth_corr_I_S": 0.945
+      },
+      "owlv2": {
+        "I": {
+          "per_query_max_conf": {
+            "rowboat": 0.4511,
+            "sun": 0.2441,
+            "sailing ship": 0.0801,
+            "smokestack": 0.0,
+            "person": 0.2196
+          },
+          "mean_max_conf": 0.199,
+          "recall_at_20": 0.6,
+          "recall_at_25": 0.2,
+          "recall_at_30": 0.2,
+          "count_ge_25": 1,
+          "total_queries": 5
+        },
+        "S": {
+          "per_query_max_conf": {
+            "rowboat": 0.6057,
+            "sun": 0.6229,
+            "sailing ship": 0.4862,
+            "smokestack": 0.6068,
+            "person": 0.2698
+          },
+          "mean_max_conf": 0.5183,
+          "recall_at_20": 1.0,
+          "recall_at_25": 1.0,
+          "recall_at_30": 0.8,
+          "count_ge_25": 5,
+          "total_queries": 5
+        }
+      },
+      "segformer_ade20k": {
+        "I": {
+          "mean_pixel_conf": 0.8339,
+          "mean_pixel_entropy": 0.4826,
+          "expected_class_recall": 0.3333,
+          "expected_matched": 1,
+          "expected_total": 3,
+          "top5_classes": [
+            [
+              "wall",
+              0.455
+            ],
+            [
+              "water",
+              0.2658
+            ],
+            [
+              "ceiling",
+              0.1837
+            ],
+            [
+              "floor",
+              0.082
+            ],
+            [
+              "plant",
+              0.0078
+            ]
+          ]
+        },
+        "S": {
+          "mean_pixel_conf": 0.8359,
+          "mean_pixel_entropy": 0.3573,
+          "expected_class_recall": 1.0,
+          "expected_matched": 3,
+          "expected_total": 3,
+          "top5_classes": [
+            [
+              "sky",
+              0.4202
+            ],
+            [
+              "sea",
+              0.4052
+            ],
+            [
+              "water",
+              0.1392
+            ],
+            [
+              "building",
+              0.0229
+            ],
+            [
+              "boat",
+              0.0109
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "vg_portrait",
+      "title_en": "Van Gogh Self Portrait (1889)",
+      "title_zh": "《梵高自画像》(1889)",
+      "genre_en": "Post Impressionist Swirl",
+      "genre_zh": "后印象派厚涂漩涡",
+      "size_wh": [
+        960,
+        1167
+      ],
+      "structural_lock": {
+        "edge_ncc_I_vs_S": 0.389
+      },
+      "sharp_3d": {
+        "I": {
+          "n_valid": 1165948,
+          "z_p05": 0.584,
+          "z_p10": 0.596,
+          "z_p50": 0.77,
+          "z_p90": 0.842,
+          "z_p95": 0.85,
+          "depth_span_m": 0.266,
+          "depth_ratio": 1.45,
+          "log_depth_entropy_bits": 2.97,
+          "parallax_px_10pct": 41.18
+        },
+        "S": {
+          "n_valid": 1173939,
+          "z_p05": 0.451,
+          "z_p10": 0.463,
+          "z_p50": 1.735,
+          "z_p90": 2.004,
+          "z_p95": 2.03,
+          "depth_span_m": 1.579,
+          "depth_ratio": 4.5,
+          "log_depth_entropy_bits": 3.44,
+          "parallax_px_10pct": 314.05
+        }
+      },
+      "depth_anything_v2": {
+        "I": {
+          "rel_range_p90_p10": 2.402,
+          "coeff_var": 0.655
+        },
+        "S": {
+          "rel_range_p90_p10": 3.427,
+          "coeff_var": 0.714
+        },
+        "depth_corr_I_S": 0.982
+      },
+      "owlv2": {
+        "I": {
+          "per_query_max_conf": {
+            "person": 0.0881,
+            "man face": 0.3752,
+            "beard": 0.5437,
+            "jacket": 0.092,
+            "shirt collar": 0.298
+          },
+          "mean_max_conf": 0.2794,
+          "recall_at_20": 0.6,
+          "recall_at_25": 0.6,
+          "recall_at_30": 0.4,
+          "count_ge_25": 3,
+          "total_queries": 5
+        },
+        "S": {
+          "per_query_max_conf": {
+            "person": 0.1741,
+            "man face": 0.5208,
+            "beard": 0.7208,
+            "jacket": 0.2098,
+            "shirt collar": 0.4744
+          },
+          "mean_max_conf": 0.42,
+          "recall_at_20": 0.8,
+          "recall_at_25": 0.6,
+          "recall_at_30": 0.6,
+          "count_ge_25": 3,
+          "total_queries": 5
+        }
+      },
+      "segformer_ade20k": {
+        "I": {
+          "mean_pixel_conf": 0.9556,
+          "mean_pixel_entropy": 0.1268,
+          "expected_class_recall": 1.0,
+          "expected_matched": 2,
+          "expected_total": 2,
+          "top5_classes": [
+            [
+              "wall",
+              0.5886
+            ],
+            [
+              "person",
+              0.4114
+            ]
+          ]
+        },
+        "S": {
+          "mean_pixel_conf": 0.9953,
+          "mean_pixel_entropy": 0.013,
+          "expected_class_recall": 1.0,
+          "expected_matched": 2,
+          "expected_total": 2,
+          "top5_classes": [
+            [
+              "wall",
+              0.5303
+            ],
+            [
+              "person",
+              0.4697
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "rouen",
+      "title_en": "Rouen Cathedral (1894)",
+      "title_zh": "《鲁昂大教堂》(1894)",
+      "genre_en": "High Impressionist Glare",
+      "genre_zh": "盛期印象派强光厚涂",
+      "size_wh": [
+        1011,
+        1556
+      ],
+      "structural_lock": {
+        "edge_ncc_I_vs_S": 0.271
+      },
+      "sharp_3d": {
+        "I": {
+          "n_valid": 1171128,
+          "z_p05": 2.833,
+          "z_p10": 2.941,
+          "z_p50": 3.386,
+          "z_p90": 3.701,
+          "z_p95": 3.739,
+          "depth_span_m": 0.907,
+          "depth_ratio": 1.32,
+          "log_depth_entropy_bits": 2.821,
+          "parallax_px_10pct": 30.11
+        },
+        "S": {
+          "n_valid": 1175083,
+          "z_p05": 25.222,
+          "z_p10": 26.347,
+          "z_p50": 29.764,
+          "z_p90": 38.032,
+          "z_p95": 215.804,
+          "depth_span_m": 190.581,
+          "depth_ratio": 8.56,
+          "log_depth_entropy_bits": 3.644,
+          "parallax_px_10pct": 44.17
+        }
+      },
+      "depth_anything_v2": {
+        "I": {
+          "rel_range_p90_p10": 1.118,
+          "coeff_var": 0.438
+        },
+        "S": {
+          "rel_range_p90_p10": 0.642,
+          "coeff_var": 0.368
+        },
+        "depth_corr_I_S": 0.919
+      },
+      "owlv2": {
+        "I": {
+          "per_query_max_conf": {
+            "cathedral": 0.2887,
+            "archway": 0.7203,
+            "wooden door": 0.0,
+            "tower": 0.0,
+            "person": 0.0
+          },
+          "mean_max_conf": 0.2018,
+          "recall_at_20": 0.4,
+          "recall_at_25": 0.4,
+          "recall_at_30": 0.2,
+          "count_ge_25": 2,
+          "total_queries": 5
+        },
+        "S": {
+          "per_query_max_conf": {
+            "cathedral": 0.6395,
+            "archway": 0.4901,
+            "wooden door": 0.5033,
+            "tower": 0.6566,
+            "person": 0.2385
+          },
+          "mean_max_conf": 0.5056,
+          "recall_at_20": 1.0,
+          "recall_at_25": 0.8,
+          "recall_at_30": 0.8,
+          "count_ge_25": 4,
+          "total_queries": 5
+        }
+      },
+      "segformer_ade20k": {
+        "I": {
+          "mean_pixel_conf": 0.8501,
+          "mean_pixel_entropy": 0.5058,
+          "expected_class_recall": 0.5,
+          "expected_matched": 1,
+          "expected_total": 2,
+          "top5_classes": [
+            [
+              "mountain",
+              0.9224
+            ],
+            [
+              "earth",
+              0.0482
+            ],
+            [
+              "building",
+              0.0148
+            ],
+            [
+              "tree",
+              0.0062
+            ]
+          ]
+        },
+        "S": {
+          "mean_pixel_conf": 0.986,
+          "mean_pixel_entropy": 0.0439,
+          "expected_class_recall": 1.0,
+          "expected_matched": 2,
+          "expected_total": 2,
+          "top5_classes": [
+            [
+              "building",
+              0.907
+            ],
+            [
+              "sky",
+              0.0908
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "nighthawks",
+      "title_en": "Nighthawks (1942)",
+      "title_zh": "《夜鹰》(1942)",
+      "genre_en": "American Realism",
+      "genre_zh": "写实线性透视油画",
+      "size_wh": [
+        1280,
+        698
+      ],
+      "structural_lock": {
+        "edge_ncc_I_vs_S": 0.78
+      },
+      "sharp_3d": {
+        "I": {
+          "n_valid": 1166182,
+          "z_p05": 4.455,
+          "z_p10": 4.646,
+          "z_p50": 7.0,
+          "z_p90": 12.425,
+          "z_p95": 12.68,
+          "depth_span_m": 8.225,
+          "depth_ratio": 2.85,
+          "log_depth_entropy_bits": 4.446,
+          "parallax_px_10pct": 74.49
+        },
+        "S": {
+          "n_valid": 1169110,
+          "z_p05": 4.367,
+          "z_p10": 4.562,
+          "z_p50": 6.924,
+          "z_p90": 12.726,
+          "z_p95": 13.036,
+          "depth_span_m": 8.669,
+          "depth_ratio": 2.99,
+          "log_depth_entropy_bits": 4.465,
+          "parallax_px_10pct": 76.9
+        }
+      },
+      "depth_anything_v2": {
+        "I": {
+          "rel_range_p90_p10": 1.607,
+          "coeff_var": 0.582
+        },
+        "S": {
+          "rel_range_p90_p10": 1.543,
+          "coeff_var": 0.538
+        },
+        "depth_corr_I_S": 0.973
+      },
+      "owlv2": {
+        "I": {
+          "per_query_max_conf": {
+            "person": 0.1822,
+            "hat": 0.2566,
+            "bar counter": 0.4053,
+            "stool": 0.2057,
+            "coffee urn": 0.1573,
+            "window": 0.3308
+          },
+          "mean_max_conf": 0.2563,
+          "recall_at_20": 0.6667,
+          "recall_at_25": 0.5,
+          "recall_at_30": 0.3333,
+          "count_ge_25": 3,
+          "total_queries": 6
+        },
+        "S": {
+          "per_query_max_conf": {
+            "person": 0.2272,
+            "hat": 0.3181,
+            "bar counter": 0.5141,
+            "stool": 0.3062,
+            "coffee urn": 0.4309,
+            "window": 0.4014
+          },
+          "mean_max_conf": 0.3663,
+          "recall_at_20": 1.0,
+          "recall_at_25": 0.8333,
+          "recall_at_30": 0.8333,
+          "count_ge_25": 5,
+          "total_queries": 6
+        }
+      },
+      "segformer_ade20k": {
+        "I": {
+          "mean_pixel_conf": 0.8373,
+          "mean_pixel_entropy": 0.4877,
+          "expected_class_recall": 0.75,
+          "expected_matched": 3,
+          "expected_total": 4,
+          "top5_classes": [
+            [
+              "wall",
+              0.4465
+            ],
+            [
+              "building",
+              0.2003
+            ],
+            [
+              "floor",
+              0.1639
+            ],
+            [
+              "counter",
+              0.1557
+            ],
+            [
+              "person",
+              0.0302
+            ]
+          ]
+        },
+        "S": {
+          "mean_pixel_conf": 0.8493,
+          "mean_pixel_entropy": 0.5074,
+          "expected_class_recall": 1.0,
+          "expected_matched": 4,
+          "expected_total": 4,
+          "top5_classes": [
+            [
+              "wall",
+              0.2717
+            ],
+            [
+              "building",
+              0.2301
+            ],
+            [
+              "counter",
+              0.178
+            ],
+            [
+              "floor",
+              0.1667
+            ],
+            [
+              "windowpane",
+              0.0928
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

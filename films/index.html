@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Short Films by Jinfa Huang — personal code-driven 3D and AI-assisted side projects.">
+  <meta name="author" content="Jinfa Huang">
+  <title>Films · Jinfa Huang</title>
+
+  <link rel="icon" type="image/svg+xml" href="../image/optimized/jinfa-eye.svg" sizes="any">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,400..600;1,400..600&family=Hanken+Grotesk:ital,wght@0,400..800;1,400..800&display=swap"
+    rel="stylesheet">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <style>
+    :root {
+      --font-sans: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+      --font-code: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --primary-color: #5f7fa3;
+      --primary-hover: #4f6f92;
+      --text-color: #1d1d1f;
+      --text-muted: #6f6f74;
+      --bg-color: #f5f6f9;
+      --bg-card: #ffffff;
+      --highlight-bg: #edf1f6;
+      --border-color: rgba(60, 78, 98, 0.11);
+      --border-hover: rgba(95, 127, 163, 0.34);
+      --shadow-color: rgba(43, 57, 72, 0.05);
+      --shadow-hover: rgba(43, 57, 72, 0.11);
+
+      --monet-mist: #edf2f7;
+      --monet-lavender: #e9e6f4;
+      --monet-sage: #e2ecdf;
+      --monet-water: #dde9f4;
+      --impression-sun: rgba(245, 210, 146, 0.12);
+
+      --nav-bg: rgba(245, 246, 249, 0.78);
+      --nav-border: rgba(60, 78, 98, 0.15);
+      --nav-text: #1d1d1f;
+      --nav-link: #86868b;
+      --nav-link-hover-bg: rgba(95, 127, 163, 0.12);
+      --nav-link-hover: #1d1d1f;
+    }
+
+    [data-theme="dark"] {
+      --primary-color: #9bb7d5;
+      --primary-hover: #b3c9df;
+      --text-color: #ecedf2;
+      --text-muted: #a8acb6;
+      --bg-color: #0c0e13;
+      --bg-card: #161922;
+      --highlight-bg: #232734;
+      --border-color: rgba(180, 198, 216, 0.16);
+      --border-hover: rgba(155, 183, 213, 0.38);
+      --shadow-color: rgba(8, 10, 16, 0.32);
+      --shadow-hover: rgba(0, 0, 0, 0.48);
+
+      --monet-mist: #2b3138;
+      --monet-lavender: #2f2b3b;
+      --monet-sage: #27352e;
+      --monet-water: #273241;
+      --impression-sun: rgba(244, 189, 122, 0.08);
+
+      --nav-bg: rgba(28, 28, 30, 0.78);
+      --nav-border: rgba(180, 198, 216, 0.2);
+      --nav-text: #f5f5f7;
+      --nav-link: #a1a1a6;
+      --nav-link-hover-bg: rgba(155, 183, 213, 0.18);
+      --nav-link-hover: #f5f5f7;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-color);
+      background-color: var(--bg-color);
+      background-image:
+        radial-gradient(circle at 10% 6%, var(--impression-sun) 0%, transparent 30%),
+        radial-gradient(circle at 18% 14%, var(--monet-lavender) 0%, transparent 34%),
+        radial-gradient(circle at 84% 12%, var(--monet-water) 0%, transparent 35%),
+        radial-gradient(circle at 76% 84%, var(--monet-sage) 0%, transparent 38%);
+      background-attachment: fixed;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--nav-border);
+      padding: 0 20px;
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 48px;
+    }
+
+    .nav-name {
+      display: inline-flex;
+      align-items: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--nav-text);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-mascot {
+      display: inline-block;
+      width: 32px;
+      height: 24px;
+      margin-right: 7px;
+      object-fit: contain;
+    }
+
+    .nav-toggle {
+      display: none;
+    }
+
+    .nav-links {
+      display: flex;
+      flex: 0 1 auto;
+      margin-left: auto;
+      gap: 6px;
+      min-width: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      flex-shrink: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--nav-link);
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 20px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background-color: var(--nav-link-hover-bg);
+      color: var(--nav-link-hover);
+    }
+
+    .nav-links a[aria-current="page"] {
+      background-color: var(--nav-link-hover-bg);
+      color: var(--nav-text);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border: 1px solid var(--nav-border);
+      border-radius: 10px;
+      background: var(--nav-link-hover-bg);
+      color: var(--nav-text);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--primary-color);
+      background: var(--highlight-bg);
+    }
+
+    .theme-toggle svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .nav-toggle:focus-visible,
+    .nav-links a:focus-visible,
+    .theme-toggle:focus-visible,
+    .film-card:focus-visible,
+    .modal-btn:focus-visible,
+    .back-link:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .page-header {
+      margin-bottom: 28px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      text-decoration: none;
+      margin-bottom: 12px;
+      border-radius: 6px;
+    }
+
+    .back-link:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 1.95rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text-color);
+    }
+
+    .page-subtitle {
+      margin: 10px 0 0;
+      max-width: 640px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .films-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .film-card {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      background: var(--bg-card);
+      box-shadow: 0 4px 18px var(--shadow-color);
+      overflow: hidden;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .film-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      box-shadow: 0 12px 28px var(--shadow-hover);
+    }
+
+    .film-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0d1016;
+      overflow: hidden;
+    }
+
+    .film-thumb {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+    }
+
+    .film-card:hover .film-thumb {
+      transform: scale(1.028);
+      filter: brightness(0.92);
+    }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 12px;
+      background: linear-gradient(to top, rgba(10, 12, 18, 0.34) 0%, transparent 42%);
+      opacity: 0.92;
+      transition: opacity 0.2s ease;
+    }
+
+    .film-card:hover .play-overlay {
+      opacity: 1;
+    }
+
+    .play-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(15, 18, 26, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .film-card:hover .play-circle {
+      transform: scale(1.08);
+      background: rgba(15, 18, 26, 0.84);
+    }
+
+    .play-circle svg {
+      width: 15px;
+      height: 15px;
+      margin-left: 2px;
+    }
+
+    .film-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .film-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .film-title {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-color);
+      line-height: 1.3;
+    }
+
+    .film-duration {
+      flex-shrink: 0;
+      font-family: var(--font-code);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--highlight-bg);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .film-desc {
+      margin: 2px 0 0;
+      font-size: 0.89rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .film-meta {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .film-tag {
+      font-family: var(--font-code);
+      font-size: 0.74rem;
+      color: var(--primary-color);
+      letter-spacing: -0.01em;
+    }
+
+    .film-watch {
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .film-card:hover .film-watch {
+      color: var(--primary-color);
+    }
+
+    .page-footer {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .page-footer a {
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .page-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .player-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(8, 10, 16, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .player-backdrop.open {
+      display: flex;
+    }
+
+    .player-dialog {
+      width: min(940px, 100%);
+      max-height: 100%;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+    }
+
+    .player-stage {
+      position: relative;
+      width: 100%;
+      background: #000000;
+      aspect-ratio: 16 / 9;
+      max-height: 540px;
+    }
+
+    .player-stage video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000000;
+    }
+
+    .player-info {
+      padding: 16px 20px 18px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .player-text {
+      min-width: 0;
+    }
+
+    .player-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-color);
+    }
+
+    .player-desc {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .player-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .modal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--highlight-bg);
+      color: var(--text-color);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .modal-btn:hover {
+      border-color: var(--primary-color);
+    }
+
+    .modal-btn-icon {
+      width: 36px;
+      padding: 0;
+    }
+
+    @media (max-width: 720px) {
+      .nav-inner {
+        position: relative;
+        gap: 10px;
+      }
+
+      .top-nav[data-menu-ready] .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 38px;
+        margin-left: auto;
+        padding: 0 11px;
+        border: 1px solid var(--nav-border);
+        border-radius: 10px;
+        background: var(--nav-link-hover-bg);
+        color: var(--nav-text);
+        font: inherit;
+        font-size: 0.84rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .nav-toggle svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .nav-toggle[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+      }
+
+      .top-nav[data-menu-ready] .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+        margin: 0;
+        padding: 8px;
+        background: var(--bg-card);
+        border: 1px solid var(--nav-border);
+        border-radius: 14px;
+        box-shadow: 0 10px 26px var(--shadow-hover);
+      }
+
+      .top-nav[data-menu-ready][data-menu-open] .nav-links {
+        display: grid;
+      }
+
+      .top-nav[data-menu-ready] .nav-links a {
+        display: flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 8px 12px;
+        border-radius: 8px;
+      }
+
+      .page {
+        padding: 24px 16px 48px;
+      }
+
+      .page-title {
+        font-size: 1.6rem;
+      }
+
+      .films-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .player-backdrop {
+        padding: 10px;
+      }
+
+      .player-info {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .player-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="top-nav" id="top-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="nav-name" href="../">
+        <img class="nav-mascot" src="../image/optimized/jinfa-eye.svg" width="32" height="24" alt="" aria-hidden="true">Jinfa Huang
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-navigation">
+        Menu
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="m4 6 4 4 4-4" />
+        </svg>
+      </button>
+      <div class="nav-links" id="primary-navigation">
+        <a href="../#about">Home</a>
+        <a href="../#news">News</a>
+        <a href="../#research-map">Research</a>
+        <a href="../#experience">Internships</a>
+        <a href="../#service">Service</a>
+        <a href="./" aria-current="page">Films</a>
+      </div>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme" aria-pressed="false" title="Switch color theme">
+        <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <main class="page">
+    <header class="page-header">
+      <a class="back-link" href="../">
+        <span aria-hidden="true">&larr;</span> Back to homepage
+      </a>
+      <h1 class="page-title">Short Films</h1>
+      <p class="page-subtitle">
+        Just for fun. I’m a computer science researcher, not a filmmaker—these are a few code-driven 3D and AI-assisted shorts I put together on the side.
+      </p>
+    </header>
+
+    <section class="films-grid" id="films-grid" aria-label="Short film collection">
+      <button type="button" class="film-card" data-index="0" data-film-id="meliora" aria-label="Play MELIORA (02:03)">
+        <div class="film-thumb-wrap">
+          <img class="film-thumb" src="posters/meliora-ur.jpg" alt="MELIORA still frame showing Rush Rhees Library at twilight" width="1280" height="720">
+          <div class="play-overlay" aria-hidden="true">
+            <span class="play-circle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg></span>
+          </div>
+        </div>
+        <div class="film-body">
+          <div class="film-heading">
+            <h2 class="film-title">MELIORA</h2>
+            <span class="film-duration">02:03</span>
+          </div>
+          <p class="film-desc">A visual tribute to the University of Rochester campus, staged and rendered from scripted 3D scenes.</p>
+          <div class="film-meta">
+            <span class="film-tag">Blender &middot; Code</span>
+            <span class="film-watch">Watch &rarr;</span>
+          </div>
+        </div>
+      </button>
+
+      <button type="button" class="film-card" data-index="1" data-film-id="songbird" aria-label="Play SONGBIRD (01:49)">
+        <div class="film-thumb-wrap">
+          <img class="film-thumb" src="posters/songbird-eastman.jpg" alt="SONGBIRD poster for Eastman School of Dentistry" width="1280" height="720">
+          <div class="play-overlay" aria-hidden="true">
+            <span class="play-circle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg></span>
+          </div>
+        </div>
+        <div class="film-body">
+          <div class="film-heading">
+            <h2 class="film-title">SONGBIRD</h2>
+            <span class="film-duration">01:49</span>
+          </div>
+          <p class="film-desc">A short film celebrating the next chapter of the University of Rochester’s Eastman School of Dentistry.</p>
+          <div class="film-meta">
+            <span class="film-tag">Eastman School of Dentistry</span>
+            <span class="film-watch">Watch &rarr;</span>
+          </div>
+        </div>
+      </button>
+
+      <button type="button" class="film-card" data-index="2" data-film-id="snowfall-manhattan" aria-label="Play Snowfall in Manhattan (01:11)">
+        <div class="film-thumb-wrap">
+          <img class="film-thumb" src="posters/snowfall-manhattan.jpg" alt="Snowfall in Manhattan snowy street scene" width="1280" height="720">
+          <div class="play-overlay" aria-hidden="true">
+            <span class="play-circle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg></span>
+          </div>
+        </div>
+        <div class="film-body">
+          <div class="film-heading">
+            <h2 class="film-title">Snowfall in Manhattan</h2>
+            <span class="film-duration">01:11</span>
+          </div>
+          <p class="film-desc">A quiet white Christmas Eve across Manhattan—a nod to <em>You’ve Got Mail</em>, built and lit with code.</p>
+          <div class="film-meta">
+            <span class="film-tag">Code-driven 3D</span>
+            <span class="film-watch">Watch &rarr;</span>
+          </div>
+        </div>
+      </button>
+
+      <button type="button" class="film-card" data-index="3" data-film-id="hundred-years-later" aria-label="Play Hundred Years Later (02:52)">
+        <div class="film-thumb-wrap">
+          <img class="film-thumb" src="posters/pal4-hundred-years.jpg" alt="Hundred Years Later still frame from Chinese Paladin 4 tribute" width="1280" height="720">
+          <div class="play-overlay" aria-hidden="true">
+            <span class="play-circle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg></span>
+          </div>
+        </div>
+        <div class="film-body">
+          <div class="film-heading">
+            <h2 class="film-title">Hundred Years Later</h2>
+            <span class="film-duration">02:52</span>
+          </div>
+          <p class="film-desc">A fan-made tribute revisiting the ending of Chinese Paladin 4 at Qingluan Peak, a century later.</p>
+          <div class="film-meta">
+            <span class="film-tag">AI Video &middot; Tribute</span>
+            <span class="film-watch">Watch &rarr;</span>
+          </div>
+        </div>
+      </button>
+    </section>
+
+    <footer class="page-footer">
+      <span>Personal side projects made for fun &middot; Jinfa Huang</span>
+      <a href="../">infaaa.github.io</a>
+    </footer>
+  </main>
+
+  <div class="player-backdrop" id="player-backdrop" role="dialog" aria-modal="true" aria-labelledby="player-title" aria-hidden="true">
+    <div class="player-dialog" id="player-dialog">
+      <div class="player-stage">
+        <video id="player-video" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="player-info">
+        <div class="player-text">
+          <h2 class="player-title" id="player-title"></h2>
+          <p class="player-desc" id="player-desc"></p>
+        </div>
+        <div class="player-actions">
+          <button type="button" class="modal-btn modal-btn-icon" id="player-prev" aria-label="Previous film" title="Previous film">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="modal-btn modal-btn-icon" id="player-next" aria-label="Next film" title="Next film">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button type="button" class="modal-btn" id="player-copy" title="Copy direct link">Copy link</button>
+          <button type="button" class="modal-btn modal-btn-icon" id="player-close" aria-label="Close player" title="Close (Esc)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const VIDEO_BASE = 'https://github.com/inFaaa/inFaaa.github.io/releases/download/films-v1/';
+
+      const FILMS = [
+        {
+          id: 'meliora',
+          title: 'MELIORA',
+          poster: 'posters/meliora-ur.jpg',
+          video: 'meliora-ur.mp4',
+          desc: 'A visual tribute to the University of Rochester campus, staged and rendered from scripted 3D scenes.'
+        },
+        {
+          id: 'songbird',
+          title: 'SONGBIRD',
+          poster: 'posters/songbird-eastman.jpg',
+          video: 'songbird-eastman.mp4',
+          desc: 'A short film celebrating the next chapter of the University of Rochester’s Eastman School of Dentistry.'
+        },
+        {
+          id: 'snowfall-manhattan',
+          title: 'Snowfall in Manhattan',
+          poster: 'posters/snowfall-manhattan.jpg',
+          video: 'snowfall-manhattan.mp4',
+          desc: 'A quiet white Christmas Eve across Manhattan—a nod to You’ve Got Mail, built and lit with code.'
+        },
+        {
+          id: 'hundred-years-later',
+          title: 'Hundred Years Later',
+          poster: 'posters/pal4-hundred-years.jpg',
+          video: 'pal4-hundred-years.mp4',
+          desc: 'A fan-made tribute revisiting the ending of Chinese Paladin 4 at Qingluan Peak, a century later.'
+        }
+      ];
+
+      const backdrop = document.getElementById('player-backdrop');
+      const video = document.getElementById('player-video');
+      const titleEl = document.getElementById('player-title');
+      const descEl = document.getElementById('player-desc');
+      const copyBtn = document.getElementById('player-copy');
+      const closeBtn = document.getElementById('player-close');
+      const prevBtn = document.getElementById('player-prev');
+      const nextBtn = document.getElementById('player-next');
+
+      let activeIndex = -1;
+      let lastTrigger = null;
+
+      document.querySelectorAll('.film-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          lastTrigger = card;
+          openFilm(Number(card.dataset.index), true);
+        });
+      });
+
+      function openFilm(index, autoplay) {
+        const film = FILMS[index];
+        if (!film) return;
+        activeIndex = index;
+        titleEl.textContent = film.title;
+        descEl.textContent = film.desc;
+        video.poster = film.poster;
+        video.src = VIDEO_BASE + film.video;
+        backdrop.classList.add('open');
+        backdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        if (window.location.hash !== '#' + film.id) {
+          history.replaceState(null, '', '#' + film.id);
+        }
+        copyBtn.textContent = 'Copy link';
+        if (autoplay) {
+          const p = video.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+        closeBtn.focus();
+      }
+
+      function closePlayer() {
+        if (activeIndex === -1) return;
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        backdrop.classList.remove('open');
+        backdrop.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        activeIndex = -1;
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        if (lastTrigger) {
+          lastTrigger.focus();
+          lastTrigger = null;
+        }
+      }
+
+      closeBtn.addEventListener('click', closePlayer);
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closePlayer();
+      });
+      prevBtn.addEventListener('click', () => {
+        if (activeIndex === -1) return;
+        openFilm((activeIndex - 1 + FILMS.length) % FILMS.length, true);
+      });
+      nextBtn.addEventListener('click', () => {
+        if (activeIndex === -1) return;
+        openFilm((activeIndex + 1) % FILMS.length, true);
+      });
+      copyBtn.addEventListener('click', () => {
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => {
+            copyBtn.textContent = 'Copied';
+            setTimeout(() => { copyBtn.textContent = 'Copy link'; }, 1400);
+          }).catch(() => {});
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (activeIndex === -1) return;
+        if (e.key === 'Escape') closePlayer();
+        else if (e.key === 'ArrowLeft') prevBtn.click();
+        else if (e.key === 'ArrowRight') nextBtn.click();
+      });
+
+      const initialHash = window.location.hash.replace(/^#/, '');
+      if (initialHash) {
+        const idx = FILMS.findIndex(f => f.id === initialHash);
+        if (idx >= 0) openFilm(idx, false);
+      }
+
+      const themeToggle = document.getElementById('theme-toggle');
+      const moonIcon = document.getElementById('theme-icon-moon');
+      const sunIcon = document.getElementById('theme-icon-sun');
+      const syncTheme = () => {
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        moonIcon.hidden = dark;
+        sunIcon.hidden = !dark;
+        themeToggle.setAttribute('aria-pressed', String(dark));
+        themeToggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      };
+      syncTheme();
+      themeToggle.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        syncTheme();
+      });
+
+      const topNav = document.getElementById('top-nav');
+      const navToggle = document.getElementById('nav-toggle');
+      topNav.setAttribute('data-menu-ready', '');
+      navToggle.addEventListener('click', () => {
+        const open = topNav.toggleAttribute('data-menu-open');
+        navToggle.setAttribute('aria-expanded', String(open));
+      });
+    })();
+  </script>
+</body>
+
+</html>
